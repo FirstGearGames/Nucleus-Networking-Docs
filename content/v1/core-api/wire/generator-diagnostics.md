@@ -14,7 +14,6 @@ Each diagnostic has an id, a severity and a message. The id tells you the stage;
 | `GENERATION000` | Error | Generation, invalid type |
 | `GENERATION001` | Error | Generation, invalid Roslyn type |
 | `GENERATION002` | Error | Generation, comparer or operation stage |
-| `GENERATION003` | Warning | Generation, comparer or operation stage (declared, not currently raised) |
 | `GENERATION004` | Warning | Two networked messages or two networked calls have the same hash |
 | `SERIALIZERS000` | Error | Serializer generation |
 | `SERIALIZERS001` | Warning | Serializer generation |

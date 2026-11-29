@@ -12,7 +12,6 @@ The source generator reports in the Unity console alongside ordinary compile err
 | `GENERATION000` | Error | Generation: invalid type |
 | `GENERATION001` | Error | Generation: invalid Roslyn type |
 | `GENERATION002` | Error | Generation: comparer or operation stage |
-| `GENERATION003` | Warning | Generation: comparer or operation stage (declared, not currently raised) |
 | `GENERATION004` | Warning | Generation: two networked messages or calls hash to the same wire id |
 | `SERIALIZERS000` | Error | Serializer generation |
 | `SERIALIZERS001` | Warning | Serializer generation |
