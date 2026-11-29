@@ -208,7 +208,8 @@ observedSystem.ObserverPredictionEnabled = true;
 - Its fixed updates then run as `SimulationType.Forward` on every live tick, from the client state the server forwards, which lands on the local tick the server's echo names.
 - On a live tick that client state has not arrived yet, so the step says `StepDelta.IsClientStateMissing`. Carry the last client state forward with `TryGetLastState`, as the server does.
 - The observer compares the server's values for the `Validate` members with its prediction at its own echo, and a reconcile restores and replays the system with the ones the observer controls. Nothing new travels.
-- The observer needs an echo of its own, so it must control a system that sends client state: one with `PredictionRole.Predict` members. An observer that controls nothing like that gets no echo, and the server's values land on it directly.
+- A reconcile first runs the ticks whose client state has just arrived again, with that client state, and then takes the server's values. So a press the controller made on one of those ticks runs on the observer once, as it did on the server, and anything your fixed update shows for it, such as a shot or a sound, shows there too.
+- The observer needs the server's echo of its own tick. A client that controls nothing still sends a small heartbeat five times a second for this, or every tick at a lower tick rate, so a spectator can predict other players too.
 
 ## Replay from ReconcileRequired yourself
 
