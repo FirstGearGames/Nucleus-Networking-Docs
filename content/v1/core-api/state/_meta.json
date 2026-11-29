@@ -44,6 +44,10 @@
     "title": "Letting clients set members"
   },
   {
+    "slug": "choosing-tick-rate-interpolation-and-redundancy",
+    "title": "Choosing tick rate, interpolation and redundancy"
+  },
+  {
     "slug": "retention-redundancy-and-recovery",
     "title": "Retention, redundancy and recovery"
   },

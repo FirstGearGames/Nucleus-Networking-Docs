@@ -10,6 +10,7 @@ Set **Tick Rate** on `UnityNetworkLoopManager`, or in the **Session** section of
 
 - Default: 30 (`NetworkLoopManager.DefaultTickRate`), which is also used when the scene has no `UnityNetworkLoopManager`.
 - Range: 5 (`NetworkLoopManager.MinimumTickRate`) to 128 (`NetworkLoopManager.MaximumTickRate`).
+- For a recommended rate by kind of game, see [Choosing tick rate, interpolation and redundancy](../../core-api/state/choosing-tick-rate-interpolation-and-redundancy.md).
 
 The rate is fixed once the session starts, and the slider is disabled during play. To change it, stop play mode, change the value and start again.
 

@@ -29,6 +29,6 @@ See [NetworkTransform](../state/network-transform.md) for its other fields.
 
 ## Raise State Interpolation for smoothness against jitter
 
-**State Interpolation** on `UnitySystemManager` (`NucleusSystemManager.StateInterpolation`) is how many ticks received state waits before it is applied. The buffer lets a proxy interpolate between two real values instead of snapping to each one. It defaults to 1, the smallest the inspector allows. Raising it trades latency for smoothness against jitter and loss.
+**State Interpolation** on `UnitySystemManager` (`NucleusSystemManager.StateInterpolation`) is how many ticks received state waits before it is applied. The buffer lets a proxy interpolate between two real values instead of snapping to each one. It defaults to 2. Raising it trades latency for smoothness against jitter and loss.
 
 Within a tick, interpolation sweeps by `NetworkLoopManager.SubtickPercentage`, which updates every frame before `VariableUpdate`. To jump across a large discontinuity instead of sweeping, set a member's interpolation snap threshold; see [NetworkMember](../../core-api/state/network-member.md).

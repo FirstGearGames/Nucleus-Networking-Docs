@@ -23,7 +23,7 @@ Every other setting is local: a server and its clients can run different `StateI
 
 | Setting | Default | Notes |
 |---|---|---|
-| `StateInterpolation` | 0 | Capped at `MaximumStateInterpolation` (7) when applied. |
+| `StateInterpolation` | `DefaultStateInterpolation` (2) | Capped at `MaximumStateInterpolation` (7) when applied. See [Choosing tick rate, interpolation and redundancy](../core-api/state/choosing-tick-rate-interpolation-and-redundancy.md). |
 | `GlobalRedundancy` | 0 | Only usable when the transport's default channel is unreliable. Capped at `StateInterpolation` on the server's sends. |
 | `ClientRedundancy` | 2 | Extra resends a pure client adds to everything it sends upstream, on top of `GlobalRedundancy`. Not capped. |
 | `StateRetentionMilliseconds` | 1000 | Capped at `MaximumStateRetentionMilliseconds` (2000). |

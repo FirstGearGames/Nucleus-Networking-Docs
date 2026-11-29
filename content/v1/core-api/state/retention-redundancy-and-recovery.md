@@ -2,11 +2,11 @@
 title: "Retention, redundancy and recovery"
 ---
 
-These `SystemManager` settings trade latency and bandwidth for tolerance to packet loss. Set `StateInterpolation`, `GlobalRedundancy`, `ClientRedundancy` and `StateRetentionMilliseconds` the same on both peers: `StateInterpolation` sets how large a buffer the receiver has, so a mismatch leaves one side planning for recovery the other cannot provide.
+These `SystemManager` settings trade latency and bandwidth for tolerance to packet loss. Set `StateInterpolation`, `GlobalRedundancy`, `ClientRedundancy` and `StateRetentionMilliseconds` the same on both peers: `StateInterpolation` sets how large a buffer the receiver has, so a mismatch leaves one side planning for recovery the other cannot provide. For recommended values by kind of game, see [Choosing tick rate, interpolation and redundancy](./choosing-tick-rate-interpolation-and-redundancy.md).
 
 ## Buffer incoming state with StateInterpolation
 
-`SystemManager.StateInterpolation` is how many ticks a receiver holds a state packet before applying it. `0` applies at once, `1` waits until the next tick, and so on. The maximum is `SystemManager.MaximumStateInterpolation` (`7`); higher values are clamped at runtime.
+`SystemManager.StateInterpolation` is how many ticks a receiver holds a state packet before applying it. `0` applies at once, `1` waits until the next tick, and so on. The default is `SystemManager.DefaultStateInterpolation` (`2`). The maximum is `SystemManager.MaximumStateInterpolation` (`7`); higher values are clamped at runtime.
 
 Each buffered tick adds a tick of delay, and gives late and resent packets more time to arrive. The server's redundant resends and recovery only work within this buffer. A client's upstream resends are the exception (see `ClientRedundancy`).
 

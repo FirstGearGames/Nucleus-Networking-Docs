@@ -22,7 +22,7 @@ The core steps no physics itself. An integration steps its physics world on `Sys
 
 Most objects need none of this. From cheapest:
 
-- **An uncontrolled object with interpolation.** No controller, no history beyond the current and previous values, no result check, no replay. The receiver animates between the values it receives, paced by `SystemManager.StateInterpolation` (0 by default, capped at `MaximumStateInterpolation`). This is the default for anything nobody drives.
+- **An uncontrolled object with interpolation.** No controller, no history beyond the current and previous values, no result check, no replay. The receiver animates between the values it receives, paced by `SystemManager.StateInterpolation` (2 by default, capped at `MaximumStateInterpolation`). This is the default for anything nobody drives.
 - **A controller-written value with no prediction.** The controller writes the member every tick, but it stays an ordinary replicated member, built without a role. Its own writes land on it at once and reach everyone else a round trip later, with no rewind and no replay. The server never runs the simulation, so it can only judge each value through an `IMemberWriteValidator<T0>`. This is cheaper than prediction and more responsive than a value only the server writes.
 - **A purely local visual that is never replicated.** Particle effects, camera shake and UI feedback that only need to look right on the machine that triggered them are not a `NetworkMember<T0>` at all, cost nothing on the wire and need no reconciliation.
 
