@@ -4,6 +4,10 @@
     "title": "Networked Type Attributes"
   },
   {
+    "slug": "field-serialization-attributes",
+    "title": "Choosing What a Type Sends"
+  },
+  {
     "slug": "compression-accuracy-and-registrations",
     "title": "Compression, Accuracy and Per-Type Registrations"
   },
