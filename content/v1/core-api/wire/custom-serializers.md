@@ -2,13 +2,13 @@
 title: "Writing a Custom Serializer"
 ---
 
+Read [Choosing What a Type Sends](./field-serialization-attributes.md) first, because you may not need a custom serializer. Attributes on a type's fields can leave a field out while it is not needed, skip a field at its usual value, send fields as a group, set a field's own accuracy or compression level, cap a collection, and send the whole type when it changes. A hand-written serializer ignores those attributes.
+
 ## Write one only when you need a specific encoding
 
 Every networked type the generator can reach is serialized for you. Write your own serializer for a packed encoding, a custom precision trade-off, or a type the generator cannot reach. A hand-written serializer always wins over a generated one for the same type, whichever is registered first.
 
 If the type only needs to be visible to the generator, use a marker struct instead; see [Reaching Types You Cannot Annotate](./external-network-types.md).
-
-If you only want to leave fields out when they are not needed, send a field at its own accuracy or compression level, cap a collection, or send the whole type when it changes, use attributes on the type's fields instead; see [Choosing What a Type Sends](./field-serialization-attributes.md). A hand-written serializer ignores those attributes.
 
 ## Register with attributes
 
