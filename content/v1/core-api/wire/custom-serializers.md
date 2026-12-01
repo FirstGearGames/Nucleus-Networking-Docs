@@ -8,6 +8,8 @@ Every networked type the generator can reach is serialized for you. Write your o
 
 If the type only needs to be visible to the generator, use a marker struct instead; see [Reaching Types You Cannot Annotate](./external-network-types.md).
 
+If you only want to leave fields out when they are not needed, send a field at its own accuracy or compression level, cap a collection, or send the whole type when it changes, use attributes on the type's fields instead; see [Choosing What a Type Sends](./field-serialization-attributes.md). A hand-written serializer ignores those attributes.
+
 ## Register with attributes
 
 Mark static extension methods with these attributes from `Nucleus.Serializers`:
