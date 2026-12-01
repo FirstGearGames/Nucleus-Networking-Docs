@@ -119,6 +119,8 @@ A client spends identifiers the server leased to it ahead of time. These are on 
 | `PredictedSpawnRejectReason` | `NotPermitted` (the validator refused), `UnleasedId`, `UnknownType`, `SceneNotEntered`, `GroupMismatch`, `Malformed`, `NotPermittedByPolicy`, `UndeclaredComposition` |
 | `PredictedDespawnRejectReason` | `NotPermitted`, `NotPermittedByPolicy`, `UnknownSystem`, `NotObserved` |
 
+A predicted prefab can only carry the systems the server's own copy of that prefab carries. Those are the systems its scripts ask for when they wake. A prefab whose scripts ask for none can carry one system, rented on its `NetworkSystemObject` by the code that created it. If a client sends any other system as part of the object, the server refuses the whole object with `GroupMismatch`.
+
 `NetworkSystem.PredictedSpawnConfirmMode` sets what happens to the predicted state on confirmation:
 
 - `ApplyAuthoritativeState` (default): the server's values apply in full, so the object lands where the server built it, and any difference shows.

@@ -4,11 +4,11 @@ title: "Client state"
 
 > **Using Unity?** See [Sending client state from Unity](../../unity/control/writing-a-client-state-component-unity.md).
 
-Client state is what the controlling client sends the server every tick so the server can simulate the object: a move direction, a jump press, an aim angle. The server runs the same step from those values and replicates the result, so it only trusts what the player asked for, never where the player says it ended up.
+Client state is what the controlling client sends the server so the server can simulate the object: a move direction, a jump press, an aim angle. The server runs the same step from those values and replicates the result, so it only trusts what the player asked for, never where the player says it ended up.
 
 ## Declare client state as Predict members
 
-Client state is ordinary `NetworkMember<T0>` fields constructed with `role: MemberRole.Predict`, declared in the system's own `NetworkComponent` beside the members the simulation computes from them. There is no separate class to write and nothing to register.
+Client state is ordinary `NetworkMember<T0>` fields constructed with `role: PredictionRole.Predict`, declared in the system's own `NetworkComponent` beside the members the simulation computes from them. There is no separate class to write and nothing to register.
 
 ```csharp
 using System.Numerics;
@@ -19,10 +19,10 @@ using Nucleus.Systems;
 
 public partial class MoverComponent : NetworkComponent, IMemberWriteValidator<Vector2>
 {
-    // Client state: written by the controller on its live tick, sent upstream every tick.
-    public readonly NetworkMember<Vector2> MoveDirection = new(role: MemberRole.Predict);
-    // A press that must not repeat when a missing tick is carried forward.
-    public readonly NetworkMember<bool> JumpPressed = new(role: MemberRole.Predict, isCarriedForward: false);
+    // Client state: written by the controller on its live tick, sent upstream to the server.
+    public readonly NetworkMember<Vector2> MoveDirection = new(role: PredictionRole.Predict);
+    // A one-tick press: JumpPressed.Set() from any update lands it on the next live tick, and it never repeats when a missing tick is carried forward.
+    public readonly NetworkTrigger JumpPressed = new();
     // A member the server computes from the client state.
     public readonly NetworkMember<Vector3> Position = new();
 
@@ -64,7 +64,7 @@ public partial class MoverComponent : NetworkComponent, IMemberWriteValidator<Ve
 }
 ```
 
-`Position` here is an ordinary member the server computes, so the controller sees its own movement a round trip late. To have the controller move at once and be corrected only when it is wrong, make the result `MemberRole.Validate` and let both peers run the step; see [Predicted members and prediction history](./prediction-history-and-predicted-members.md).
+`Position` here is an ordinary member the server computes, so the controller sees its own movement a round trip late. To have the controller move at once and be corrected only when it is wrong, make the result `PredictionRole.Validate` and let both peers run the step; see [Predicted members and prediction history](./prediction-history-and-predicted-members.md).
 
 ## Write it in the fixed update on the controller's live tick
 
@@ -72,7 +72,7 @@ public partial class MoverComponent : NetworkComponent, IMemberWriteValidator<Ve
 - Write them inside the fixed update, from values the game gathered between ticks, so every pass of a tick reads the same numbers.
 - A replay never writes them. It reads each past tick's value from the member's history.
 
-A pure client sends its Predict members to the server every tick, stamped with its tick. A lost tick of client state never breaks the ticks after it.
+A pure client sends its Predict members to the server, stamped with its tick. A lost tick of client state never breaks the ticks after it.
 
 A host playing its own object writes the members in the same process, so nothing travels upstream. Each tick it still puts their values to the same validator a remote controller faces, and a declined value is reported to it as a correction.
 
@@ -118,7 +118,7 @@ public bool TryGetLastState(bool isEveryMemberCarried)
 ```
 
 - For the rest of the step, the Predict members read their values as they stood at the end of the previous tick: the client's own when that tick's arrived, and otherwise whatever the server's step left in them. A value the server writes into a member is what the next tick carries.
-- Pass `false` to keep members constructed with `isCarriedForward: false` at their defaults, so a jump press never fires twice. A press lost with its packet is lost, and the server corrects the jump the client showed.
+- Pass `false` to keep members constructed with `isCarriedForward: false`, which a `NetworkTrigger` is by default, at their defaults, so a jump press never fires twice. A press lost with its packet is lost, and the server corrects the jump the client showed.
 - It returns `false`, leaving the defaults, before any client state has arrived.
 - Nothing is carried unless you call it, so a game that does not carry is reconciled back to what the server simulated.
 

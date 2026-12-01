@@ -27,21 +27,20 @@ protected virtual void OnLateFixedUpdate(StepDelta stepDelta, SimulationContext 
 
 Use `RemoteTick` only to pair a log line with what the other end did, never for timing: on the server it is a number the client chose. Time cooldowns and everything else by `stepDelta.Tick`.
 
-With the client state as `MemberRole.Predict` members and the result as `MemberRole.Validate` members, the component looks like this:
+With the client state as `PredictionRole.Predict` members and the result as `PredictionRole.Validate` members, the component looks like this:
 
 ```csharp
 using Nucleus.Components;
-using NumericsVector2 = System.Numerics.Vector2;
-using NumericsVector3 = System.Numerics.Vector3;
+using UnityEngine;
 
 namespace MyGame
 {
     public partial class PredictedMoverComponent : NetworkComponent
     {
         // Client state: written by the controller each tick.
-        public readonly NetworkMember<NumericsVector2> Direction = new(role: MemberRole.Predict);
+        public readonly NetworkMember<Vector2> Direction = new(role: PredictionRole.Predict);
         // Computed from client state by the server and, ahead of it, by the controlling client.
-        public readonly NetworkMember<NumericsVector3> Position = new(role: MemberRole.Validate, accuracy: 0.01f, correctionSmoothingTicks: 6);
+        public readonly NetworkMember<Vector3> Position = new(role: PredictionRole.Validate, accuracy: 0.01f);
     }
 }
 ```
@@ -49,7 +48,6 @@ namespace MyGame
 Write the step once and let every pass run it:
 
 ```csharp
-using Nucleus.Integrations.Unity.Serializers;
 using Nucleus.Integrations.Unity.Systems;
 using Nucleus.Managers.NetworkLoop;
 using Nucleus.Systems;
@@ -70,9 +68,9 @@ namespace MyGame
 
             // Replace with your project's input system.
             if (IsController(ControllerType.AnyController))
-                _frameDirection = Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")), 1f);
+                _frameDirection = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
 
-            transform.position = Component.Position.InterpolatedValue.ToUnity();
+            transform.position = Component.Position.InterpolatedValue;
         }
 
         protected override void OnEarlyFixedUpdate(StepDelta stepDelta, SimulationContext simulationContext)
@@ -82,18 +80,20 @@ namespace MyGame
 
             // Live tick on the controller: the keys become this tick's client state. A replay re-reads the recorded client state instead.
             if (simulationContext.Type is SimulationType.Forward && IsController(ControllerType.AnyController))
-                Component.Direction.Value = _frameDirection.ToNative();
+                Component.Direction.Value = _frameDirection;
 
             // The server's step for a tick whose client state never arrived: carry the last tick's instead of the defaults.
             if (stepDelta.IsClientStateMissing)
                 Component.TryGetLastState(isEveryMemberCarried: true);
 
             // Runs for the live tick, on the server once per server tick on one of the client's ticks, and again for every replayed tick.
-            Component.Position.Value = Step(Component.Position.Value.ToUnity(), Component.Direction.Value.ToUnity()).ToNative();
+            Component.Position.Value = Step(Component.Position.Value, Component.Direction.Value);
         }
 
         private Vector3 Step(Vector3 position, Vector2 direction)
         {
+            // Clamped here, where every peer clamps the same input, rather than before it is sent: -1, 0 and 1 arrive exactly, and a diagonal's 0.707 would not.
+            direction = Vector2.ClampMagnitude(direction, 1f);
             float seconds = 1f / CoreManager.NetworkLoopManager.TickRate;
 
             return position + new Vector3(direction.x, 0f, direction.y) * (_speed * seconds);
@@ -125,13 +125,13 @@ The engine does not move your Transform. Override the replay hooks to put the ob
 protected override void OnReplayStarting(ReplayReport replayReport)
 {
     // Controlled: the restored start. Another player's object: its pose as of the start tick.
-    transform.position = Component.Position.Value.ToUnity();
+    transform.position = Component.Position.Value;
 }
 
 protected override void OnReplayCompleted(ReplayReport replayReport)
 {
     // Controlled: the corrected present. Another player's object: back on its latest pose.
-    transform.position = Component.Position.Value.ToUnity();
+    transform.position = Component.Position.Value;
 }
 ```
 
@@ -149,7 +149,7 @@ protected override void OnReplayCompleted(ReplayReport replayReport)
 }
 ```
 
-To glide to a correction instead of jumping, construct the member with `correctionSmoothingTicks: 6` and render `InterpolatedValue`: it eases from the value that was on screen while `Value` is already correct. For an object you place on each tick instead, draw it through a `GraphicalSmoother`; see [Smoothing a predicted object with GraphicalSmoother](./graphical-smoother.md).
+To glide to a correction instead of jumping, draw the object through a `GraphicalSmoother`; see [Smoothing a predicted object with GraphicalSmoother](./graphical-smoother.md).
 
 ## Hold a crowd, or predict other players
 

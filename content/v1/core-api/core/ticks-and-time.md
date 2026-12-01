@@ -20,6 +20,7 @@ uint rate = coreManager.NetworkLoopManager.TickRate; // 60
 - The default is `NetworkLoopManager.DefaultTickRate` (30).
 - A rate outside `NetworkLoopManager.MinimumTickRate` (5) through `NetworkLoopManager.MaximumTickRate` (128) is clamped to the nearer bound and logged as a warning.
 - The rate cannot change mid-session. A new rate means a new `CoreManager`.
+- For a recommended rate by kind of game, see [Choosing tick rate, interpolation and redundancy](../state/choosing-tick-rate-interpolation-and-redundancy.md).
 
 ## Tick counts this peer's ticks
 

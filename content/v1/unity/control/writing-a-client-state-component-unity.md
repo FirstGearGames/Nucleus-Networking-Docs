@@ -4,31 +4,30 @@ title: "Sending client state from Unity"
 
 > **Driving the core API directly?** See [Client state](../../core-api/control/client-state-components.md).
 
-Client state is what the controlling client's player asked for this tick, such as a move direction or a jump press. The client sends it upstream every tick, and the server simulates the object from it. This page sends a direction from a `NucleusBehaviour` and moves the object on the server.
+Client state is what the controlling client's player asked for this tick, such as a move direction or a jump press. The client sends it upstream, and the server simulates the object from it. This page sends a direction from a `NucleusBehaviour` and moves the object on the server.
 
 ## Declare the client state in the component
 
-Declare client state as `NetworkMember<T0>` fields with `role: MemberRole.Predict`, in the object's own `NetworkComponent` beside the members the server computes from them. There is nothing else to add or register.
+Declare client state as `NetworkMember<T0>` fields with `role: PredictionRole.Predict`, in the object's own `NetworkComponent` beside the members the server computes from them. There is nothing else to add or register.
 
 ```csharp
 using Nucleus.Components;
 using Nucleus.Connections;
-using NumericsVector2 = System.Numerics.Vector2;
-using NumericsVector3 = System.Numerics.Vector3;
+using UnityEngine;
 
 namespace MyGame
 {
-    public partial class MoverComponent : NetworkComponent, IMemberWriteValidator<NumericsVector2>, IMemberWriteValidator<NumericsVector3>
+    public partial class MoverComponent : NetworkComponent, IMemberWriteValidator<Vector2>, IMemberWriteValidator<Vector3>
     {
-        // Client state: written by the controller on its live tick, sent upstream every tick.
-        public readonly NetworkMember<NumericsVector2> Direction = new(role: MemberRole.Predict);
+        // Client state: written by the controller on its live tick, sent upstream to the server.
+        public readonly NetworkMember<Vector2> Direction = new(role: PredictionRole.Predict);
         // A member only the server computes from it.
-        public readonly NetworkMember<NumericsVector3> Position = new();
+        public readonly NetworkMember<Vector3> Position = new();
 
         // Runs on the server for each tick of client state it takes. Write the member and decline to keep your own value instead.
-        public MemberWriteAction ValidateMemberWrite(NetworkMember<NumericsVector2> networkMember, NumericsVector2 proposedValue, Connection writingClientConnection)
+        public MemberWriteAction ValidateMemberWrite(NetworkMember<Vector2> networkMember, Vector2 proposedValue, Connection writingClientConnection)
         {
-            float length = proposedValue.Length();
+            float length = proposedValue.magnitude;
 
             if (length <= 1f)
                 return MemberWriteAction.Accept;
@@ -39,7 +38,7 @@ namespace MyGame
         }
 
         // Only the server moves this object, so a client write to the position is declined.
-        public MemberWriteAction ValidateMemberWrite(NetworkMember<NumericsVector3> networkMember, NumericsVector3 proposedValue, Connection writingClientConnection) => MemberWriteAction.Decline;
+        public MemberWriteAction ValidateMemberWrite(NetworkMember<Vector3> networkMember, Vector3 proposedValue, Connection writingClientConnection) => MemberWriteAction.Decline;
     }
 }
 ```
@@ -52,7 +51,6 @@ Read the keys in `Update` into a field, since a held key belongs to the rendered
 
 ```csharp
 using Nucleus.Connections;
-using Nucleus.Integrations.Unity.Serializers;
 using Nucleus.Integrations.Unity.Systems;
 using Nucleus.Managers.NetworkLoop;
 using Nucleus.Systems;
@@ -69,9 +67,9 @@ namespace MyGame
         protected override void OnSystemLinked()
         {
             if (IsStarted(Invoker.Server))
-                Component.Position.Value = transform.position.ToNative();
+                Component.Position.Value = transform.position;
             else
-                transform.position = Component.Position.Value.ToUnity();
+                transform.position = Component.Position.Value;
         }
 
         protected override void OnSystemUnlinked() => _frameDirection = Vector2.zero;
@@ -80,7 +78,7 @@ namespace MyGame
         {
             // Replace with your project's input system.
             if (IsController(ControllerType.Client))
-                _frameDirection = Vector2.ClampMagnitude(new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")), 1f);
+                _frameDirection = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
         }
 
         protected override void OnEarlyFixedUpdate(StepDelta stepDelta, SimulationContext simulationContext)
@@ -90,7 +88,7 @@ namespace MyGame
 
             // The controller's live tick: the keys become this tick's client state.
             if (simulationContext.Type is SimulationType.Forward && IsController(ControllerType.Client))
-                Component.Direction.Value = _frameDirection.ToNative();
+                Component.Direction.Value = _frameDirection;
 
             if (!IsStarted(Invoker.Server))
                 return;
@@ -99,13 +97,15 @@ namespace MyGame
             if (stepDelta.IsClientStateMissing)
                 Component.TryGetLastState(isEveryMemberCarried: true);
 
-            Component.Position.Value = Step(Component.Position.Value.ToUnity(), Component.Direction.Value.ToUnity()).ToNative();
+            Component.Position.Value = Step(Component.Position.Value, Component.Direction.Value);
         }
 
-        protected override void OnVariableUpdate(StepDelta stepDelta) => transform.position = Component.Position.InterpolatedValue.ToUnity();
+        protected override void OnVariableUpdate(StepDelta stepDelta) => transform.position = Component.Position.InterpolatedValue;
 
         private Vector3 Step(Vector3 position, Vector2 direction)
         {
+            // Clamped here, where every peer clamps the same input, rather than before it is sent: -1, 0 and 1 arrive exactly, and a diagonal's 0.707 would not.
+            direction = Vector2.ClampMagnitude(direction, 1f);
             float seconds = 1f / CoreManager.NetworkLoopManager.TickRate;
 
             return position + new Vector3(direction.x, 0f, direction.y) * (_speed * seconds);
@@ -123,7 +123,7 @@ The server steps the object on every server tick, one client tick at a time, thr
 
 When a tick's client state never arrived, `stepDelta.IsClientStateMissing` is true and the `Predict` members read their defaults until `TryGetLastState(isEveryMemberCarried)` carries the previous tick's values.
 
-- Declare a press as a bool with `isCarriedForward: false`, so `TryGetLastState(false)` leaves it at its default. A press lost with its packet is simply lost, and the server corrects the jump the client showed.
+- Declare a press as a `NetworkTrigger` and call `Set()` on it from `Update`. It lands on the next live tick, and `TryGetLastState(false)` leaves it at its default. A press lost with its packet is simply lost, and the server corrects the jump the client showed.
 - `TryGetLastState(isEveryMemberCarried, out SimulationContext lastStateSimulationContext)` also reports which tick the carried state came from. On the server, `simulationContext.RemoteTick - lastStateSimulationContext.RemoteTick` is how many ticks it has been carried, for example to stop a character once the client has been silent too long.
 - The controller's `Connection` counts late and dropped ticks as `ClientStateLateCount` and `ClientStateDroppedCount`.
 
@@ -148,4 +148,4 @@ Put this override in `MoverComponent`. Use the callback for presentation or to r
 
 ## Predict the result as well
 
-Here only the server moves the object, so the controller sees its own movement a round trip late. To move it at once, declare `Position` with `role: MemberRole.Validate`, run the step on the controller too, and let the engine replay it when the server's result differs. See [Replaying a correction in Unity](./reconcile-in-unity.md).
+Here only the server moves the object, so the controller sees its own movement a round trip late. To move it at once, declare `Position` with `role: PredictionRole.Validate`, run the step on the controller too, and let the engine replay it when the server's result differs. See [Replaying a correction in Unity](./reconcile-in-unity.md).

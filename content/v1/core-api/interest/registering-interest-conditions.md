@@ -20,6 +20,8 @@ networkSystem.AddInterestCondition(interestCondition);
 
 Both stack, and every condition can only restrict. `AddCondition` rejects a condition whose `Capabilities` is `InterestEffect.None` and logs an error. Register during setup; a condition registered mid-session reaches already-spawned objects only as they respawn.
 
+A client always holds the objects it controls, so no condition is asked about them for that client. The one exception is scenes: a client is never sent an object from a scene it has not loaded.
+
 ## Remove a condition
 
 `InterestManager.TryRemoveCondition` removes a global condition and returns `true` if it was registered. `NetworkSystem.TryRemoveInterestCondition` does the same for a system's own condition.
@@ -57,6 +59,7 @@ inventorySystem.AddInterestCondition(controllerOnlyInterestCondition);
 - When control moves, the next evaluation removes the object from the previous controller and spawns it for the new one.
 - A group is answered as one object, so every member is shown to a client that controls any one of them.
 - It holds no state, so one instance can be registered on any number of systems.
+- With host migration on, an object hidden this way is lost when a player other than its controller takes over as host, because that player never held it. Keep the real record of an inventory outside the session too, as [A handover can undo the old host's most recent changes](../transports/newfarm-host-migration.md#a-handover-can-undo-the-old-hosts-most-recent-changes) describes.
 
 **Register it per system, never globally.** Registered with `AddCondition`, it hides every object no client controls, so every server-controlled object disappears from every client.
 

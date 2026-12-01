@@ -124,7 +124,20 @@ public struct TokenRefusedNotice : IMessage
 }
 ```
 
-The client sends `TokenAuthentication` on its own connection as soon as it connects. The token is a bearer credential: until the transport is encrypted it can be read off the wire and replayed. Make it:
+The client sends `TokenAuthentication` to the server as soon as its link is up, from its `ConnectionLocalStateChanged` handler. Send it on the server connection from `TryGetServerConnection`, not on the handler's `Connection`, which is the client's own and cannot be sent to:
+
+```csharp
+coreManager.TransportManager.ConnectionLocalStateChanged += connectionStateChange =>
+{
+    if (connectionStateChange.Invoker is not Invoker.Client || connectionStateChange.Connection.LocalState is not LocalConnectionState.Connected)
+        return;
+
+    if (coreManager.TransportManager.TryGetServerConnection(out Connection serverConnection))
+        serverConnection.SendMessage(Channel.Reliable, new TokenAuthentication { Token = token });
+};
+```
+
+The token is a bearer credential: until the transport is encrypted it can be read off the network and replayed. Make it:
 
 - server-generated and unguessable;
 - opaque about the identity it maps to;

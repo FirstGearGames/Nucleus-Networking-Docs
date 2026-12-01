@@ -23,9 +23,9 @@ Every other setting is local: a server and its clients can run different `StateI
 
 | Setting | Default | Notes |
 |---|---|---|
-| `StateInterpolation` | 0 | Capped at `MaximumStateInterpolation` (7) when applied. |
+| `StateInterpolation` | `DefaultStateInterpolation` (2) | Capped at `MaximumStateInterpolation` (7) when applied. See [Choosing tick rate, interpolation and redundancy](../core-api/state/choosing-tick-rate-interpolation-and-redundancy.md). |
 | `GlobalRedundancy` | 0 | Only usable when the transport's default channel is unreliable. Capped at `StateInterpolation` on the server's sends. |
-| `ClientRedundancy` | 3 | Extra resends a pure client adds to everything it sends upstream, on top of `GlobalRedundancy`. Not capped. |
+| `ClientRedundancy` | 2 | Extra resends a pure client adds to everything it sends upstream, on top of `GlobalRedundancy`. Not capped. |
 | `StateRetentionMilliseconds` | 1000 | Capped at `MaximumStateRetentionMilliseconds` (2000). |
 | `PartialStateApplyEnabled` | true | A tick that loses some of its packets applies the ones that arrived. Off, the whole tick is discarded and recovered. The receiver's choice alone. |
 | `PredictionHistoryTicks` | `UnsetPredictionHistoryTicks` (0) | How many ticks of history `Predict` and `Validate` members keep. Unset, every client keeps `DefaultPredictionHistoryTicks` (64) and the server keeps two. |
@@ -112,4 +112,4 @@ Pro only.
 
 | Field | Default | Notes |
 |---|---|---|
-| `MaximumConnections` | `UnsetMaximumConnections` (0) | 0 accepts any number. Set it with `transport.SetMaximumConnections(uint)`; Synapse applies it at the next server start. |
+| `MaximumConnections` | `UnsetMaximumConnections` (0) | 0 uses the transport's own maximum, which `Transport.GetMaximumConnectionsCeiling()` reports: 4,096 for Synapse, and any number for a transport with no maximum of its own, such as the Steam and QUIC add-ons. Set it with `transport.SetMaximumConnections(uint)`, which can only lower that maximum; a higher number is lowered to it with a warning. Synapse applies it at the next server start. |

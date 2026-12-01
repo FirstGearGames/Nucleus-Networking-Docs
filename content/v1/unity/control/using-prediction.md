@@ -14,15 +14,15 @@ With prediction, the client runs the movement code itself the moment a key is pr
 
 Prediction only helps the player who controls the object; everyone else sees the server's values. Read [When prediction is worth its cost](./when-prediction-is-worth-it.md) before predicting anything other than a player's own character.
 
-## Every predicted member has one of three roles
+## Every member of a predicted object has one of three jobs
 
-Prediction is chosen per `NetworkMember<T0>`, with the `role` constructor argument:
+Prediction is chosen per `NetworkMember<T0>`, with the `role` constructor argument. A member built without one is replicated:
 
 | Role | What it holds | Who writes it |
 | --- | --- | --- |
-| `MemberRole.Predict` | What the player asked for this tick, such as a walk direction or a jump press. This is called client state. | The controlling client, on its live tick. The server receives it every tick. |
-| `MemberRole.Validate` | What the movement code works out from the client state, such as a position or a vertical speed. | Every peer that runs the movement code. The server never takes the client's value; the client compares its own with the server's. |
-| `MemberRole.Replicate` (the default) | Anything only the server decides, such as health. | The server. |
+| `PredictionRole.Predict` | What the player asked for this tick, such as a walk direction or a jump press. This is called client state. | The controlling client, on its live tick. The server receives it every tick. |
+| `PredictionRole.Validate` | What the movement code works out from the client state, such as a position or a vertical speed. | Every peer that runs the movement code. The server never takes the client's value; the client compares its own with the server's. |
+| No role (a replicated member) | Anything only the server decides, such as health. | The server. |
 
 The usual predicted object uses all three. Nearly every prediction bug comes from a value in the wrong role.
 
@@ -31,9 +31,8 @@ The usual predicted object uses all three. Nearly every prediction bug comes fro
 Put the members and the movement code in a `NetworkComponent`. A component runs on every peer whether or not a scene object is linked to it, so the client and the server both run the code.
 
 ```csharp
-using CodeBoost.Types;
 using Nucleus.Components;
-using NumericsVector3 = System.Numerics.Vector3;
+using UnityEngine;
 
 namespace MyGame
 {
@@ -41,13 +40,13 @@ namespace MyGame
     {
         // Client state: what the player asked for this tick.
         // The walk direction: x in X, z in Y.
-        public readonly NetworkMember<Vector2Int> MoveDirection = new(role: MemberRole.Predict);
-        public readonly NetworkMember<bool> IsJumpPressed = new(role: MemberRole.Predict, isCarriedForward: false);
+        public readonly NetworkMember<Vector2Int> MoveDirection = new(role: PredictionRole.Predict);
+        public readonly NetworkTrigger IsJumpPressed = new();
 
         // Results: what the movement code works out from the client state.
-        public readonly NetworkMember<NumericsVector3> Position = new(role: MemberRole.Validate, accuracy: ValueAccuracy);
-        public readonly NetworkMember<float> VerticalSpeed = new(role: MemberRole.Validate, accuracy: ValueAccuracy);
-        public readonly NetworkMember<bool> IsGrounded = new(role: MemberRole.Validate);
+        public readonly NetworkMember<Vector3> Position = new(role: PredictionRole.Validate, accuracy: ValueAccuracy);
+        public readonly NetworkMember<float> VerticalSpeed = new(role: PredictionRole.Validate, accuracy: ValueAccuracy);
+        public readonly NetworkMember<bool> IsGrounded = new(role: PredictionRole.Validate);
 
         // Only the server changes health, so it keeps the default role. This causes desyncs intentionally, to show prediction validation.
         public readonly NetworkMember<ushort> Health = new();
@@ -59,8 +58,8 @@ namespace MyGame
 
 Three choices in this declaration matter:
 
-- **The walk direction is whole numbers.** It is a `CodeBoost.Types.Vector2Int` (not Unity's `Vector2Int`) whose axes are each -1, 0 or 1. A normalized float direction would be rounded on its way to the server, so the server would walk slightly differently and the client would be corrected every tick. Send client state in a form that arrives exactly as written.
-- **The jump press is never carried forward.** `IsJumpPressed` is true only on the tick jump was pressed, and `isCarriedForward: false` keeps it false on a tick whose client state was lost, so the server never jumps twice for one press. A press lost with its packet is simply lost, and the server corrects the jump the client showed.
+- **The walk direction is whole numbers.** It is a `Vector2Int` whose axes are each -1, 0 or 1. A normalized float direction would be rounded on its way to the server, so the server would walk slightly differently and the client would be corrected every tick. Send client state in a form that arrives exactly as written.
+- **The jump press is a `NetworkTrigger`.** A `NetworkTrigger` is a `Predict` bool for a one-tick press. Calling `Set()` from any update holds the press until the controlling peer's next live tick, which reads it as true and sends it with that tick's client state. It is not carried forward, so it reads false on a tick whose client state was lost and the server never jumps twice for one press. A press lost with its packet is simply lost, and the server corrects the jump the client showed.
 - **Each float result has an accuracy.** A `Validate` member is only as precise as its `accuracy`, on both peers. Choose one your movement can tolerate; 0.01 is a centimetre for a position.
 
 ## Step 2: Write the movement code once, in OnEarlyFixedUpdate
@@ -97,20 +96,20 @@ public partial class JumperComponent
     private void Move(float deltaSeconds)
     {
         Vector2Int moveDirection = MoveDirection.Value;
-        NumericsVector3 position = Position.Value;
-        float diagonal = moveDirection.X != 0 && moveDirection.Y != 0 ? 1.41421354f : 1f;
+        Vector3 position = Position.Value;
+        float diagonal = moveDirection.x != 0 && moveDirection.y != 0 ? 1.41421354f : 1f;
 
-        position.X += moveDirection.X / diagonal * MoveSpeed * deltaSeconds;
-        position.Z += moveDirection.Y / diagonal * MoveSpeed * deltaSeconds;
+        position.x += moveDirection.x / diagonal * MoveSpeed * deltaSeconds;
+        position.z += moveDirection.y / diagonal * MoveSpeed * deltaSeconds;
 
         float verticalSpeed = VerticalSpeed.Value - Gravity * deltaSeconds;
-        position.Y += verticalSpeed * deltaSeconds;
+        position.y += verticalSpeed * deltaSeconds;
 
-        bool isGrounded = position.Y <= 0f;
+        bool isGrounded = position.y <= 0f;
 
         if (isGrounded)
         {
-            position.Y = 0f;
+            position.y = 0f;
             verticalSpeed = 0f;
         }
 
@@ -130,31 +129,20 @@ Follow these rules inside the movement code, or the client and the server will d
 
 ## Step 3: Read the keys in Update and write them on the live tick
 
-Read the device in `Update`, since a key press belongs to a rendered frame. Hand it to the component, and write it into the `Predict` members only on the controlling peer's live tick (`SimulationType.Forward`). A replayed tick reads the client state recorded for it and must never overwrite it.
+Read the device in `Update`, since a key press belongs to a rendered frame. Hand the walk direction to the component, and write it into its `Predict` member only on the controlling peer's live tick (`SimulationType.Forward`). A replayed tick reads the client state recorded for it and must never overwrite it. The jump press needs none of this: `IsJumpPressed.Set()` can be called from `Update`, and the trigger lands the press on the next live tick itself.
 
 Add this to the component:
 
 ```csharp
 public Vector2Int IntendedMoveDirection;
 
-private bool _isJumpPressPending;
-
-public void PressJump() => _isJumpPressPending = true;
-
-private void WriteClientState()
-{
-    MoveDirection.Value = IntendedMoveDirection;
-
-    IsJumpPressed.Value = _isJumpPressPending;
-    _isJumpPressPending = false;
-}
+private void WriteClientState() => MoveDirection.Value = IntendedMoveDirection;
 
 public override void OnReturn()
 {
     base.OnReturn();
 
     IntendedMoveDirection = default;
-    _isJumpPressPending = false;
 }
 ```
 
@@ -184,10 +172,10 @@ namespace MyGame
                 return;
 
             // Replace with your project's input system.
-            Component.IntendedMoveDirection = new(Mathf.RoundToInt(Input.GetAxisRaw("Horizontal")), Mathf.RoundToInt(Input.GetAxisRaw("Vertical")));
+            Component.IntendedMoveDirection = new((int)Input.GetAxisRaw("Horizontal"), (int)Input.GetAxisRaw("Vertical"));
 
             if (Input.GetKeyDown(KeyCode.Space))
-                Component.PressJump();
+                Component.IsJumpPressed.Set();
         }
     }
 }
@@ -217,9 +205,9 @@ public partial class JumperComponent : NetworkComponent, IMemberWriteValidator<V
 {
     public MemberWriteAction ValidateMemberWrite(NetworkMember<Vector2Int> networkMember, Vector2Int proposedValue, Connection writingClientConnection)
     {
-        Vector2Int clampedValue = new(System.Math.Clamp(proposedValue.X, -1, 1), System.Math.Clamp(proposedValue.Y, -1, 1));
+        Vector2Int clampedValue = new(Mathf.Clamp(proposedValue.x, -1, 1), Mathf.Clamp(proposedValue.y, -1, 1));
 
-        if (clampedValue.X == proposedValue.X && clampedValue.Y == proposedValue.Y)
+        if (clampedValue == proposedValue)
             return MemberWriteAction.Accept;
 
         networkMember.Value = clampedValue;
@@ -240,31 +228,16 @@ if (CoreManager.TransportManager.IsServerStarted)
 
 ## Step 5: Draw the object every frame, and smooth the corrections
 
-The members change once per tick, but the screen draws many frames per tick. There are two ways to draw smoothly between ticks.
-
-The first, which the demo uses, is to place the object each tick and let a `GraphicalSmoother` glide a child graphic between those places. Put the collider and the root on the object, the mesh on a child, add a `GraphicalSmoother`, and place the root in the behaviour's own `OnEarlyFixedUpdate`:
+The members change once per tick, but the screen draws many frames per tick. To draw smoothly between ticks, place the object each tick and let a `GraphicalSmoother` glide a child graphic between those places, as the demo does. Put the collider and the root on the object, the mesh on a child, add a `GraphicalSmoother`, and place the root in the behaviour's own `OnEarlyFixedUpdate`:
 
 ```csharp
 protected override void OnEarlyFixedUpdate(StepDelta stepDelta, SimulationContext simulationContext)
 {
-    System.Numerics.Vector3 position = Component.Position.Value;
-    transform.position = new(position.X, position.Y, position.Z);
+    transform.position = Component.Position.Value;
 }
 ```
 
 The component's step has already run for that tick, because a system runs its components before its behaviours. The smoother also glides across a correction, so a taken-back jump drops smoothly instead of snapping. See [Smoothing a predicted object with GraphicalSmoother](./graphical-smoother.md).
-
-The second is to render `InterpolatedValue` from `Update` and construct the member with `correctionSmoothingTicks`:
-
-```csharp
-public readonly NetworkMember<NumericsVector3> Position = new(role: MemberRole.Validate, accuracy: ValueAccuracy, correctionSmoothingTicks: 6);
-```
-
-```csharp
-private void Update() => transform.position = Component.Position.InterpolatedValue.ToUnity();
-```
-
-`Value` is corrected at once, so the simulation is always right, while `InterpolatedValue` eases from what was on screen over six ticks.
 
 ## Step 6: Play effects once, on the live tick
 
@@ -287,7 +260,7 @@ During a replayed tick, remote calls, messages, predicted spawns, collection and
 A jump the client played and the server refused has already been seen. To react, for example to cancel a jump sound or show a hit marker as missed, listen for the correction. `OnMembersChanged` on the component reports `MemberChangeDirection.Correction` for the members a correction changed, and `TryGetPreRewindValue` gives the value that was on screen before it:
 
 ```csharp
-public readonly NetworkMember<ushort> JumpCount = new(role: MemberRole.Validate);
+public readonly NetworkMember<ushort> JumpCount = new(role: PredictionRole.Validate);
 
 public override void OnMembersChanged(ulong memberFlags, MemberChangeDirection memberChangeDirection)
 {

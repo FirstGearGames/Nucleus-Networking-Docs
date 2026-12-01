@@ -8,12 +8,10 @@ The source generator reports in the Unity console alongside ordinary compile err
 
 | Id | Severity | Stage |
 |---|---|---|
-| `NETWORKTYPEFINDER00` | Warning | Type discovery |
 | `NETWORKTYPEFINDER01` | Error | Type discovery |
 | `GENERATION000` | Error | Generation: invalid type |
 | `GENERATION001` | Error | Generation: invalid Roslyn type |
 | `GENERATION002` | Error | Generation: comparer or operation stage |
-| `GENERATION003` | Warning | Generation: comparer or operation stage (declared, not currently raised) |
 | `GENERATION004` | Warning | Generation: two networked messages or calls hash to the same wire id |
 | `SERIALIZERS000` | Error | Serializer generation |
 | `SERIALIZERS001` | Warning | Serializer generation |
@@ -33,7 +31,7 @@ The generator found no serializer for that member's type. Fix it one of two ways
 - **Marker struct.** If the type lives in an assembly you do not control (a `System.Numerics` type, a third-party math type), add it as a field on a marker struct carrying `[NetworkType]`. See [Reaching Types You Cannot Annotate](../../core-api/wire/external-network-types.md).
 - **Hand-written serializer.** If the type needs custom read and write logic. See [Writing a Custom Serializer](../../core-api/wire/custom-serializers.md).
 
-A `UnityEngine` type such as `Vector3` or `Quaternion` does not raise this warning, because it builds as a plain struct. Declare the `System.Numerics` equivalent anyway; see [Unity Types and System.Numerics](./unity-and-system-numerics-types.md).
+A `UnityEngine` type such as `Vector3` or `Quaternion` does not raise this warning; it works in a member as it is. See [Unity Types and System.Numerics](./unity-and-system-numerics-types.md).
 
 `SERIALIZERS000` is the error-level version: a required serializer is missing or malformed so badly the generator cannot continue, for example `A [Write/Read] serializer could not be found for [Type].` or a type over the maximum networked member count. Fix it the same way.
 
