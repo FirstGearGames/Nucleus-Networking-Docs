@@ -11,7 +11,6 @@ Attributes on the fields and properties of a networked type change what is sent 
 | `[OptionalGroup]` | A field or property | Sends the members that share a group name together, or none of them. |
 | `[Accuracy]` | A float field or property | Sets the accuracy the member is sent at. |
 | `[Compression]` | A field or property | Sets the compression level the member is sent at. |
-| `[MaximumCount]` | A list, array or dictionary | Refuses a received collection that holds more elements. |
 | `[WholeDelta]` | A class or struct | Sends the whole value whenever any of its members changes. |
 
 All of them are in the `Nucleus.Serializers` namespace.
@@ -106,14 +105,9 @@ public float Stamina;
 
 For what accuracy and compression level mean, see [Compression, Accuracy and Per-Type Registrations](./compression-accuracy-and-registrations.md).
 
-## Cap the size of a collection a peer can send
+## Check what a client sends with a write validator
 
-```csharp
-[MaximumCount(8)]
-public List<int> ItemIds;
-```
-
-A list, array or dictionary received with more elements than the maximum is malformed data: the value is refused and the sender is reported, as for any other value that cannot be read. Your own peer can still send more, so check the count where you set it.
+These attributes choose what is sent; they do not judge it. To check a value a client writes, such as how many items a list holds or whether a number is in range, use a write validator rather than the type or its serializer. See [Judging and arbitrating client writes](../state/validating-client-writes.md).
 
 ## Send a type whole when its members change together
 

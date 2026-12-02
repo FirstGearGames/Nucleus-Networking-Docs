@@ -14,7 +14,7 @@ Applies to a field or property. The generator skips the member entirely and prod
 
 ## Field attributes choose what a type sends
 
-`[WriteIf]`, `[SkipIfDefault]`, `[OptionalGroup]`, `[Accuracy]`, `[Compression]`, `[MaximumCount]` and `[WholeDelta]` change what is sent for the fields of a type. See [Choosing What a Type Sends](./field-serialization-attributes.md).
+`[WriteIf]`, `[SkipIfDefault]`, `[OptionalGroup]`, `[Accuracy]`, `[Compression]` and `[WholeDelta]` change what is sent for the fields of a type. See [Choosing What a Type Sends](./field-serialization-attributes.md).
 
 ## [NetworkBundle(ushort)] sets an assembly's bundle id
 

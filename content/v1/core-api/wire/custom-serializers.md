@@ -2,7 +2,7 @@
 title: "Writing a Custom Serializer"
 ---
 
-Read [Choosing What a Type Sends](./field-serialization-attributes.md) first, because you may not need a custom serializer. Attributes on a type's fields can leave a field out while it is not needed, skip a field at its usual value, send fields as a group, set a field's own accuracy or compression level, cap a collection, and send the whole type when it changes. A hand-written serializer ignores those attributes.
+Read [Choosing What a Type Sends](./field-serialization-attributes.md) first, because you may not need a custom serializer. Attributes on a type's fields can leave a field out while it is not needed, skip a field at its usual value, send fields as a group, set a field's own accuracy or compression level, and send the whole type when it changes. A hand-written serializer ignores those attributes.
 
 ## Write one only when you need a specific encoding
 
