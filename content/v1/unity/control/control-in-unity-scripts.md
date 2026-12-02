@@ -31,6 +31,17 @@ public class Health : NucleusBehaviour<HealthComponent>
 
 `IsController` returns false while no system is linked, so it is safe to call anytime.
 
+## Use the system another script holds with System Source
+
+Every script that declares components gets a system of its own, so a second script declaring the components a `NetworkTransform` declares gives the object a second system. To use the system another script on the same object holds, drag that script into the behaviour's **System Source** field. On an object with several systems, such as a hull and a turret that each have a `NetworkTransform`, this is also how a script picks the one it works with.
+
+1. Select the object and find your `NucleusBehaviour` in the Inspector.
+2. Drag the script whose system it should use, such as the turret's `NetworkTransform`, into **System Source**.
+
+The behaviour then links that script's system, and `Component` is that system's component. A `NucleusBehaviour<TComponent0>` with a source declares nothing of its own, and the source's system must carry `TComponent0`, or the behaviour links nothing and logs an error.
+
+To change the source while playing, call `TrySetSystemSource(script)`, or pass `null` to go back to the behaviour's own system. It returns `false` and logs an error for a script on another object, a destroyed script, and a source that leads back to the behaviour.
+
 ## Use the loud guards only for programming errors
 
 `EnsureIsController(ControllerType)` and `EnsureIsStarted(Invoker)` return the same answer as `IsController` and `IsStarted`, but log a warning naming the calling member when it is false, once per calling member on each behaviour.
