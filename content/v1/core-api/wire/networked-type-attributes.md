@@ -6,7 +6,9 @@ Most code needs none of these attributes. A type reached through a `NetworkMembe
 
 ## [NetworkType] makes the generator serialize a type it cannot otherwise find
 
-Applies to a class, struct or enum. Use it only for a type nothing reaches through a `NetworkMember<T0>` field, such as one that is only boxed or reflected into. It also marks the structs described in [Reaching Types You Cannot Annotate](./external-network-types.md).
+Applies to a class, struct, enum or interface. Use it only for a type nothing reaches through a `NetworkMember<T0>` field, such as one that is only boxed or reflected into. It also marks the structs described in [Reaching Types You Cannot Annotate](./external-network-types.md).
+
+On a class that is not sealed, or on an interface, it also lets a field of that type hold any subclass marked `[NetworkType]`; see [Sending Subclasses Through a Base Type](./sending-subclasses.md).
 
 ## [NetworkIgnore] excludes a member from generation
 

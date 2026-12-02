@@ -8,6 +8,10 @@
     "title": "Choosing What a Type Sends"
   },
   {
+    "slug": "sending-subclasses",
+    "title": "Sending Subclasses Through a Base Type"
+  },
+  {
     "slug": "compression-accuracy-and-registrations",
     "title": "Compression, Accuracy and Per-Type Registrations"
   },
