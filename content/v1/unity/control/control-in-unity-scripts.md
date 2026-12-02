@@ -31,16 +31,25 @@ public class Health : NucleusBehaviour<HealthComponent>
 
 `IsController` returns false while no system is linked, so it is safe to call anytime.
 
-## Use the system another script holds with System Source
+## Choose which system a script uses
 
-Every script that declares components gets a system of its own, so a second script declaring the components a `NetworkTransform` declares gives the object a second system. To use the system another script on the same object holds, drag that script into the behaviour's **System Source** field. On an object with several systems, such as a hull and a turret that each have a `NetworkTransform`, this is also how a script picks the one it works with.
+Every `NucleusBehaviour` has a **System** setting in the Inspector:
+
+| System | The script uses |
+|---|---|
+| **Self** | A system of its own. This is the default for `NucleusBehaviour<TComponent0>`. On the non-generic `NucleusBehaviour` it is a system with no components, for a script that wants its own control and calls. |
+| **First** | The object's first system. This is the default for the non-generic `NucleusBehaviour`. |
+| **Script** | The system another script on the same object holds, named in the **System Source** field beneath it. |
+
+Every script that declares components gets a system of its own, so a second script declaring the components a `NetworkTransform` declares gives the object a second system. To use the transform's system instead:
 
 1. Select the object and find your `NucleusBehaviour` in the Inspector.
-2. Drag the script whose system it should use, such as the turret's `NetworkTransform`, into **System Source**.
+2. Set **System** to **Script**.
+3. Drag the script whose system it should use, such as the turret's `NetworkTransform`, into **System Source**.
 
-The behaviour then links that script's system, and `Component` is that system's component. A `NucleusBehaviour<TComponent0>` with a source declares nothing of its own, and the source's system must carry `TComponent0`, or the behaviour links nothing and logs an error.
+The behaviour then links that script's system, and `Component` is that system's component. With **First** or **Script**, a `NucleusBehaviour<TComponent0>` declares nothing of its own, and the chosen system must carry `TComponent0`, or the behaviour links nothing and logs an error.
 
-To change the source while playing, call `TrySetSystemSource(script)`, or pass `null` to go back to the behaviour's own system. It returns `false` and logs an error for a script on another object, a destroyed script, and a source that leads back to the behaviour.
+To change it while playing, call `TrySetSystemAttachment(SystemAttachment.Script, script)`, or pass `SystemAttachment.Self` or `SystemAttachment.First` with no script. It returns `false` and logs an error for a script on another object, a destroyed script, and a source that leads back to the behaviour. Every peer must make the same choice when it is **Self**, because it adds a system to the object.
 
 ## Use the loud guards only for programming errors
 
