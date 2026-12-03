@@ -81,12 +81,12 @@ public class NetworkStatsReadout : MonoBehaviour, INetworkLoopStepCallback
 
 Read the counters from a network loop step callback (`LateVariableUpdate` above, or any other `NetworkLoopSteps` value). `Update` has no fixed order relative to the loop's own work and can read a counter partway through an update.
 
-## See what sent the bytes in the Traffic tab
+## See what sent the bytes in the Bandwidth tab
 
-The **Sent By** list on the window's **Traffic** tab names each member, client state, message and call that sent bytes, largest first. It is a Pro feature that Nucleus counts in the editor and in development builds only, never in a release build. See [The Traffic tab](./developer-tools-in-unity.md) for how to read it, and [Network statistics](../../core-api/diagnostics/network-statistics.md) to read the same figures from a script.
+The window's **Bandwidth** tab graphs what this peer sent and received on each tick of the last minute, and breaks any tick down by component, member, object, message and call. It is a Pro feature that Nucleus records in the editor and in development builds only, never in a release build. See [The Bandwidth tab](./developer-tools-in-unity.md) for how to use it, and [Network statistics](../../core-api/diagnostics/network-statistics.md) to read the same figures from a script.
 
 ## The demo HUD is sample code
 
 The demos include a full diagnostics HUD, `NetworkDiagnosticsHud`, with providers for role, round-trip time, bandwidth, state-packet bandwidth and per-object bandwidth. It is part of the demos, not the integration your project links against, so if you copy it into your project you maintain the copy.
 
-There is no per-object bandwidth counter. The demo's `NetworkObjectBandwidthStatisticProvider` estimates one by dividing bandwidth by `SystemManager.StartedSystemCount`, and you can do the same in your own readout.
+The demo's `NetworkObjectBandwidthStatisticProvider` estimates bandwidth per object by dividing bandwidth by `SystemManager.StartedSystemCount`. To see what each object actually sent, use the Bandwidth tab.

@@ -37,9 +37,9 @@ long bytesPerSecond = after - before;
 
 Divide a state bit difference by eight to get bytes.
 
-## See what sent the bytes
+## See what sent the bytes, tick by tick
 
-`TransportManager.TrafficStatistics` breaks down what this peer sends by each member of each component type, each component's client state, and each message and call type. It is a Pro feature, and it is off until you enable it.
+`TransportManager.TrafficStatistics` records what this peer sends and receives on each tick of the last 60 seconds: each component type and how many times it was sent, each of its members, the objects that sent the most, client state, and each message and call type. It is a Pro feature, and it is off until you enable it.
 
 ```csharp
 using System;
@@ -49,22 +49,33 @@ using Nucleus.Managers.Transports;
 TrafficStatistics trafficStatistics = coreManager.TransportManager.TrafficStatistics;
 trafficStatistics.Enable();
 
-// ... let the session run ...
+// ... let the session run, then hold the history still while you read it ...
+trafficStatistics.Disable();
 
+List<TrafficTick> trafficTicks = new();
 List<TrafficEntry> trafficEntries = new();
-trafficStatistics.GetEntries(trafficEntries);
 
-foreach (TrafficEntry trafficEntry in trafficEntries)
-    Console.WriteLine($"{trafficEntry.Kind} {trafficEntry.Type.Name} {trafficEntry.MemberName}: {trafficEntry.BitsSent / 8} bytes in {trafficEntry.SendCount} sends");
+trafficStatistics.GetTicks(TrafficDirection.Sent, trafficTicks);
+
+foreach (TrafficTick trafficTick in trafficTicks)
+{
+    trafficStatistics.TryGetEntries(TrafficDirection.Sent, trafficTick.Tick, trafficEntries);
+
+    foreach (TrafficEntry trafficEntry in trafficEntries)
+        Console.WriteLine($"Tick {trafficTick.Tick}: {trafficEntry.Kind} {trafficEntry.Type.Name} {trafficEntry.MemberName} sent {trafficEntry.Count} times, {trafficEntry.Bits / 8} bytes");
+}
+
+trafficStatistics.Enable();
 ```
 
-- `Kind` says what an entry counts: `MemberFull` is a member sent whole, as when an object spawns for a peer, `MemberDelta` is a member sent as an update, `ClientState` is what a controlling client sends the server, and `Message` and `Rpc` are messages and remote calls.
-- A value sent to ten peers counts ten times, in both `BitsSent` and `SendCount`.
-- The entries add up to less than `TotalBytesSent`, because the engine's own overhead and redundant resends belong to no entry.
-- `Clear` sets every count back to zero, and `Disable` stops counting and keeps the counts.
-- Enable it in development builds only, because every send is counted while it is on. Reuse one list for `GetEntries`: once each kind of traffic has been sent once, counting and reading allocate nothing.
-- In the Free edition, `Enable` does nothing and `GetEntries` returns no entries.
+- `GetTicks` lists each tick that had traffic, oldest first. `TotalBytes` is everything the transports moved that tick, and `NamedBits` is the part the entries name. The rest is the engine's own overhead and resends.
+- `Kind` says what an entry counts: `Component` is a component type, `MemberFull` and `MemberDelta` are a member sent whole or as an update, `Object` is one object's share of a component type, `ClientState` is what a controlling client sends the server, and `Message` and `Rpc` are messages and remote calls.
+- An `Object` entry names its object by `SystemId`. Each tick keeps the 20 objects of each component type that sent the most, and one entry whose `SystemId` is `NetworkSystem.UnsetId` sums the rest.
+- A value sent to ten peers counts ten times. Received state is counted on the tick it is applied, which can be a tick or two after it arrived.
+- `Disable` stops recording and keeps every tick, so the tick you are reading does not drop off. `Enable` resumes recording, and `Clear` forgets every tick.
+- Enable it in development builds only, because every send and read is recorded while it is on. Reuse your lists: once the history is full, recording and reading allocate nothing.
+- In the Free edition, `Enable` does nothing and no tick is reported.
 
 ## Compare two runs to measure one feature
 
-The counters and the breakdown cover the whole manager, not one object. To measure one feature, read them with it on, then off, and compare. A test can assert on `TotalStatePacketPayloadBitsSent` and `TotalStatePacketPayloadBitsReceived` to catch a bandwidth regression.
+To measure one feature, read the counters with it on, then off, and compare. A test can assert on `TotalStatePacketPayloadBitsSent` and `TotalStatePacketPayloadBitsReceived` to catch a bandwidth regression.

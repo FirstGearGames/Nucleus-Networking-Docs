@@ -7,6 +7,7 @@ title: "Developer tools in the editor"
 | `NetworkCorrectionVisualizer` | Component, added under a networked object | Where and how far did prediction correct this object? |
 | `NetworkInterestOverlay` | Component, added under a networked object | What is this object's controller being sent? |
 | Traffic tab | **Tools > Nucleus**, then the **Traffic** tab | What is this session sending and receiving, and how healthy are its connections right now? |
+| Bandwidth tab (Pro) | **Tools > Nucleus**, then the **Bandwidth** tab | Which components, members, objects, messages and calls sent or received the bytes of a tick? |
 | Validate Network Prefabs | **Tools > Nucleus**, then the **Build** tab | Will my networked prefabs spawn correctly? |
 
 None of them change the session, apart from the Traffic tab's control buttons and simulated conditions. Remove or switch off the two components before you ship.
@@ -63,11 +64,24 @@ Open **Tools > Nucleus** and select the **Traffic** tab. Outside play mode it of
 - **Controls**: **Start Server** or **Stop Server**, **Start Client** or **Stop Client**, and **Start Host** while neither side runs.
 - **Session**: average frame time, the tick rate in ticks per second and milliseconds per tick, reconciles, and tick drift (how far the measured tick rate strays from the configured one). Frame time turns amber when a frame lasts longer than a tick, and tick drift turns amber past five percent of the tick rate. A server under its rate is falling behind; a client away from it is having its clock adjusted to keep its input arriving on time.
 - **Bandwidth**: bytes sent and received per second, total bytes sent and received, a graph of both rates over the last minute, and how much of each direction is replicated state.
-- **Sent By** (Pro): what this peer sent, largest first. Each row is a member of a component type, marked **(whole)** when it was sent in full as an object spawned for a peer, a component's client state, or a message or call type, with its bytes, its share of everything sent and how many times it was sent. A value sent to ten peers counts ten times. **Clear** starts the counts again. Nucleus counts this in the editor and in development builds only.
 - **World**: connections, started systems, networked objects in the open scenes, and spawns that interest management admitted and deferred, followed by the session's redundancy, state interpolation, state retention and partial apply settings.
 - **Network conditions**: on a server or host, one row per client with the round trip latency, jitter and packet loss that client reported; on a client, the same figures for its link to the server. A dash means not measured yet. Under them, **Simulated conditions** has a **Simulate** toggle that delays, drops and reorders packets on every transport, presets from **Perfect** through **LAN**, **Broadband**, **Wi-Fi** and **Mobile** to **Awful**, and the **Latency (ms)**, **Jitter (ms)**, **Packet Loss** and **Out Of Order** values. These are settings of the scene's `UnityTransportManager`, so they save with the scene, and a change in play mode applies straight away.
 
 A server or host shows **reconciles sent**, the corrections it sent its clients. A client shows **reconciles received**, counting only objects still in the scene. To see both, open the window in both editors (see [Testing with two editors](../../start-here/testing-with-two-editors.md)).
+
+## The Bandwidth tab
+
+The Bandwidth tab is part of Nucleus Pro. Nucleus records it in the editor and in development builds only.
+
+1. Open **Tools > Nucleus** and select the **Bandwidth** tab.
+2. Enter play mode. The **Sent per tick** and **Received per tick** graphs show the last minute. A tick that moved more than twice the average is drawn in amber.
+3. Click a tick on either graph, or press **Largest sent** or **Largest received**. Recording freezes and a white line marks the tick.
+4. Read the breakdown under the graphs. It shows the tick's total, the part the rows name, and the engine's overhead, then every component type with how many times it was sent: `PlayerHealth (40)` means that component was sent 40 times that tick.
+5. Expand a component to see each member it sent, whole or as a change, with how many times and the bytes per send, then the objects that sent the most. Click an object to select it in the scene.
+6. Type in the search box to find a component, member or object. Turn on **Hide engine traffic** to leave out Nucleus's own messages, and press **Copy** to copy the breakdown as text.
+7. Press **Resume** to start recording again.
+
+One tick is shown at a time, from either graph. A member that was not sent that tick is not listed. A value sent to ten peers counts ten times.
 
 ## Validating your networked prefabs
 
