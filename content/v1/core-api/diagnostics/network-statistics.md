@@ -71,7 +71,7 @@ trafficStatistics.Enable();
 - `GetTicks` lists each tick that had traffic, oldest first. `TotalBytes` is everything the transports moved that tick, and `NamedBits` is the part the entries name. The rest is the engine's own overhead and resends.
 - `Kind` says what an entry counts: `Component` is a component type, `MemberFull` and `MemberDelta` are a member sent whole or as an update, `Object` is one object's share of a component type, `ClientState` is what a controlling client sends the server, and `Message` and `Rpc` are messages and remote calls.
 - An `Object` entry names its object by `SystemId`. Each tick keeps the 20 objects of each component type that sent the most, and one entry whose `SystemId` is `NetworkSystem.UnsetId` sums the rest.
-- A value sent to ten peers counts ten times. Received state is counted on the tick it is applied, which can be a tick or two after it arrived.
+- A value sent to ten peers counts ten times. Received state is counted on the tick it arrived, though it is applied a tick or two later.
 - `Disable` stops recording and keeps every tick, so the tick you are reading does not drop off. `Enable` resumes recording, and `Clear` forgets every tick.
 - Enable it in development builds only, because every send and read is recorded while it is on. Reuse your lists: once the history is full, recording and reading allocate nothing.
 - In the Free edition, `Enable` does nothing and no tick is reported.
