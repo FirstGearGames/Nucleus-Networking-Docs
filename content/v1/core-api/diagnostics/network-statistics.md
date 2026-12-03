@@ -37,6 +37,34 @@ long bytesPerSecond = after - before;
 
 Divide a state bit difference by eight to get bytes.
 
-## No counter attributes cost to one object
+## See what sent the bytes
 
-The counters cover the whole manager. To measure one feature, read the counters with it on, then off, and compare. A test can assert on `TotalStatePacketPayloadBitsSent` and `TotalStatePacketPayloadBitsReceived` to catch a bandwidth regression.
+`TransportManager.TrafficStatistics` breaks down what this peer sends by each member of each component type, each component's client state, and each message and call type. It is a Pro feature, and it is off until you enable it.
+
+```csharp
+using System;
+using System.Collections.Generic;
+using Nucleus.Managers.Transports;
+
+TrafficStatistics trafficStatistics = coreManager.TransportManager.TrafficStatistics;
+trafficStatistics.Enable();
+
+// ... let the session run ...
+
+List<TrafficEntry> trafficEntries = new();
+trafficStatistics.GetEntries(trafficEntries);
+
+foreach (TrafficEntry trafficEntry in trafficEntries)
+    Console.WriteLine($"{trafficEntry.Kind} {trafficEntry.Type.Name} {trafficEntry.MemberName}: {trafficEntry.BitsSent / 8} bytes in {trafficEntry.SendCount} sends");
+```
+
+- `Kind` says what an entry counts: `MemberFull` is a member sent whole, as when an object spawns for a peer, `MemberDelta` is a member sent as an update, `ClientState` is what a controlling client sends the server, and `Message` and `Rpc` are messages and remote calls.
+- A value sent to ten peers counts ten times, in both `BitsSent` and `SendCount`.
+- The entries add up to less than `TotalBytesSent`, because the engine's own overhead and redundant resends belong to no entry.
+- `Clear` sets every count back to zero, and `Disable` stops counting and keeps the counts.
+- Enable it in development builds only, because every send is counted while it is on. Reuse one list for `GetEntries`: once each kind of traffic has been sent once, counting and reading allocate nothing.
+- In the Free edition, `Enable` does nothing and `GetEntries` returns no entries.
+
+## Compare two runs to measure one feature
+
+The counters and the breakdown cover the whole manager, not one object. To measure one feature, read them with it on, then off, and compare. A test can assert on `TotalStatePacketPayloadBitsSent` and `TotalStatePacketPayloadBitsReceived` to catch a bandwidth regression.

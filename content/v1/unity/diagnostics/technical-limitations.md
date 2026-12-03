@@ -11,6 +11,6 @@ Do not design a game that depends on either of these.
 
 ## These features are planned but not built yet
 
-- **Network profiler window**: an editor window attributing traffic to messages, objects and members.
+- **The traffic breakdown does not name objects yet.** The Pro breakdown names each member of each component type, each message and each call.
 
 Lag compensation (server-side rewind, lag-compensated queries and hitbox history) is already built, as a Pro feature. See [How lag compensation works](../lag-compensation/how-lag-compensation-works.md).
