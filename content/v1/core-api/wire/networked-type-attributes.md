@@ -6,11 +6,17 @@ Most code needs none of these attributes. A type reached through a `NetworkMembe
 
 ## [NetworkType] makes the generator serialize a type it cannot otherwise find
 
-Applies to a class, struct or enum. Use it only for a type nothing reaches through a `NetworkMember<T0>` field, such as one that is only boxed or reflected into. It also marks the structs described in [Reaching Types You Cannot Annotate](./external-network-types.md).
+Applies to a class, struct, enum or interface. Use it only for a type nothing reaches through a `NetworkMember<T0>` field, such as one that is only boxed or reflected into. It also marks the structs described in [Reaching Types You Cannot Annotate](./external-network-types.md).
+
+On a class that is not sealed, or on an interface, it also lets a field of that type hold any subclass marked `[NetworkType]`; see [Sending Subclasses Through a Base Type](./sending-subclasses.md).
 
 ## [NetworkIgnore] excludes a member from generation
 
 Applies to a field or property. The generator skips the member entirely and produces no code for it.
+
+## Field attributes choose what a type sends
+
+`[WriteIf]`, `[SkipIfDefault]`, `[OptionalGroup]`, `[Accuracy]`, `[Compression]`, `[RelativeTo]` and `[WholeDelta]` change what is sent for the fields of a type. See [Choosing What a Type Sends](./field-serialization-attributes.md).
 
 ## [NetworkBundle(ushort)] sets an assembly's bundle id
 
@@ -33,4 +39,4 @@ Applies to a `NetworkMemberBase` field, or to a whole `NetworkComponent` class t
 
 ## Some attributes do not exist
 
-`[NetworkTypeContainer]`, `[NetworkAccuracy(float)]`, `[NetworkSerializeMode(CompressionLevel)]` and `[NetworkExcludeCount]` do not exist in Nucleus. Accuracy and compression level are `NetworkMember<T0>` constructor arguments, for example `new NetworkMember<float>(CompressionLevel.Aggressive, accuracy: 0.01f)`.
+`[NetworkTypeContainer]`, `[NetworkAccuracy(float)]`, `[NetworkSerializeMode(CompressionLevel)]` and `[NetworkExcludeCount]` do not exist in Nucleus. Accuracy and compression level for a whole member are `NetworkMember<T0>` constructor arguments, for example `new NetworkMember<float>(CompressionLevel.Aggressive, accuracy: 0.01f)`. For one field of a type, use `[Accuracy]` and `[Compression]`.

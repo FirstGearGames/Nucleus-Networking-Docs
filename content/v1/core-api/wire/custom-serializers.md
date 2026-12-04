@@ -2,6 +2,8 @@
 title: "Writing a Custom Serializer"
 ---
 
+Read [Choosing What a Type Sends](./field-serialization-attributes.md) first, because you may not need a custom serializer. Attributes on a type's fields can leave a field out while it is not needed, skip a field at its usual value, send fields as a group, set a field's own accuracy or compression level, and send the whole type when it changes. A hand-written serializer ignores those attributes. To send subclasses through a field of their base type, see [Sending Subclasses Through a Base Type](./sending-subclasses.md).
+
 ## Write one only when you need a specific encoding
 
 Every networked type the generator can reach is serialized for you. Write your own serializer for a packed encoding, a custom precision trade-off, or a type the generator cannot reach. A hand-written serializer always wins over a generated one for the same type, whichever is registered first.
