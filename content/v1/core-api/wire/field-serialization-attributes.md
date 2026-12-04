@@ -6,18 +6,19 @@ Attributes on the fields and properties of a networked type change what is sent 
 
 | Attribute | Goes on | What it does |
 |---|---|---|
-| `[WriteIf]` | A field or property | Sends the member only while a bool or enum member holds the values given. |
+| `[WriteIf]` | A field or property | Sends the member only while a bool, whole number, enum or collection member holds the values given. |
 | `[SkipIfDefault]` | A field or property | Sends the member only when it differs from its default, or from the value given. |
 | `[OptionalGroup]` | A field or property | Sends the members that share a group name together, or none of them. |
 | `[Accuracy]` | A float field or property | Sets the accuracy the member is sent at. |
 | `[Compression]` | A field or property | Sets the compression level the member is sent at. |
+| `[RelativeTo]` | A whole-number field or property | Sends the member as its difference from an earlier member. |
 | `[WholeDelta]` | A class or struct | Sends the whole value whenever any of its members changes. |
 
 All of them are in the `Nucleus.Serializers` namespace.
 
 ## Send a member only while another member says so
 
-`[WriteIf]` names a bool or enum member with `nameof` and lists the values it must hold. While it does not, the member is not sent and peers hold its default.
+`[WriteIf]` names another member with `nameof` and lists the values it must hold. While it does not, the member is not sent and peers hold its default.
 
 ```csharp
 [NetworkType]
@@ -62,9 +63,29 @@ Put several `[WriteIf]` attributes on one member to send it only while all of th
 public float BeamWidth;
 ```
 
+## Compare a number or a collection's count
+
+`WriteIfMatch.GreaterThan`, `GreaterOrEqual`, `LessThan` and `LessOrEqual` compare a whole number or an enum with one value. A collection, such as a list or an array, is compared by how many items it holds, and a null collection counts as empty.
+
+```csharp
+public byte Level;
+public List<uint> ItemIds;
+
+// Sent from level 10 to level 20.
+[WriteIf(nameof(Level), 10, Match = WriteIfMatch.GreaterOrEqual)]
+[WriteIf(nameof(Level), 20, Match = WriteIfMatch.LessOrEqual)]
+public float PrestigeBonus;
+
+// Sent while the list holds at least one item.
+[WriteIf(nameof(ItemIds), 0, Match = WriteIfMatch.GreaterThan)]
+public byte SelectedSlot;
+```
+
+`Any` and `None` work on whole numbers and counts too, for equal and not equal.
+
 ## Declare the controlling member first
 
-The member `[WriteIf]` names must be a bool or an enum, it must be declared before the member it controls, and it must not carry `[WriteIf]` itself. When one of these is not true, the build stops with a `SERIALIZERS000` error that names the member. See [Generator Errors and Warnings](./generator-diagnostics.md).
+The member `[WriteIf]` names must be a bool, a whole number, an enum or a collection, it must be declared before the member it controls, and it must not carry `[WriteIf]` itself. A float cannot control a member, because peers receive it rounded to its accuracy and could decide differently from the sender. When one of these is not true, the build stops with a `SERIALIZERS000` error that names the member. See [Generator Errors and Warnings](./generator-diagnostics.md).
 
 ## Skip a member while it holds its usual value
 
@@ -104,6 +125,20 @@ public float Stamina;
 - `[Accuracy]` replaces the accuracy for this member only. The value keeps its full precision where you set it, peers receive it at the accuracy given, and a prediction is compared within that accuracy.
 
 For what accuracy and compression level mean, see [Compression, Accuracy and Per-Type Registrations](./compression-accuracy-and-registrations.md).
+
+## Send a number as its difference from an earlier one
+
+```csharp
+public uint StartTick;
+
+[RelativeTo(nameof(StartTick))]
+public uint EndTick;
+```
+
+`[RelativeTo]` sends `EndTick` as how far it is from `StartTick`, so an end tick close to a large start tick costs little. Peers receive the exact value, including one below the member it is sent against.
+
+- Both members must have the same whole-number type, and the one named must be declared first and must not carry `[WriteIf]`.
+- It changes how the member is sent whole, such as when an object spawns or in a message. An update to the member already sends only how far it moved.
 
 ## Check what a client sends with a write validator
 
