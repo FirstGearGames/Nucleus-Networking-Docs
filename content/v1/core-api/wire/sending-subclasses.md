@@ -41,6 +41,74 @@ public partial class CasterComponent : NetworkComponent
 
 When it works, a peer reading `CurrentEffect.Value` gets a `Fireball` or a `HealPulse`, with `Radius` or `Amount` and the inherited `CasterId`.
 
+The member owns each instance you assign to it and hands the one it replaces back to its pool, so rent a new instance for every change and never change one after assigning it. See [What a member can hold](../state/member-value-types.md).
+
+## Send through an interface
+
+An interface works the same way. Put `[NetworkType]` on the interface and on each class you send through it. The classes need no base class in common.
+
+```csharp
+[NetworkType]
+public interface IImpact { }
+
+[NetworkType]
+public sealed class ArrowImpact : IImpact, IPoolResettable
+{
+    public byte PierceCount;
+
+    public void OnRent() { }
+    public void OnReturn() => PierceCount = 0;
+}
+
+[NetworkType]
+public sealed class BlastImpact : IImpact, IPoolResettable
+{
+    public float Radius;
+
+    public void OnRent() { }
+    public void OnReturn() => Radius = 0f;
+}
+```
+
+## Use a base type in a message or a call
+
+A message or a call cannot itself be a base type, but a field inside it can.
+
+```csharp
+[NetworkType]
+public struct ImpactRpc : IRpc
+{
+    public IImpact Impact;
+}
+
+// Sending: the call is written as it is sent, so the instance can go straight back.
+BlastImpact blastImpact = ResettableObjectPool<BlastImpact>.Rent();
+blastImpact.Radius = 1.2f;
+networkSystem.TrySendRpc(RpcTarget.Observers, Channel.Reliable, new ImpactRpc { Impact = blastImpact });
+ResettableObjectPool<BlastImpact>.Return(blastImpact);
+
+// Receiving: check which class arrived.
+private RpcRelayAction OnImpactReceived(in RpcContext rpcContext, ImpactRpc impactRpc)
+{
+    switch (impactRpc.Impact)
+    {
+        case ArrowImpact arrowImpact:
+            // Use arrowImpact.PierceCount.
+            break;
+        case BlastImpact blastImpact:
+            // Use blastImpact.Radius.
+            break;
+    }
+
+    if (rpcContext.IsDeserialized)
+        NetworkSubtypes<IImpact>.Return(impactRpc.Impact);
+
+    return RpcRelayAction.Relay;
+}
+```
+
+A peer that reads the call is handed the class rented from its pool, and nothing returns it for you. `NetworkSubtypes<T0>.Return` hands it back to the pool of whichever class it is. Return it only when `rpcContext.IsDeserialized` is true: a call the sender delivers to itself carries the sender's own instance.
+
 ## A subclass without the attribute is never sent
 
 Only subclasses marked `[NetworkType]` can be sent as their base. Sending any other subclass in a field of the base type throws an `InvalidOperationException` at the send, so it never reaches a peer. A peer that receives a subclass this build does not know is treated as sending malformed data.
