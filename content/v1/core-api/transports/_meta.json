@@ -8,6 +8,10 @@
     "title": "TransportManager"
   },
   {
+    "slug": "server-discovery",
+    "title": "Server discovery"
+  },
+  {
     "slug": "how-transports-work",
     "title": "How transports work"
   },

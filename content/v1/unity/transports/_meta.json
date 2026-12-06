@@ -27,6 +27,10 @@
     "href": "/docs/v1/core-api/transports/connecting-across-networks"
   },
   {
+    "slug": "finding-servers-on-the-local-network",
+    "title": "Finding servers on the local network"
+  },
+  {
     "slug": "simulating-bad-connections-unity",
     "title": "Simulating a bad connection in the editor"
   },

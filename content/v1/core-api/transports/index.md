@@ -6,6 +6,7 @@ Pages in this category:
 
 - [The Synapse transport](./synapse-transport.md)
 - [TransportManager](./transport-manager.md)
+- [Server discovery](./server-discovery.md)
 - [How transports work](./how-transports-work.md)
 - [Running a dedicated .NET server](./dedicated-server-host.md)
 - [Link states and connection events](./connection-link-lifecycle.md)
