@@ -122,6 +122,7 @@ namespace MyGame
 Follow the same rules as any predicted step:
 
 - **Apply forces only in `OnEarlyFixedUpdate`.** Physics steps on the network tick, so a force applied in `FixedUpdate` runs at the wrong rate and is never replayed.
+- **Keep your script's Simulation Order below the validated behaviour's.** The defaults already do: your script runs on 0 and the validated behaviour on 1000, so your force is in place before it steps. See [Choose the order fixed updates run in](../systems/nucleus-behaviour.md).
 - **Read only members, the body and constants.** The step must compute the same thing on the client and the server for the same tick.
 - **Play sounds and effects only on `SimulationType.Forward`.** A replay runs the step again for every tick since the one that went wrong.
 

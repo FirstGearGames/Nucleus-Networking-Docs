@@ -33,7 +33,14 @@ public interface INetworkSimulationCallback
 }
 ```
 
-Within a system, components run first in component order, then registered callbacks in registration order. `UnregisterSimulationCallback` removes a callback. A raw `INetworkLoopStepCallback` runs once per loop tick and is never replayed.
+Within a system, components and callbacks run as one sequence, lowest simulation order first:
+
+- Set a component's order with `NetworkComponent.SimulationOrder`. A component type that should always run earlier or later overrides `DefaultSimulationOrder`.
+- Set a callback's order with the `simulationOrder` argument of `RegisterSimulationCallback`. Registering the same callback again changes its order, and registering it with `NetworkSystem.DefaultSimulationOrder` puts it back.
+- Everything starts on `NetworkSystem.DefaultSimulationOrder`, which is 0. On the same order, components run first in component order, then callbacks in the order they were first registered.
+- The order is never sent, so set it the same on every peer, or the server and a predicting client run the steps in a different order.
+
+`UnregisterSimulationCallback` removes a callback. A raw `INetworkLoopStepCallback` runs once per loop tick and is never replayed.
 
 | Peer | System | How the fixed updates run |
 | --- | --- | --- |

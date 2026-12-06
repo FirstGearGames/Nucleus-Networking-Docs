@@ -113,6 +113,14 @@ OnLateVariableUpdate
 
 See [The network loop steps](../core/network-loop-steps.md) for what each step means.
 
+## Choose the order fixed updates run in
+
+Scripts that share a system run their `OnEarlyFixedUpdate` and `OnLateFixedUpdate` lowest **Simulation Order** first. A script that overrides either one shows **Simulation Order** under **System** in the Inspector, and code sets it through `SimulationOrder`.
+
+- Your scripts start on 0. The validated behaviours, such as `ValidatedRigidbody` and `ValidatedAnimatorRootMotion`, start on 1000, so a script that sets what they read, such as a force or an animator trigger, runs before they step.
+- Scripts on the same order run in the order they linked the system.
+- Set it the same on every peer, since the server and a predicting client must run the steps in the same order.
+
 To move an object every frame, override `OnVariableUpdate` and move it by `stepDelta.NormalizedDelta` rather than moving it in `Update` by `Time.deltaTime`. The normalized delta keeps the distance moved each tick even, which costs far less to replicate. See [Tick rate and the loop in Unity](../core/unity-tick-rate-and-the-loop.md).
 
 ## Delay the start with CanStartSystem
