@@ -37,25 +37,22 @@ Every `NucleusBehaviour` has a **System** setting in the Inspector:
 
 | System | The script uses |
 |---|---|
-| **Project Default** | The choice your project settings make. This is where every script starts. |
+| **Project Default** | The choice your project settings make, which is **First** unless you change it. This is where every script starts. |
 | **Self** | A system of its own. On the non-generic `NucleusBehaviour` it is a system with no components, for a script that wants its own control and calls. |
 | **First** | The object's first system. A `NucleusBehaviour<TComponent0>` adds its components to that system, so several scripts share one system. |
 | **Script** | The system another script on the same object holds, named in the **System Source** field beneath it. |
 
-One shared system costs less than a system for each script. To share the object's first system, such as the one its `NetworkTransform` creates:
+One shared system costs less than a system for each script, which is why **First** is the default. The script's components are added to the object's first system, such as the one its `NetworkTransform` creates, before that system starts, and `Component` is the component added for this script, even when another script declares the same type. When no other script on the object declares a system, the scripts set to **First** create one between them. A script that overrides `CanStartSystem` to return `false` holds the start of that shared system until you call `NetworkSystemObject.Spawn`.
 
-1. Select the object and find your `NucleusBehaviour` in the Inspector.
-2. Set **System** to **First**.
-
-The script's components are added to the first system before it starts, and `Component` is the component added for this script, even when another script declares the same type. When no other script on the object declares a system, the scripts set to **First** create one between them.
+A script on **Project Default** gets a system of its own instead when it names its own system type, as `NucleusBehaviour<TSystem, TComponent0>` does with a type other than `NetworkSystem`, or when it is added to an object that has already spawned.
 
 To use the components another script already holds instead, set **System** to **Script** and drag that script, such as the turret's `NetworkTransform`, into **System Source**. The chosen system must carry `TComponent0`, or the behaviour links nothing and logs an error.
 
-To change it while playing, call `TrySetSystemAttachment(SystemAttachment.Script, script)`, or pass another `SystemAttachment` with no script. It returns `false` and logs an error for a script on another object, a destroyed script, and a source that leads back to the behaviour. **First** chosen after the first system has started adds nothing to it. Every peer must make the same choice, because **Self** and **First** change the object's systems.
+To choose in code, call `TrySetSystemAttachment(SystemAttachment.Script, script)`, or pass another `SystemAttachment` with no script. Call it on the prefab or before the object is activated: the first system is built from every script's choice as the first script wakes, so a call from your script's own `Awake` can come too late. It returns `false` and logs an error for a script on another object, a destroyed script, and a source that leads back to the behaviour. **First** chosen after the first system has started adds nothing to it. Every peer must make the same choice, because **Self** and **First** change the object's systems.
 
 ## Set the project default
 
-**Project Default** means **Self** for scripts that declare components and **First** for scripts that declare none, until you change it:
+**Project Default** means **First** for every script until you change it:
 
 1. Open **Tools > Nucleus** and select the **Setup** tab.
 2. Under **Project**, click **Create Project Settings**.

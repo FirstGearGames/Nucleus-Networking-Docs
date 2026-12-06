@@ -20,6 +20,8 @@ NetworkSystemObjectPool.RequireSystem<NetworkSystem, UnityAnimatorComponent>(thi
 
 Each requirement is served once, from a system the marker already links or from a fresh rent, whether the script's `Awake` runs before or after that system links. You never retry or guard against a double rent.
 
+A `NucleusBehaviour<TComponent0>` adds its components to the object's first system by default instead. Set its **System** to **Self** to give it a second system; see [Choose which system a script uses](../control/control-in-unity-scripts.md).
+
 On a scene object, each script may declare one system. Two systems declared from the same script cannot be told apart, and the second one logs "is already parked" on clients and never binds. Declare them from two scripts instead.
 
 `TryRent<TSystem, TComponent0>` is different: each call rents and links another system, so calling it twice for the same need gives you two systems. Use it only when a driver wants its system back at once, at a moment of its own choosing.
