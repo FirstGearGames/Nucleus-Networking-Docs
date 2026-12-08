@@ -84,6 +84,8 @@ public void SetTransmissionMode(TransmissionMode transmissionMode);
 public void SetExtrapolationEnabled(bool isExtrapolationEnabled);
 ```
 
+`SetTransmissionMode` and `SetExtrapolationEnabled` are fixed once the member has sent or received a value. A later change is refused with an error and the setting stays as it was, so set them before the system spawns.
+
 `SetReplicates(bool isReplicated)` on `NetworkMemberBase` sets whether the member is sent at all. Do not call it: Nucleus calls it for a member marked `ReplicationIgnoreAttribute`, and calling it yourself makes this peer send something different from what its peers expect to read.
 
 ## Find which client wrote a member
