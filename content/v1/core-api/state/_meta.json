@@ -40,6 +40,10 @@
     "title": "How Often a Member Is Sent"
   },
   {
+    "slug": "component-audience",
+    "title": "Choosing who a component is sent to"
+  },
+  {
     "slug": "state-write-access",
     "title": "Letting clients set members"
   },
