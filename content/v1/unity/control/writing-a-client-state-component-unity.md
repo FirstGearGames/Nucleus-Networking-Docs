@@ -95,7 +95,7 @@ namespace MyGame
 
             // A tick whose client state did not arrive: keep the last direction rather than stopping.
             if (stepDelta.IsClientStateMissing)
-                Component.TryGetLastState(isEveryMemberCarried: true);
+                Component.TryCarryForwardLastState(isEveryMemberCarried: true);
 
             Component.Position.Value = Step(Component.Position.Value, Component.Direction.Value);
         }
@@ -121,10 +121,10 @@ namespace MyGame
 
 The server steps the object on every server tick, one client tick at a time, through **State Interpolation**. On a host playing its own object nothing travels upstream, but each value still goes through the validator.
 
-When a tick's client state never arrived, `stepDelta.IsClientStateMissing` is true and the `Predict` members read their defaults until `TryGetLastState(isEveryMemberCarried)` carries the previous tick's values.
+When a tick's client state never arrived, `stepDelta.IsClientStateMissing` is true and the `Predict` members read their defaults until `TryCarryForwardLastState(isEveryMemberCarried)` carries the previous tick's values.
 
-- Declare a press as a `NetworkTrigger` and call `Set()` on it from `Update`. It lands on the next live tick, and `TryGetLastState(false)` leaves it at its default. A press lost with its packet is simply lost, and the server corrects the jump the client showed.
-- `TryGetLastState(isEveryMemberCarried, out SimulationContext lastStateSimulationContext)` also reports which tick the carried state came from. On the server, `simulationContext.RemoteTick - lastStateSimulationContext.RemoteTick` is how many ticks it has been carried, for example to stop a character once the client has been silent too long.
+- Declare a press as a `NetworkTrigger` and call `Set()` on it from `Update`. It lands on the next live tick, and `TryCarryForwardLastState(false)` leaves it at its default. A press lost with its packet is simply lost, and the server corrects the jump the client showed.
+- `TryCarryForwardLastState(isEveryMemberCarried, out SimulationContext lastStateSimulationContext)` also reports which tick the carried state came from. On the server, `simulationContext.RemoteTick - lastStateSimulationContext.RemoteTick` is how many ticks it has been carried, for example to stop a character once the client has been silent too long.
 - The controller's `Connection` counts late and dropped ticks as `ClientStateLateCount` and `ClientStateDroppedCount`.
 
 The server's step runs on its own tick (`stepDelta.Tick`). Use `simulationContext.RemoteTick`, the client's tick being simulated, only for logging and pairing, never to time a cooldown: a client picks its own tick numbers.

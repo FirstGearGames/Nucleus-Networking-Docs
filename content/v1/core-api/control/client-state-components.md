@@ -54,7 +54,7 @@ public partial class MoverComponent : NetworkComponent, IMemberWriteValidator<Ve
 
         // The server's step for a tick whose client state did not arrive: carry the last one forward, leaving the press at its default.
         if (stepDelta.IsClientStateMissing)
-            TryGetLastState(isEveryMemberCarried: false);
+            TryCarryForwardLastState(isEveryMemberCarried: false);
 
         if (!CoreManager.TransportManager.IsServerStarted)
             return;
@@ -114,7 +114,7 @@ The server's step is stamped with the server's own tick in `StepDelta.Tick`. The
 A system a remote client drives is simulated on every server tick, whether or not that tick's client state arrived: before the first one, and while the client's packets are lost. That lets the server act on the object in its own world, for a collision for instance. On such a step `StepDelta.IsClientStateMissing` and `SimulationContext.IsRemoteTickEstimated` are true, and every Predict member reads its default. To carry the previous tick's client state forward instead, call the component's:
 
 ```csharp
-public bool TryGetLastState(bool isEveryMemberCarried)
+public bool TryCarryForwardLastState(bool isEveryMemberCarried)
 ```
 
 - For the rest of the step, the Predict members read their values as they stood at the end of the previous tick: the client's own when that tick's arrived, and otherwise whatever the server's step left in them. A value the server writes into a member is what the next tick carries.
@@ -129,7 +129,7 @@ A tick runs as missing only once the State Interpolation says it should have arr
 This overload also reports the simulation context of the client state you are carrying:
 
 ```csharp
-public bool TryGetLastState(bool isEveryMemberCarried, out SimulationContext lastStateSimulationContext)
+public bool TryCarryForwardLastState(bool isEveryMemberCarried, out SimulationContext lastStateSimulationContext)
 ```
 
 On a missing step, `lastStateSimulationContext` is the context of the newest step this component's client state arrived for. On the server its `RemoteTick` is the controller's tick that state was written on and `IsRemoteTickEstimated` is false, so the missing step's own `RemoteTick` minus it is how many ticks you are carrying it over:
@@ -137,7 +137,7 @@ On a missing step, `lastStateSimulationContext` is the context of the newest ste
 ```csharp
 protected override void OnEarlyFixedUpdate(StepDelta stepDelta, SimulationContext simulationContext)
 {
-    if (stepDelta.IsClientStateMissing && TryGetLastState(isEveryMemberCarried: false, out SimulationContext lastStateSimulationContext))
+    if (stepDelta.IsClientStateMissing && TryCarryForwardLastState(isEveryMemberCarried: false, out SimulationContext lastStateSimulationContext))
     {
         // Stop walking once the client has been silent for more than five of its ticks.
         if (simulationContext.RemoteTick - lastStateSimulationContext.RemoteTick > 5)

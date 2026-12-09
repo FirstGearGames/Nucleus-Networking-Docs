@@ -88,7 +88,7 @@ namespace MyGame
 
             // The server's step for a tick whose client state never arrived: keep steering the way the client last asked.
             if (stepDelta.IsClientStateMissing)
-                Component.TryGetLastState(isEveryMemberCarried: true);
+                Component.TryCarryForwardLastState(isEveryMemberCarried: true);
 
             // Only the controller's live tick writes client state. A replayed tick reads the steer recorded for it.
             if (simulationContext.Type is SimulationType.Forward && IsController(ControllerType.AnyController))
@@ -147,7 +147,7 @@ Divine is a Pro feature; a Free build uses Interval whatever this says.
 
 ## Let other clients predict the body too
 
-Tick **Predicted By Observers** on the object's `NetworkSystemObject` and observing clients predict it as its controller does, the validated system included. Use it for bodies that players collide with or push, including a server-owned body nobody controls, such as a ball every player can hit. The simulation must call `TryGetLastState` when `stepDelta.IsClientStateMissing` is true, since an observer never has the controller's client state in time. See [Prediction settings on the Unity manager](../control/prediction-settings-in-unity.md).
+Tick **Predicted By Observers** on the object's `NetworkSystemObject` and observing clients predict it as its controller does, the validated system included. Use it for bodies that players collide with or push, including a server-owned body nobody controls, such as a ball every player can hit. The simulation must call `TryCarryForwardLastState` when `stepDelta.IsClientStateMissing` is true, since an observer never has the controller's client state in time. See [Prediction settings on the Unity manager](../control/prediction-settings-in-unity.md).
 
 ## Draw the body through a GraphicalSmoother
 

@@ -84,7 +84,7 @@ namespace MyGame
 
             // The server's step for a tick whose client state never arrived: carry the last tick's instead of the defaults.
             if (stepDelta.IsClientStateMissing)
-                Component.TryGetLastState(isEveryMemberCarried: true);
+                Component.TryCarryForwardLastState(isEveryMemberCarried: true);
 
             // Runs for the live tick, on the server once per server tick on one of the client's ticks, and again for every replayed tick.
             Component.Position.Value = Step(Component.Position.Value, Component.Direction.Value);

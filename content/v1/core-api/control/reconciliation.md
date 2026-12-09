@@ -108,7 +108,7 @@ public partial class MoverComponent : NetworkComponent
 
         // The server's step for a tick whose client state never arrived: carry the last tick's instead of the defaults.
         if (stepDelta.IsClientStateMissing)
-            TryGetLastState(isEveryMemberCarried: true);
+            TryCarryForwardLastState(isEveryMemberCarried: true);
 
         // The live tick, the server's run of each client tick, and every replayed tick all compute here.
         Position.Value += new Vector3(Direction.Value.X, 0f, Direction.Value.Y) * (Speed / CoreManager.NetworkLoopManager.TickRate);
@@ -213,7 +213,7 @@ observedSystem.ObserverPredictionEnabled = true;
 ```
 
 - Its fixed updates then run as `SimulationType.Forward` on every live tick, from the client state the server forwards, which lands on the local tick the server's echo names.
-- On a live tick that client state has not arrived yet, so the step says `StepDelta.IsClientStateMissing`. Carry the last client state forward with `TryGetLastState`, as the server does.
+- On a live tick that client state has not arrived yet, so the step says `StepDelta.IsClientStateMissing`. Carry the last client state forward with `TryCarryForwardLastState`, as the server does.
 - The observer compares the server's values for the `Validate` members with its prediction at its own echo, and a reconcile restores and replays the system with the ones the observer controls. Nothing new travels.
 - A reconcile first runs the ticks whose client state has just arrived again, with that client state, and then takes the server's values. So a press the controller made on one of those ticks runs on the observer once, as it did on the server, and anything your fixed update shows for it, such as a shot or a sound, shows there too.
 - The observer needs the server's echo of its own tick. A client that controls nothing still sends a small heartbeat five times a second for this, or every tick at a lower tick rate, so a spectator can predict other players too.

@@ -85,7 +85,7 @@ public partial class JumperComponent
 
         // The server's step for a tick whose client state never arrived: keep walking with the last tick's input, but never repeat a press.
         if (stepDelta.IsClientStateMissing)
-            TryGetLastState(isEveryMemberCarried: false);
+            TryCarryForwardLastState(isEveryMemberCarried: false);
 
         if (IsJumpPressed.Value && IsGrounded.Value && Health.Value >= JumpMinimumHealth)
             VerticalSpeed.Value = JumpSpeed;
@@ -305,4 +305,4 @@ For a wider checklist, see [Diagnosing desync](../diagnostics/diagnosing-desync.
 - **Hold only the nearby crowd during a replay.** Set **Replay Hold Radius** on the system manager so a replay holds only the objects near the ones it restores.
 - **Spawn objects before the server answers.** A projectile can appear the instant it is fired and be confirmed or refused later. Predicted spawning is a Pro feature; see [Client-predicted spawning in Unity](../systems/predicted-spawning.md) and the two `PredictedProjectile` demos under `Demos/Prediction`.
 - **Predict a physics body.** Add a `ValidatedRigidbody` and push the body from `OnEarlyFixedUpdate`; see [Predicting a body with a validated behaviour](../physics/predicting-a-body-with-a-validated-behaviour.md). For a body the server simulates while a client steers it, see [Driving a predicted body](../physics/driving-a-predicted-body.md).
-- **Keep client state flowing through loss.** `TryGetLastState`, carried members, and the late and dropped counts on `Connection` are covered in [Sending client state from Unity](./writing-a-client-state-component-unity.md).
+- **Keep client state flowing through loss.** `TryCarryForwardLastState`, carried members, and the late and dropped counts on `Connection` are covered in [Sending client state from Unity](./writing-a-client-state-component-unity.md).

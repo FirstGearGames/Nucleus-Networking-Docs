@@ -30,7 +30,7 @@ During a replay, every object the client does not control is held at the replay'
 Tick **Predicted By Observers** under **Prediction** on a `NetworkSystemObject` to set `NetworkSystem.ObserverPredictionEnabled` on every system it links, on every peer. Observing clients then predict the object as its controller does.
 
 - It only affects an observing client that itself controls an object sending client state.
-- The object's simulation must carry missing client state with `TryGetLastState`.
+- The object's simulation must carry missing client state with `TryCarryForwardLastState`.
 - Each observing client pays a simulation per tick and a replay per reconcile for it.
 
 See [Predicting another client's object](../../core-api/control/reconciliation.md#predicting-another-clients-object). For the replay that follows a correction, see [Replaying a correction in Unity](./reconcile-in-unity.md).
