@@ -16,7 +16,7 @@ Each tick the child slides from where it was drawn to where the tick left the ob
 | Field | Default | Effect |
 |---|---|---|
 | **Smoothing Duration Mode** | **Fixed** | **Fixed** slides for **Duration** seconds, rounded up to whole ticks; the default of 0 is one tick. **Adaptive** slides for between **Minimum** (default 0) and **Maximum** (default 0.1 seconds), longer as the round trip grows toward **Maximum Latency (ms)** (default 200, at most 500). |
-| **Smoothed Properties** | Position, Rotation | Which of position, rotation and scale are smoothed. |
+| **Smoothed Pose Flags** | Position, Rotation | Which of position, rotation and scale are smoothed. |
 | **Child Graphic Enabled** | On | Off smooths the object's own transform instead of a child. |
 | **Network Loop Callbacks Enabled** | On | Turn off only to call `CapturePose`, `RestorePose` and `Smooth` yourself. |
 

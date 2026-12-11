@@ -79,4 +79,4 @@ A peer that joins after triggers fired does not replay them. Its animator starts
 
 ## React to a parameter landing
 
-To run code when a replicated parameter or layer state changes on an observing peer, use `OnMembersChanged` on the replicated component, `UnityAnimatorComponent`, instead of polling the `Animator`. Its members are `FloatParameters`, `IntParameters`, `BoolParameters`, `TriggerPulses`, `LayerWeights`, `Speed`, `LayerStateHashes` and `LayerNormalizedTimes`, plus `LayerPlaybackPositions`, `LayerNextStateHashes`, `LayerNextPlaybackPositions` and `LayerTransitionProgress`, which stay empty unless Precise Playback is on.
+To run code when a replicated parameter or layer state changes on an observing peer, use `OnMembersChanged` on the replicated component, `UnityAnimatorComponent`, instead of polling the `Animator`. Its members are `FloatParameters`, `IntParameters`, `BoolParameters`, `TriggerFires`, `LayerWeights`, `Speed`, `LayerStateHashes` and `LayerNormalizedTimes`, plus `LayerPlaybackPositions`, `LayerNextStateHashes`, `LayerNextPlaybackPositions` and `LayerTransitionProgress`, which stay empty unless Precise Playback is on.

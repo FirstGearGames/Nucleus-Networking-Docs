@@ -69,7 +69,7 @@ On receivers, a dynamic prefab's GameObject returns to the prefab pool, and a sc
 
 A received spawn is instantiated already in place, never at the origin first:
 
-- If its system carries a `UnityTransformComponentBase`, its `ReplicatedPosition`, `ReplicatedRotation` and `LocalScale` give the pose.
+- If its system carries a `UnityTransformComponentBase`, its `Position.Value`, `Rotation.Value` and `Scale.Value` give the pose.
 - If it carries no transform component, the prefab's own transform is used, unless the marker's **Auto Transform Payload** is on, in which case it arrives at the server's parent and pose.
 
 A body whose position its controller drives, such as a `NetworkRigidbody` another peer simulates, is the exception. The controlling peer builds its copy from the prefab and asserts the prefab's pose back within a tick, overwriting a spawn point the server chose. Derive or publish the spawn point so the controlling peer can place itself.
