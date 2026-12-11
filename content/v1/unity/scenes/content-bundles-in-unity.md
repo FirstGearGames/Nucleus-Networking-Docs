@@ -49,7 +49,7 @@ If the project has no `NetworkBundleManifest`, the build creates one and reports
 
 With **Auto Register** on (the default), the loader registers with the integration's `CoreManager` in `Awake`, so your own code can request a bundle from `Start`. Turn it off and call `Initialize(CoreManager)` yourself if your game has more than one `CoreManager` or creates one later.
 
-`UnityAssetBundleLoader.LoadBundleAsync(ushort bundleId)` loads the bundle and registers every `NetworkPrefabCollection` inside it before its task completes. To load bundles from a patcher or download cache instead of `StreamingAssets`, override its `protected virtual` `TryGetBundlePath`.
+`UnityAssetBundleLoader.LoadBundleAsync(ushort bundleId)` loads the bundle and registers every `NetworkPrefabCollection` inside it before its task completes. To load bundles from a patcher or download cache instead of `StreamingAssets`, override its `protected virtual` `EnsureGetBundlePath`. When your override returns false, log why: nothing after it does, so the bundle would stay unloaded with nothing in the log.
 
 ## Override a prefab's required bundle
 
