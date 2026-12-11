@@ -10,7 +10,7 @@ A client that predicts a system reconciles when a value the server sends differs
 
 1. **Detect, on `LateStateUpdate`.** A client predicting a system records its own [compare](./prediction-history-and-predicted-members.md#a-client-that-predicts-compares-the-servers-values-itself) of the server's values. A reconcile the server ordered is recorded against the echoed client state tick as `MismatchCause.ServerOrdered`. From then on, the server values to restore are fixed, so remote calls and `LateStateUpdate` callbacks that run before the `Reconcile` step cannot move them.
 2. **Restore, at the head of the `Reconcile` step,** before its callbacks. The start tick, the earliest tick any member recorded, is one tick for the whole world. Every predicted member of every system this client predicts takes its server value, its later history is cleared, and its value before the restore is kept as its pre-rewind value. A member the server has sent nothing for yet keeps its own history, rewound to the same tick. Systems this client does not control are held at their server values. `ReplayReport` lists the members whose restored value differs from what this client held for the start tick.
-3. **`ReconcileRequired`** is raised with the start tick on each restored system, in system Id order.
+3. **`ReconcileApplied`** is raised with the start tick on each restored system, in system Id order.
 4. **Replay.** `ReplayStarting` is raised on every system the replay covers. Then, for each tick from the start tick plus one to the live tick minus one, every restored system runs its early fixed update and then its late one as `SimulationType.Replayed`, in system Id order.
 5. **Report.** Held systems return to their latest values. Each predicted member the replay moved away from its pre-rewind value is added to `ReplayReport.Corrections` and raises `OnMembersChanged` with `MemberChangeDirection.Correction`. Then `ReplayCompleted` is raised on every system that raised `ReplayStarting`.
 6. **Continue, on `EarlyFixedUpdate`.** The live tick runs as `SimulationType.Forward` from the corrected state.
@@ -218,14 +218,14 @@ observedSystem.ObserverPredictionEnabled = true;
 - A reconcile first runs the ticks whose client state has just arrived again, with that client state, and then takes the server's values. So a press the controller made on one of those ticks runs on the observer once, as it did on the server, and anything your fixed update shows for it, such as a shot or a sound, shows there too.
 - The observer needs the server's echo of its own tick. A client that controls nothing still sends a small heartbeat five times a second for this, or every tick at a lower tick rate, so a spectator can predict other players too.
 
-## Replay from ReconcileRequired yourself
+## Replay from ReconcileApplied yourself
 
-`ReconcileRequired` is the low-level hook for a game that drives its own replay:
+`ReconcileApplied` is the low-level hook for a game that drives its own replay:
 
 ```csharp
-public delegate void ReconcileRequiredHandler(uint rewoundTick);
+public delegate void ReconcileAppliedHandler(uint rewoundTick);
 
-public event ReconcileRequiredHandler? ReconcileRequired;
+public event ReconcileAppliedHandler? ReconcileApplied;
 ```
 
 - It is raised at the head of the `Reconcile` step, after the restore, on each restored system in system Id order.
@@ -233,7 +233,7 @@ public event ReconcileRequiredHandler? ReconcileRequired;
 - It is `NetworkLoopManager.UnsetTick` when the correction was a snap with no replay target: a reconcile the server sent that landed with no echo of the processed client state tick.
 - A server correction of the controller's client state alone does not raise it. A `Predict` value the server changed lands in that tick's history and raises `OnMembersChanged` with `MemberChangeDirection.Correction` instead.
 
-When something on the system overrides a fixed update or registers a simulation callback, the engine replays it after `ReconcileRequired`, so do not replay it a second time. A system nothing simulates is left to you. Replay it on the `Reconcile` step (an `INetworkLoopStepCallback` returning `NetworkLoopSteps.Reconcile`), bracketing every past tick in tick order:
+When something on the system overrides a fixed update or registers a simulation callback, the engine replays it after `ReconcileApplied`, so do not replay it a second time. A system nothing simulates is left to you. Replay it on the `Reconcile` step (an `INetworkLoopStepCallback` returning `NetworkLoopSteps.Reconcile`), bracketing every past tick in tick order:
 
 ```csharp
 public void BeginReplayTick(uint tick);

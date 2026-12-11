@@ -27,7 +27,7 @@ public bool TrySetWriteAccess(MemberWriteAccess stateWriteAccess)
 
 `TrySetWriteAccess` is server-only; a client call is rejected. It also refuses to widen a system that holds a collection member.
 
-Read the current setting from `WriteAccess`. On a client, `CanLocalClientWriteMembers` says whether the server last told this client it may write. It is always `false` on the server.
+Read the current setting from `WriteAccess`. On a client, `CanLocalClientWriteMembersWithoutControl` says whether the server last told this client it may write without controlling the system. A client that controls the system may always write, so check `IsController(ControllerType.Client)` as well. It is always `false` on the server.
 
 The server checks every incoming write against its own `WriteAccess`. Nothing a client sends can widen what it may write.
 

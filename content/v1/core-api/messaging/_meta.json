@@ -16,8 +16,8 @@
     "title": "Typed Messages"
   },
   {
-    "slug": "rpc-self-delivery",
-    "title": "Seeing Your Own Call: RpcSelfDelivery"
+    "slug": "rpc-local-delivery",
+    "title": "Seeing Your Own Call: RpcLocalDelivery"
   },
   {
     "slug": "rpc-send-access",

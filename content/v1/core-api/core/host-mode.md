@@ -52,6 +52,6 @@ transportManager.HostLoopbackDelivery = HostLoopbackDelivery.Deferred;
 
 On a client, `TransportManager.PeerConnectionDiscovered` and `PeerConnectionDropped` hand over a stand-in `Connection` (`IsPeerStandIn` true) for a peer the server reported. On a host they name the server's own live roster entry for the joining or leaving peer, so `IsPeerStandIn` is false. A host raises them itself as a peer joins or leaves. Neither is ever raised for the host's own client.
 
-## Never pair RpcTarget.To with Immediate self delivery on a host
+## Never pair RpcTarget.To with Immediate local delivery on a host
 
-Do not pair an addressed send (`RpcTarget.To(connection)`) with immediate self delivery (`RpcSelfDelivery.Immediate`) on a surface the host's own client also listens on. The host's handler runs once for the send and once more for the host's own copy, so the host runs every player's copy of a call meant for one. See [RpcSelfDelivery](../messaging/rpc-self-delivery.md).
+Do not pair an addressed send (`RpcTarget.To(connection)`) with immediate local delivery (`RpcLocalDelivery.Immediate`) on a surface the host's own client also listens on. The host's handler runs once for the send and once more for the host's own copy, so the host runs every player's copy of a call meant for one. See [RpcLocalDelivery](../messaging/rpc-local-delivery.md).

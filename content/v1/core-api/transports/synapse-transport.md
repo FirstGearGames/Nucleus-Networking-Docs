@@ -64,7 +64,7 @@ The event is raised on the network loop thread. A handler must not block, stop t
 - `ConnectAsync(Invoker.Client)` connects the local client to `RemoteHost`.
 - `DisconnectLocalConnectionAsync(Invoker)` disconnects the local server or client and closes its sockets.
 - `DisconnectRemoteClientAsync(Connection)` disconnects one remote client from the server.
-- `ShutdownAsync()` stops all local connections.
+- `DeinitializeAsync()` disconnects every local connection and releases what initializing set up; the transport cannot connect again until it is added to a `TransportManager` again.
 
 ## Choose how a host pairs with itself
 

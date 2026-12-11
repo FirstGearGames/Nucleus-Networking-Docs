@@ -155,18 +155,18 @@ To glide to a correction instead of jumping, draw the object through a `Graphica
 
 By default every object this client does not control is held at the start tick during a replay. Set **Replay Hold Radius** on the Unity system manager to hold only the ones near a restored object, or tick **Predicted By Observers** on a `NetworkSystemObject` to have observing clients predict and replay it instead of holding it. See [Prediction settings on the Unity manager](./prediction-settings-in-unity.md).
 
-## Replay from ReconcileRequired yourself
+## Replay from ReconcileApplied yourself
 
-A game that must own the replay loop can subscribe to `NetworkSystem.ReconcileRequired` and replay in `OnReconcile`. Do this only for an object nothing simulates in `OnEarlyFixedUpdate` or `OnLateFixedUpdate`; otherwise the engine has already replayed it.
+A game that must own the replay loop can subscribe to `NetworkSystem.ReconcileApplied` and replay in `OnReconcile`. Do this only for an object nothing simulates in `OnEarlyFixedUpdate` or `OnLateFixedUpdate`; otherwise the engine has already replayed it.
 
 ```csharp
 private uint _pendingRewoundTick = NetworkLoopManager.UnsetTick;
 
-protected override void OnSystemLinked() => NetworkSystem.ReconcileRequired += OnReconcileRequired;
+protected override void OnSystemLinked() => NetworkSystem.ReconcileApplied += OnReconcileApplied;
 
-protected override void OnSystemUnlinked() => NetworkSystem.ReconcileRequired -= OnReconcileRequired;
+protected override void OnSystemUnlinked() => NetworkSystem.ReconcileApplied -= OnReconcileApplied;
 
-private void OnReconcileRequired(uint rewoundTick)
+private void OnReconcileApplied(uint rewoundTick)
 {
     if (rewoundTick != NetworkLoopManager.UnsetTick)
         _pendingRewoundTick = rewoundTick;
@@ -192,11 +192,11 @@ protected override void OnReconcile(StepDelta stepDelta)
 }
 ```
 
-- `ReconcileRequired` is raised on the `Reconcile` step after the restore, before `OnReconcile` runs.
+- `ReconcileApplied` is raised on the `Reconcile` step after the restore, before `OnReconcile` runs.
 - `rewoundTick` is the start tick. The server's value there already includes that tick's client state, so replay from the tick after it.
 - `rewoundTick` is `NetworkLoopManager.UnsetTick` when a server `SendReconcile` arrived without the client state tick it processed. Skip the replay then.
 - Bracket every past tick with `BeginReplayTick` and `EndReplayTick`, in tick order. A write to a predicted member outside the bracket lands on the live value and breaks the next comparison.
-- A server correction of your client state alone does not raise `ReconcileRequired`. The component raises `OnMembersChanged` with `MemberChangeDirection.Correction` instead.
+- A server correction of your client state alone does not raise `ReconcileApplied`. The component raises `OnMembersChanged` with `MemberChangeDirection.Correction` instead.
 
 ## See also
 

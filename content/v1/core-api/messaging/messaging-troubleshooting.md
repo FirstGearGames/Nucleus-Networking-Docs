@@ -23,11 +23,11 @@ So check interest first: does the receiver still hold the system, and does the r
 
 ## The sender never sees its own call
 
-`RpcSelfDelivery` defaults to `None`, so the sender's own handlers do not run. Pass `Immediate` or `OnDelivery`; see [Seeing Your Own Call: RpcSelfDelivery](./rpc-self-delivery.md).
+`RpcLocalDelivery` defaults to `None`, so the sender's own handlers do not run. Pass `Immediate` or `OnDelivery`; see [Seeing Your Own Call: RpcLocalDelivery](./rpc-local-delivery.md).
 
 ## A client's call is refused
 
-On the client, `TrySendRpc` returns `false` without sending unless the client controls the system or `CanLocalClientSendRpc` is `true`. On the server, three checks can refuse the call, in this order:
+On the client, `TrySendRpc` returns `false` without sending unless the client controls the system or `CanLocalClientSendRpcWithoutControl` is `true`. On the server, three checks can refuse the call, in this order:
 
 1. **`RpcAccess`.** The sender must observe the system. `RpcSendAccess.AnyClient` then admits any client; otherwise only the controller is admitted. A host's own client half is held to the same rule. A refused call raises `RpcSendPermissionViolation` with the addressed system's `SystemId`.
 2. **A handler returns `RpcRelayAction.Cancel`.** Any one `Cancel` stops the relay, and a handler that throws counts as `Cancel`. See [Judging and Refusing a Relayed Call](./rpc-relay-and-moderation.md).
@@ -35,7 +35,7 @@ On the client, `TrySendRpc` returns `false` without sending unless the client co
 
 ## A host runs calls addressed to other players
 
-With `RpcSelfDelivery.Immediate` on an `RpcTarget.To` send, the host runs its handlers for every addressed call, including calls meant for other players. Nothing fires twice; check who the call was for. See [Seeing Your Own Call: RpcSelfDelivery](./rpc-self-delivery.md).
+With `RpcLocalDelivery.Immediate` on an `RpcTarget.To` send, the host runs its handlers for every addressed call, including calls meant for other players. Nothing fires twice; check who the call was for. See [Seeing Your Own Call: RpcLocalDelivery](./rpc-local-delivery.md).
 
 ## The receiver never registered a handler
 

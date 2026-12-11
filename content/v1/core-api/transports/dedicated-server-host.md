@@ -58,7 +58,7 @@ while (!stopSource.IsCancellationRequested)
     Thread.Sleep(1);
 }
 
-await synapse.ShutdownAsync();
+await synapse.DeinitializeAsync();
 coreManager.Deinitialize();
 loopExited.Set();
 
@@ -102,14 +102,14 @@ The default provider runs every callback on a thread-pool thread instead. If you
 
 ## Shut down cleanly
 
-Shut down the transports, then the manager. `Deinitialize()` is safe to call more than once.
+Deinitialize the transports, then the manager. `Deinitialize()` is safe to call more than once.
 
 ```csharp
-await synapse.ShutdownAsync();
+await synapse.DeinitializeAsync();
 coreManager.Deinitialize();
 ```
 
-In a container, run this on `SIGTERM` so clients get a clean disconnect instead of a dropped socket. The program above does: .NET raises `ProcessExit` on `SIGTERM`, the handler cancels `stopSource` and waits, and `Main` tears down on the thread that was stepping the loop. Do not call `ShutdownAsync` or `Deinitialize` from the handler itself, because `Main` would still be stepping the session.
+In a container, run this on `SIGTERM` so clients get a clean disconnect instead of a dropped socket. The program above does: .NET raises `ProcessExit` on `SIGTERM`, the handler cancels `stopSource` and waits, and `Main` tears down on the thread that was stepping the loop. Do not call `DeinitializeAsync` or `Deinitialize` from the handler itself, because `Main` would still be stepping the session.
 
 ## Route engine logs
 

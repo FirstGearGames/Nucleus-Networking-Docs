@@ -35,7 +35,7 @@ A FishNet `NetworkObject` is one networked identity per `GameObject`. A Nucleus 
 | `Owner` / `IsOwner` | `ControllingClient` / `IsController(ControllerType.Client)` |
 | `GiveOwnership(connection)` | `SetController(connection)` |
 | `RemoveOwnership()` | `SetController(null)` |
-| `[ServerRpc]` / `[ObserversRpc]` / `[TargetRpc]` | an `IRpc` struct sent with `TrySendRpc<T0>(RpcTarget, Channel, T0, RpcSelfDelivery)` and an `RpcTarget` (`RpcTarget.Server`, `RpcTarget.Observers`, `RpcTarget.ObserversExcept(...)`, `RpcTarget.To(connection)`) |
+| `[ServerRpc]` / `[ObserversRpc]` / `[TargetRpc]` | an `IRpc` struct sent with `TrySendRpc<T0>(RpcTarget, Channel, T0, RpcLocalDelivery)` and an `RpcTarget` (`RpcTarget.Server`, `RpcTarget.Observers`, `RpcTarget.ObserversExcept(...)`, `RpcTarget.To(connection)`) |
 | `RequireOwnership` | `RpcSendAccess` |
 | `IBroadcast` | `IMessage` |
 

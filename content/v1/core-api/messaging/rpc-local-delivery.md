@@ -1,13 +1,13 @@
 ---
-title: "Seeing Your Own Call: RpcSelfDelivery"
+title: "Seeing Your Own Call: RpcLocalDelivery"
 ---
 
-## RpcSelfDelivery decides whether a sender sees its own call
+## RpcLocalDelivery decides whether a sender sees its own call
 
-`RpcSelfDelivery` is an optional parameter of `NetworkSystem.TrySendRpc<T0>`. It controls only the sender's own view of the call; `RpcTarget` decides where the call goes.
+`RpcLocalDelivery` is an optional parameter of `NetworkSystem.TrySendRpc<T0>`. It controls only the sender's own view of the call; `RpcTarget` decides where the call goes.
 
 ```csharp
-public bool TrySendRpc<T0>(RpcTarget rpcTarget, Channel channel, T0 rpc, RpcSelfDelivery rpcSelfDelivery = RpcSelfDelivery.None, RpcDispatch rpcDispatch = RpcDispatch.OnArrival) where T0 : IRpc, new()
+public bool TrySendRpc<T0>(RpcTarget rpcTarget, Channel channel, T0 rpc, RpcLocalDelivery rpcLocalDelivery = RpcLocalDelivery.None, RpcDispatch rpcDispatch = RpcDispatch.OnArrival) where T0 : IRpc, new()
 ```
 
 | Value | The sender's own handlers run |
@@ -22,15 +22,15 @@ On the server, `OnDelivery` behaves like `Immediate`, because the server is the 
 
 A call to the server stops there, so there is nothing to come back. `TrySendRpc` returns `false` and logs an error ending with:
 
-> RpcSelfDelivery.OnDelivery waits for a call to be passed on, and one addressed to the authority stops there.
+> RpcLocalDelivery.OnDelivery waits for a call to be passed on, and one addressed to the authority stops there.
 
 ## Watch for these on a host
 
-A host's client half and server half share one set of handlers per system.
+Local means this peer, and on a host that is both halves: a host's client half and server half share one set of handlers per system. `None` withholds only this peer's own copy, and a host's client still hears an `RpcTarget.Observers` send as an observer.
 
 - **`Immediate` with `RpcTarget.Server` is refused.** The call already runs the handlers locally, so `Immediate` would run them twice. `TrySendRpc` returns `false` and logs an error ending with:
 
-  > a host's call to its own authority is invoked locally already, so RpcSelfDelivery.Immediate on top of it would run the handlers twice.
+  > a host's call to its own authority is invoked locally already, so RpcLocalDelivery.Immediate on top of it would run the handlers twice.
 
 - **`Immediate` with `RpcTarget.Observers` is safe.** The host's own client is served once.
 - **`Immediate` with `RpcTarget.To` runs the host's handlers for every addressed send**, including calls meant for other players. The call still reaches only its recipient, but the host has already run it locally. A handler on a system the host's client listens to must check who the call was for before treating it as its own.

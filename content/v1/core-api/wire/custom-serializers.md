@@ -97,7 +97,7 @@ A member typed `MyType?` uses your serializer for `MyType`. `Writer.WriteNullabl
 
 ## Reuse the built-in helpers
 
-- **`ByteArrayDifferenceSerializer`**: `TryWrite(Writer, byte[] previousValue, byte[] nextValue)` and `Read(Reader, byte[] previousValue, byte[] result)` write and read the difference between two same-length byte arrays. The length is not sent, so both peers must already know it. Use it inside a delta writer for any type that is a fixed-length byte buffer.
+- **`ByteArrayDifferenceSerializer`**: `TryWrite(Writer, byte[] previousValue, byte[] nextValue)` and `Read(Reader, byte[] previousValue, byte[] result)` write and read the difference between two same-length byte arrays. The length is not sent, so both peers must already know it. Like the other delta writes, `TryWrite` writes nothing and returns `false` when no byte differs, so write your own changed flag from its result and call `Read` only when that flag is set. Use it inside a delta writer for any type that is a fixed-length byte buffer.
 - **`DecimalPacked`**: a compact `decimal`. Build it with `DecimalPacked(decimal value, float accuracy)` and convert back with `AsDecimal(float accuracy)`.
 
 ## Some types have no delta serializer by design

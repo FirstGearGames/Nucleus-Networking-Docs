@@ -53,4 +53,4 @@ It clears the registry and sets `Instance` to `null`, so the new run cannot inhe
 await coreManager.TransportManager.TryRemoveTransport(transport);
 ```
 
-`TryRemoveTransport` removes the transport from the manager, awaits `Transport.ShutdownAsync()` on it, and rescans the local server and client connections, while the rest of the session keeps running. It returns `false` if the transport was not in the list.
+`TryRemoveTransport` removes the transport from the manager, awaits `Transport.DeinitializeAsync()` on it, and rescans the local server and client connections, while the rest of the session keeps running. It returns `false` if the transport was not in the list.

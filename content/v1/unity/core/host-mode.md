@@ -43,6 +43,6 @@ Both ends of the host's own link report `Connection.IsHostLoopback` as true. It 
 
 On a client, `TransportManager.PeerConnectionDiscovered` and `PeerConnectionDropped` hand over a stand-in `Connection` (`IsPeerStandIn` true). On a host they name the server's live roster entry for the peer, so `IsPeerStandIn` is false. Neither event is raised for the host's own client.
 
-## Never combine RpcTarget.To with immediate self delivery
+## Never combine RpcTarget.To with immediate local delivery
 
-Do not pair an addressed send (`RpcTarget.To(connection)`) with `RpcSelfDelivery.Immediate` on a surface the host's own client also listens on. The host runs the handler once for the send and once more for its own copy, so it runs every player's copy of a call meant for one. See [Sending a remote call from a component](../messaging/remote-calls-from-a-component.md).
+Do not pair an addressed send (`RpcTarget.To(connection)`) with `RpcLocalDelivery.Immediate` on a surface the host's own client also listens on. The host runs the handler once for the send and once more for its own copy, so it runs every player's copy of a call meant for one. See [Sending a remote call from a component](../messaging/remote-calls-from-a-component.md).

@@ -17,7 +17,7 @@ public bool TrySetRpcAccess(RpcSendAccess rpcSendAccess)
 
 A client calling `TrySetRpcAccess` is rejected.
 
-Read the current setting from `RpcAccess`. On a client, `CanLocalClientSendRpc` tells it whether it may send, as most recently declared by the server, so a well-behaved client never sends a call the server will refuse. It is always `false` on the server. The server checks every incoming call against its own `RpcAccess` and observer list, so a client cannot grant itself access.
+Read the current setting from `RpcAccess`. On a client, `CanLocalClientSendRpcWithoutControl` tells it whether it may send without controlling the system, as most recently declared by the server (a controlling client may always send), so a well-behaved client never sends a call the server will refuse. It is always `false` on the server. The server checks every incoming call against its own `RpcAccess` and observer list, so a client cannot grant itself access.
 
 `RpcSendAccess` is separate from `MemberWriteAccess`: a game can let observers call an object without letting them set its members.
 
