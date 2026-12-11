@@ -41,7 +41,7 @@ When several observers write to a system at once, in either edition, arbitration
 A modified client can read every value the server sends it, whether or not your game shows it, such as the position of an enemy behind a wall. To keep something from a client, never send it:
 
 - Cull the object for that client with an interest rule on **Spawn**, such as **Controller Only** on a [Network Interest Object](../interest/network-interest-object-component.md) for an object only its controller may see. Stopping the object is not enough, because it stays on the client with the last values it was sent. See [Frozen or gone: what a stop does to the object](../interest/stopping-objects-in-unity.md).
-- Keep a value only the server needs off the network with `[ReplicationIgnore]`. See [Keeping a member off the network](../../core-api/state/member-value-types.md#keep-a-member-off-the-wire-with-replicationignore).
+- Keep a value only the server needs off the network with `[NetworkIgnore]`. See [Keeping a member off the network](../../core-api/state/member-value-types.md#keep-a-member-off-the-wire-with-networkignore).
 
 ## Synapse does not encrypt traffic
 

@@ -10,9 +10,14 @@ Applies to a class, struct, enum or interface. Use it only for a type nothing re
 
 On a class that is not sealed, or on an interface, it also lets a field of that type hold any subclass marked `[NetworkType]`; see [Sending Subclasses Through a Base Type](./sending-subclasses.md).
 
-## [NetworkIgnore] excludes a member from generation
+## [NetworkIgnore] keeps a value off the network
 
-Applies to a field or property. The generator skips the member entirely and produces no code for it.
+On a field or property of a networked type, the generator skips it and produces no code for it, so it is neither sent nor saved.
+
+On a `NetworkMemberBase` field, or on a whole `NetworkComponent` class to cover every member it declares, the member stays local to each peer. Saving is unaffected; [`[WorldStateIgnore]`](../scenes/world-state-ignore.md) is the opposite, keeping a member out of a saved world while still replicating it.
+
+- Each peer keeps its own value, clients included. When only the server writes it, other peers hold the constructed default.
+- A peer promoted to server by adoption never received the old server's values. It holds its own, and saving from it writes those over what the store held. Server-only values do not survive a handover.
 
 ## Field attributes choose what a type sends
 
@@ -25,13 +30,6 @@ Applies to a field or property. The generator skips the member entirely and prod
 ```
 
 The main bundle defaults to `0` when the attribute is absent. Every other assembly with networked types declares its own unique id exactly once. See [Type Identity on the Wire: Bundles and the Registry](./type-identity-and-bundles.md).
-
-## [ReplicationIgnore] keeps a value off the network
-
-Applies to a `NetworkMemberBase` field, or to a whole `NetworkComponent` class to exclude every member it declares. Saving is unaffected; [`[WorldStateIgnore]`](../scenes/world-state-ignore.md) is the opposite, keeping a member out of a saved world while still replicating it.
-
-- On every peer but the server, the value stays at its constructed default.
-- A peer promoted to server by adoption never received these values. It holds the defaults, and saving from it writes those defaults over what the store held. Server-only values do not survive a handover.
 
 ## Serializer attributes mark hand-written serializers
 

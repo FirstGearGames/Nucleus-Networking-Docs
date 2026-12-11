@@ -32,25 +32,25 @@ The member replicates exactly as before, at no extra bandwidth.
 
 The attribute compiles in Free but has no effect there, because saving worlds is Pro.
 
-## ReplicationIgnore is the opposite
+## NetworkIgnore is the opposite
 
-`ReplicationIgnoreAttribute` (`Nucleus.Components`) keeps a member off the wire but still saves it. It takes the same two targets: a field for one member, the class for all of them.
+`NetworkIgnoreAttribute` (`Nucleus.Serializers`) keeps a member off the wire but still saves it. It takes the same two targets: a field for one member, the class for all of them.
 
 | Attribute | Opts out of | Member still replicates? | Member still saved? |
 |---|---|---|---|
 | `WorldStateIgnoreAttribute` | the save | yes | no |
-| `ReplicationIgnoreAttribute` | the wire | no | yes, from whichever peer wrote it |
+| `NetworkIgnoreAttribute` | the wire | no | yes, from whichever peer saves |
 
 ### A server promoted by adoption saves defaults
 
-A peer promoted to server by adoption never received `ReplicationIgnore` values, so it holds the constructed defaults. Saving from it writes those defaults over what the store held. `WorldStateIgnore` members have no such problem, because no peer ever saves them.
+A peer promoted to server by adoption never received the old server's `NetworkIgnore` values, so it holds its own, usually the constructed defaults. Saving from it writes those defaults over what the store held. `WorldStateIgnore` members have no such problem, because no peer ever saves them.
 
 ## Choose between them
 
 - **A session counter or tick stamp**: observers should see it live, but it should not come back after a load. Use `WorldStateIgnore`.
 - **A visual highlight or other presentation flag**: usually needs neither saving nor sending. Use either, depending on whether other peers need to see it.
-- **A cached local reference** (an object handle, a lookup recomputed on start): use `ReplicationIgnore` if it must never leave the peer that holds it, or `WorldStateIgnore` if it should replicate live but not survive a save.
+- **A cached local reference** (an object handle, a lookup recomputed on start): use `NetworkIgnore` if it must never leave the peer that holds it, or `WorldStateIgnore` if it should replicate live but not survive a save.
 
-## NetworkIgnore is unrelated
+## NetworkIgnore on your own types
 
-`Nucleus.Serializers.NetworkIgnoreAttribute` leaves a field out when a struct or class of yours is sent. It has nothing to do with `NetworkComponent` members, replication or saving.
+On a field or property of a struct or class of yours, `[NetworkIgnore]` leaves that field out when the type is sent. A save writes the type the same way, so the field is not saved either.

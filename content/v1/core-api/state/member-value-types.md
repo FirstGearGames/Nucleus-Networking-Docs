@@ -43,22 +43,22 @@ A struct is never pooled. If a class has no pool returner registered (check `Net
 
 Pool only flat objects. A nested class-typed field inside a pooled `T0` can end up shared between instances.
 
-## Keep a member off the wire with ReplicationIgnore
+## Keep a member off the wire with NetworkIgnore
 
-`[ReplicationIgnore]` keeps a member off the wire but still saves it. Put it on a `NetworkMemberBase` field to exclude that member, or on a `NetworkComponent` to exclude every member it declares.
+`[NetworkIgnore]` (`Nucleus.Serializers`) keeps a member off the wire but still saves it. Put it on a `NetworkMemberBase` field to exclude that member, or on a `NetworkComponent` to exclude every member it declares.
 
 ```csharp
-[ReplicationIgnore]
+[NetworkIgnore]
 private readonly NetworkListMember<ItemStack> _containerContents = new();
 
-[ReplicationIgnore]
+[NetworkIgnore]
 private readonly NetworkMember<bool> _isModerationFlagged = new();
 ```
 
 Use it for data that must survive a restart without going to every observer, such as a container's contents or a moderation flag. What happens:
 
 - **The member is never sent.** No send interval or transmission mode applies, and a tick where only ignored members changed sends nothing. `NetworkComponent.OnMembersChanged` still fires under `MemberChangeDirection.Write` on the peer that changed it, so server code can react normally.
-- **Every peer but the server holds the constructed default.** Reading it on a client returns the type's default, not the server's value.
+- **Each peer keeps its own value.** This holds on clients too: what a client writes stays on that client. When only the server writes it, reading it on a client returns the type's default, not the server's value.
 - **A peer promoted to server by adoption holds those defaults too.** Saving from it writes the defaults over what the store held.
 
 For the opposite, keeping a member out of saves but still replicating it, see [Choosing what a save keeps](../scenes/world-state-ignore.md).
