@@ -14,6 +14,7 @@ Pages in this category:
 - [Round-trip time, jitter and packet loss](./link-quality-measurement.md)
 - [Technical limitations](./technical-limitations.md)
 - [Diagnosing desync](./diagnosing-desync.md)
+- [Writing automated networked tests](./automated-network-tests.md)
 - [Frequently asked questions](./faq.md)
 - [Filing a bug report](./filing-a-bug-report.md)
 - [Reading serialization history (and the raw-packet test hook)](./inspecting-packets-and-state-history.md)

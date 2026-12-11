@@ -40,6 +40,10 @@
     "title": "Diagnosing desync"
   },
   {
+    "slug": "automated-network-tests",
+    "title": "Writing automated networked tests"
+  },
+  {
     "slug": "faq",
     "title": "Frequently asked questions"
   },
