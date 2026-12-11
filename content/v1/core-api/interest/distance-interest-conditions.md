@@ -8,7 +8,7 @@ Distance conditions are part of Nucleus Pro. A Free build has the interest syste
 
 ## Subclass DistanceInterestConditionBase
 
-`DistanceInterestConditionBase` culls or stops a `NetworkSystem` by its distance from a connection's controlled objects. It derives from `InterestPositionConditionBase`, whose `TryGetNearestControlledDistance` finds the nearest controlled object. It declares `Capabilities => InterestEffect.Spawn | InterestEffect.Stop`, since both come from one measurement.
+`DistanceInterestConditionBase` culls or stops a `NetworkSystem` by its distance from a connection's controlled objects. It derives from `InterestPositionConditionBase`, whose `TryGetNearestControlledDistance` finds the nearest controlled object. It declares `Capabilities => InterestEffect.Spawn | InterestEffect.Start`, since both come from one measurement.
 
 To write your own, subclass it and implement `TryReadSourcePosition`, returning the system's world-space position. Caching, finding the connection's controlled objects and picking the nearest are handled for you.
 
@@ -33,10 +33,10 @@ public DistanceInterestLadder(float stopDistance, float spawnDistance)
 
 Distance is measured from each of the connection's controlled objects to the system being evaluated, and the nearest wins. A player driving both a character and a vehicle stays covered near either.
 
-`InterestManager.MaximumControlledInterestObjects` caps how many controlled systems are measured. It defaults to `DefaultMaximumControlledInterestObjects` (`1`). Set it to `InterestManager.UnlimitedControlledInterestObjects` (`0`) to measure every controlled object.
+`InterestManager.MaximumMeasuredControlledSystems` caps how many controlled systems are measured. It defaults to `DefaultMaximumMeasuredControlledSystems` (`1`). Set it to `InterestManager.UnlimitedControlledInterestObjects` (`0`) to measure every controlled object.
 
 ```csharp
-public uint MaximumControlledInterestObjects = DefaultMaximumControlledInterestObjects;
+public uint MaximumMeasuredControlledSystems = DefaultMaximumMeasuredControlledSystems;
 ```
 
 **A cap below the controlled count measures arbitrary objects, not the nearest.** The cap counts `NetworkSystem`s, not objects, so a controlled prefab made of two systems takes two slots. Set the cap to the total number of systems a player controls, or to `UnlimitedControlledInterestObjects`.

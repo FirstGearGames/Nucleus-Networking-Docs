@@ -36,7 +36,7 @@ This applies in both editions. In Free each such write is a request, and request
 
 A modified client can read every value the server sends it, whether or not your game shows it, such as the position of an enemy behind a wall. To keep something from a client, never send it:
 
-- Cull the object for that client with an interest condition on `InterestEffect.Spawn`, such as `ControllerOnlyInterestCondition` for an object only its controller may see, like a hand of cards. Stopping the object with `InterestEffect.Stop` is not enough, because the client keeps it with the last values it was sent. See [Stopping versus culling](../interest/stopping-versus-culling.md).
+- Cull the object for that client with an interest condition on `InterestEffect.Spawn`, such as `ControllerOnlyInterestCondition` for an object only its controller may see, like a hand of cards. Stopping the object with an unmet `InterestEffect.Start` is not enough, because the client keeps it with the last values it was sent. See [Stopping versus culling](../interest/stopping-versus-culling.md).
 - Keep a value only the server needs off the network with `[ReplicationIgnore]`. See [Keeping a member off the network](../state/member-value-types.md#keep-a-member-off-the-wire-with-replicationignore).
 
 ## Synapse does not encrypt traffic

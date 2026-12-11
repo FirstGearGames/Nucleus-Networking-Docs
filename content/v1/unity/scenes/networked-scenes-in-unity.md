@@ -23,13 +23,13 @@ Leave the loader's **Manifest** field empty, and it uses the project's manifest.
 
 ```csharp
 ushort sceneId; // the id the manifest gave your scene
-if (unitySceneManager.NucleusSceneManager.TryOpenScene(sceneId, SceneScope.Connections, out uint sceneHandle))
+if (unitySceneManager.NucleusSceneManager.TryAddOpenScene(sceneId, SceneScope.Connections, out uint sceneHandle))
 {
     unitySceneManager.NucleusSceneManager.TryRequestSceneLoad(connection, sceneHandle);
 }
 ```
 
-`TryOpenScene` only opens the instance on the server, and a `SceneScope.Connections` instance places nobody. Nothing loads on a client until you call `TryRequestSceneLoad(connection, sceneHandle)`. If you skip it, the scene never appears on the client and no error is logged.
+`TryAddOpenScene` only opens the instance on the server, and a `SceneScope.Connections` instance places nobody. Nothing loads on a client until you call `TryRequestSceneLoad(connection, sceneHandle)`. If you skip it, the scene never appears on the client and no error is logged.
 
 ## Join placement only covers new joins
 

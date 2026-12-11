@@ -49,7 +49,7 @@ public class PlayerMover : NucleusBehaviour
             direction.x -= 1f;
 
         // The normalized delta keeps the distance moved each tick even, which costs far less to send than moving by Time.deltaTime.
-        float seconds = (float)(stepDelta.NormalizedDelta / 1000.0);
+        float seconds = (float)(stepDelta.NormalizedDeltaMilliseconds / 1000.0);
         transform.position += direction.normalized * (_speed * seconds);
     }
 }

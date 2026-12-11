@@ -41,7 +41,7 @@ protected override void OnEarlyFixedUpdate(StepDelta stepDelta, SimulationContex
 }
 ```
 
-`stepDelta.FixedDelta` is the step's fixed timing. `SimulationContext` names the pass the step belongs to; see [Replaying a correction in Unity](../control/reconcile-in-unity.md).
+`stepDelta.FixedDeltaMilliseconds` is the step's fixed timing. `SimulationContext` names the pass the step belongs to; see [Replaying a correction in Unity](../control/reconcile-in-unity.md).
 
 ## Tune the correction
 

@@ -7,7 +7,7 @@ title: "What scales and what does not"
 From largest saving to smallest:
 
 1. **Don't send it at all.** An unmet `InterestEffect.Spawn` keeps a peer from ever holding an object it has no reason to see. Nothing is queued or sent.
-2. **Stop sending it.** An unmet `InterestEffect.Stop` pauses replication to a peer that already holds the object, without removing it. The object still exists on the peer.
+2. **Stop sending it.** An unmet `InterestEffect.Start` pauses replication to a peer that already holds the object, without removing it. The object still exists on the peer.
 3. **Send it less often.** `SendInterval` paces a member's updates under `TransmissionMode.Interval`: `SendInterval.Normal` sends every changed tick, and a wider interval sends at most one update per interval. A member on `TransmissionMode.Divine` sets its own rate. A spawn, resync, recovery or reconcile always carries the current value.
 4. **Send it smaller.** `TransmissionMode` and per-value compression shrink each write without removing any.
 

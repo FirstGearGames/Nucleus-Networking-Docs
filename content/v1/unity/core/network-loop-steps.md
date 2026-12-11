@@ -26,7 +26,7 @@ Every frame walks the loop's named steps in one fixed order. A `NucleusBehaviour
 
 - A frame that does not reach the next tick runs only the three variable steps.
 - A frame runs at most one tick. The fixed steps run once for each tick interval that has passed, so after a long frame they can run twice on one frame.
-- Anything moved every frame should move by `StepDelta.NormalizedDelta`, not the raw frame delta. See [Tick rate and the loop in Unity](./unity-tick-rate-and-the-loop.md).
+- Anything moved every frame should move by `StepDelta.NormalizedDeltaMilliseconds`, not the raw frame delta. See [Tick rate and the loop in Unity](./unity-tick-rate-and-the-loop.md).
 
 Messages, RPCs and kicks are sent on every frame, not only on frames that tick: on a frame without a tick they leave at `LateSerialize`'s place in the order, with no callback raised. One queued from `OnTickAdvance` or `OnLateVariableUpdate` leaves on the next frame.
 

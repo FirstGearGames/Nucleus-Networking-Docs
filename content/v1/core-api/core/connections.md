@@ -16,7 +16,7 @@ Keep a `Connection` only while its peer is connected, and [drop it when the peer
 | `ServerIdBySocket` | Constant (`uint.MaxValue`) used for `IdBySocket` when the connection is a server socket. |
 | `IsServer` | `true` when `IdBySocket == ServerIdBySocket`. |
 | `IsClient` | `!IsServer`. |
-| `IsConnected` | `true` when `LocalState == LocalConnectionState.Connected`. |
+| `IsLocalStateConnected` | `true` when `LocalState == LocalConnectionState.Connected`: this peer's own socket is connected. Always `false` for a server's connection to a remote client; use `IsUsable` for that. |
 | `IsAuthenticated` | `true` when this side is a client that has authenticated, or when `IsServer`, or when `IsEmulated`. |
 | `IsEmulated` | `true` for a connection that uses no socket, such as a fake or test peer. |
 | `IsPeerStandIn` | `true` when this Connection names a peer the server told a client about, rather than a link this peer holds. A stand-in carries identity only; there is no socket behind it. |

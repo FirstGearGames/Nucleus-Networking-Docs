@@ -37,7 +37,7 @@ public class NetworkStatsReadout : MonoBehaviour, INetworkLoopStepCallback
 
     public void OnNetworkLoopStep(NetworkLoopSteps networkLoopStep, StepDelta stepDelta)
     {
-        _elapsedMilliseconds += stepDelta.Delta;
+        _elapsedMilliseconds += stepDelta.VariableDeltaMilliseconds;
 
         if (_elapsedMilliseconds < 1000)
             return;

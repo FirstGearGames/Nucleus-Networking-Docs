@@ -41,7 +41,7 @@ Every other setting is local: a server and its clients can run different `StateI
 | Setting | Default | Notes |
 |---|---|---|
 | `EvaluationCadenceTicks` | 5 (`DefaultEvaluationCadenceTicks`) | How often, in ticks, a system's interest is re-evaluated per connection. |
-| `MaximumControlledInterestObjects` | 1 (`DefaultMaximumControlledInterestObjects`) | `UnlimitedControlledInterestObjects` (0) measures against every controlled object. |
+| `MaximumMeasuredControlledSystems` | 1 (`DefaultMaximumMeasuredControlledSystems`) | `UnlimitedControlledInterestObjects` (0) measures against every controlled object. |
 
 ## SceneManager
 

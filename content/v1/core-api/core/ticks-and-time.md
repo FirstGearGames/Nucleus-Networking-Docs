@@ -54,30 +54,30 @@ public void SetSubtickPercentage(float percentage)
 ```csharp
 public struct StepDelta
 {
-    public long Delta;
-    public long FixedDelta;
+    public long VariableDeltaMilliseconds;
+    public long FixedDeltaMilliseconds;
     public long TimeSinceLastFixedUpdate;
-    public double NormalizedDelta;
+    public double NormalizedDeltaMilliseconds;
 }
 ```
 
 All four are in milliseconds:
 
-- `Delta`: time since the step last ran. Use it for variable-timing work.
-- `FixedDelta`: the step's fixed delta when one applies, and zero otherwise. Use it for work that needs consistent timing, such as physics or anything keyed to the tick rate.
+- `VariableDeltaMilliseconds`: the frame delta the provider passed this frame, the same on every step of the frame, so on a tick step it is not the time since the last tick.
+- `FixedDeltaMilliseconds`: the step's fixed delta when one applies, and zero otherwise. Use it for work that needs consistent timing, such as physics or anything keyed to the tick rate.
 - `TimeSinceLastFixedUpdate`: time since the last fixed update completed. It does not change until that fixed update finishes.
-- `NormalizedDelta`: the frame's delta adjusted so the frames between two ticks add up to exactly one tick interval. `NetworkLoopStepDriver` sets it, so it is zero when you invoke the steps yourself.
+- `NormalizedDeltaMilliseconds`: the frame's delta adjusted so the frames between two ticks add up to exactly one tick interval. `NetworkLoopStepDriver` sets it, so it is zero when you invoke the steps yourself.
 
-## Move per-frame work by NormalizedDelta
+## Move per-frame work by NormalizedDeltaMilliseconds
 
-Frames never line up with ticks, so an object moved by each frame's raw delta covers a different distance every tick, and uneven per-tick movement costs more bandwidth to replicate. `NormalizedDelta` keeps the object moving every frame but evens out the distance per tick, without losing time or changing its speed: time past one tick interval is carried onto the next frame. A single frame longer than a tick interval still gets its whole delta, plus anything carried.
+Frames never line up with ticks, so an object moved by each frame's raw delta covers a different distance every tick, and uneven per-tick movement costs more bandwidth to replicate. `NormalizedDeltaMilliseconds` keeps the object moving every frame but evens out the distance per tick, without losing time or changing its speed: time past one tick interval is carried onto the next frame. A single frame longer than a tick interval still gets its whole delta, plus anything carried.
 
 Read it on `VariableUpdate` and convert it to seconds:
 
 ```csharp
 public void OnNetworkLoopStep(NetworkLoopSteps networkLoopStep, StepDelta stepDelta)
 {
-    float seconds = (float)(stepDelta.NormalizedDelta / 1000.0);
+    float seconds = (float)(stepDelta.NormalizedDeltaMilliseconds / 1000.0);
     position += velocity * seconds;
 }
 ```

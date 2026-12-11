@@ -50,7 +50,7 @@ Within a system, components and callbacks run as one sequence, lowest simulation
 | Observing client with `ObserverPredictionEnabled` | Another client's system | As the controlling client |
 | Any other client | A system it does not control | `None`, once per loop tick; nothing is simulated |
 
-`NetworkSystem.IsSimulatedPerClientState` is true on the server for a system run on its client's ticks. A replayed step, and the server's step for a tick of a client's client state, is not a real frame, so its `Delta`, `FixedDelta` and `NormalizedDelta` are one tick interval and `TimeSinceLastFixedUpdate` is 0.
+`NetworkSystem.IsSimulatedPerClientState` is true on the server for a system run on its client's ticks. A replayed step, and the server's step for a tick of a client's client state, is not a real frame, so its `VariableDeltaMilliseconds`, `FixedDeltaMilliseconds` and `NormalizedDeltaMilliseconds` are one tick interval and `TimeSinceLastFixedUpdate` is 0.
 
 ## The simulation context
 

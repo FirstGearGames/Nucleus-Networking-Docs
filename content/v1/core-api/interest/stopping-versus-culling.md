@@ -6,14 +6,14 @@ title: "Stopping versus culling"
 Interest can end replication to a connection in two ways:
 
 - **Cull** (`InterestEffect.Spawn`): while an unmet `Spawn` condition holds, the `NetworkSystem` does not spawn for the connection, and one already spawned is despawned like any ordinary despawn.
-- **Stop** (`InterestEffect.Stop`): while an unmet `Stop` condition holds, the system stops replicating to the connection but the connection keeps its object. A distant object can stay visible at no replication cost. It is reclaimed only if a `Spawn` condition later culls it too.
+- **Stop** (an unmet `InterestEffect.Start`): while an unmet `Start` condition holds, the system stops replicating to the connection but the connection keeps its object. A distant object can stay visible at no replication cost. It is reclaimed only if a `Spawn` condition later culls it too.
 
 ## Each pair resolves to one InterestMembership
 
 `InterestMembership` is the resolved state of one `(NetworkSystem, Connection)` pair:
 
 - `Streamed`: an ordinary observer, receiving updates. This is the default for a connection with no interest entry.
-- `Stopped`: stopped by an unmet `Stop` condition. The connection holds no system, but its object was kept for a later re-entry.
+- `Stopped`: stopped by an unmet `Start` condition. The connection holds no system, but its object was kept for a later re-entry.
 - `Unspawned`: culled by an unmet `Spawn` condition. The connection holds neither the system nor its object.
 
 ## Choose whether a stopped object is reclaimed

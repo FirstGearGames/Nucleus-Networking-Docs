@@ -22,7 +22,7 @@ public interface IInterestCondition
 - `Spawn`: while unmet, the system does not exist for the connection, and one already spawned is despawned.
 - `Stop`: while unmet, the system stops for the connection but its object is kept. See [Stopping versus culling](./stopping-versus-culling.md).
 
-A spawn-only condition declares `InterestEffect.Spawn`. One that speaks to both declares `InterestEffect.Spawn | InterestEffect.Stop`.
+A spawn-only condition declares `InterestEffect.Spawn`. One that speaks to both declares `InterestEffect.Spawn | InterestEffect.Start`.
 
 ## Return an InterestResult
 
@@ -32,12 +32,12 @@ A spawn-only condition declares `InterestEffect.Spawn`. One that speaks to both 
 public readonly struct InterestResult
 {
     public readonly InterestOpinion SpawnOpinion;
-    public readonly InterestOpinion StopOpinion;
+    public readonly InterestOpinion StartOpinion;
 
     public static InterestResult None => default;
 
     public InterestResult WithSpawn(bool isMet);
-    public InterestResult WithStop(bool isMet);
+    public InterestResult WithStart(bool isMet);
 
     public static InterestResult Spawn(bool isMet);
     public static InterestResult Stop(bool isMet);
@@ -45,8 +45,8 @@ public readonly struct InterestResult
 ```
 
 - `InterestResult.Spawn(isMet)`: a spawn-only verdict. An unmet one culls the system for the pair.
-- `InterestResult.Stop(isMet)`: a stop-only verdict. An unmet one stops the system for the pair and keeps its object.
-- `WithSpawn(isMet)` / `WithStop(isMet)`: set the other effect on a copy, for a condition that speaks to both.
+- `InterestResult.Start(isMet)`: a start-only verdict. An unmet one stops the system for the pair and keeps its object.
+- `WithSpawn(isMet)` / `WithStart(isMet)`: set the other effect on a copy, for a condition that speaks to both.
 - `InterestResult.None`: no opinion on any effect. Return this for a pair the condition cannot measure, rather than guessing a restriction.
 
 Each effect carries an `InterestOpinion`:
@@ -60,7 +60,7 @@ public enum InterestOpinion : byte
 }
 ```
 
-Only `Unmet` restricts. `Met` and `None` resolve the same way. Any unmet `Spawn` opinion from any condition keeps the system away from the connection, and any unmet `Stop` opinion stops it, whatever the other conditions said.
+Only `Unmet` restricts. `Met` and `None` resolve the same way. Any unmet `Spawn` opinion from any condition keeps the system away from the connection, and any unmet `Start` opinion stops it, whatever the other conditions said.
 
 ## Keep Evaluate a pure read
 
@@ -87,7 +87,7 @@ private sealed class PolicyInterestCondition : IInterestCondition
     public InterestEffect Capabilities { get; }
     private readonly Func<NetworkSystem, Connection, InterestResult> _evaluator;
 
-    public PolicyInterestCondition(Func<NetworkSystem, Connection, InterestResult> evaluator, InterestEffect capabilities = InterestEffect.Spawn | InterestEffect.Stop)
+    public PolicyInterestCondition(Func<NetworkSystem, Connection, InterestResult> evaluator, InterestEffect capabilities = InterestEffect.Spawn | InterestEffect.Start)
     {
         _evaluator = evaluator;
         Capabilities = capabilities;

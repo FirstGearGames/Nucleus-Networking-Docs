@@ -20,7 +20,7 @@ Keep these apart. Mixing them up is the most common source of confusion.
 
 A client never decides. It loads a scene only when asked, releases one only when asked, and reports only what it was asked to report.
 
-- Open instances: `SceneManager.TryOpenScene` and `OpenSceneAsync`.
+- Open instances: `SceneManager.TryAddOpenScene` and `OpenSceneAsync`.
 - Place and remove clients: `TryRequestSceneLoad` and `RequestSceneUnload`.
 - Close instances: `EnsureCloseScene` and `CloseSceneAsync`.
 

@@ -9,7 +9,7 @@ title: "What scales and what does not"
 From the largest saving to the smallest:
 
 1. **Don't send it.** A condition that vetoes `InterestEffect.Spawn` means the client never holds the object, so nothing is sent at all.
-2. **Stop sending it.** `InterestEffect.Stop` pauses updates to a client that keeps the object. It is cheaper than a fresh spawn later, but the object still exists on that client.
+2. **Stop sending it.** `InterestEffect.Start` pauses updates to a client that keeps the object. It is cheaper than a fresh spawn later, but the object still exists on that client.
 3. **Send it less often.** `SendInterval.Normal` sends on every tick the value changed; a wider `SendInterval` collects changes and sends at most once per interval. This applies only under `TransmissionMode.Interval`; a member on `TransmissionMode.Divine` sets its own rate. A spawn, resync, recovery or reconcile always carries the current value, whatever the interval.
 4. **Send it smaller.** `TransmissionMode` and per-value compression make each send smaller without removing any.
 

@@ -37,7 +37,7 @@ public interface ISceneObserver
 {
     void OnSceneRequested(Connection connection, uint sceneHandle, bool isLoadRequested);
     void OnSceneLoadStateChanged(Connection connection, uint sceneHandle, bool isLoaded);
-    void OnSceneLoadFailed(Connection connection, uint sceneHandle);
+    void OnClientSceneLoadFailed(Connection connection, uint sceneHandle);
 }
 ```
 
@@ -73,7 +73,7 @@ bool cleared = sceneManager.TryClearSceneLoadFailure(connection, sceneHandle);
 - **Failed**: the load did not work. The content would not fetch, the scene would not resolve, or the load threw.
 - **Refused**: the client's loader is already at `ISceneLoader.MaximumConcurrentScenes`. The loader was never called.
 
-`Failed` and `Refused` both raise `ClientSceneLoadFailed` and `ISceneObserver.OnSceneLoadFailed`, and neither raises `SceneLoadStateChanged`. Only `Failed` triggers carry-failure handling for objects being carried into the scene (see [Moving and carrying objects between scenes](./moving-objects-between-scenes.md)). Fix a refusal by moving the client with `SceneReplaceMode.AllScenes` instead of adding the scene.
+`Failed` and `Refused` both raise `ClientSceneLoadFailed` and `ISceneObserver.OnClientSceneLoadFailed`, and neither raises `SceneLoadStateChanged`. Only `Failed` triggers carry-failure handling for objects being carried into the scene (see [Moving and carrying objects between scenes](./moving-objects-between-scenes.md)). Fix a refusal by moving the client with `SceneReplaceMode.AllScenes` instead of adding the scene.
 
 ## Two violations catch a client acting on its own
 

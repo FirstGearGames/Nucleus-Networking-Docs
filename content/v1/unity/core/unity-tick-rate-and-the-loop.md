@@ -32,7 +32,7 @@ The loop runs on unscaled time. With `Time.timeScale = 0` the game keeps receivi
 
 ## Move objects every frame by the normalized delta
 
-If your authority moves an object every frame, move it in `OnVariableUpdate` by `stepDelta.NormalizedDelta`, not in `Update` by `Time.deltaTime`:
+If your authority moves an object every frame, move it in `OnVariableUpdate` by `stepDelta.NormalizedDeltaMilliseconds`, not in `Update` by `Time.deltaTime`:
 
 ```csharp
 protected override void OnVariableUpdate(StepDelta stepDelta)
@@ -40,12 +40,12 @@ protected override void OnVariableUpdate(StepDelta stepDelta)
     if (!IsController(ControllerType.AnyController))
         return;
 
-    float seconds = (float)(stepDelta.NormalizedDelta / 1000.0);
+    float seconds = (float)(stepDelta.NormalizedDeltaMilliseconds / 1000.0);
     transform.position += _velocity * seconds;
 }
 ```
 
-Frames never line up with ticks, so an object moved by `Time.deltaTime` covers a different distance each tick, and that unevenness costs bandwidth. `NormalizedDelta` adjusts each frame's delta so the frames between two ticks add up to exactly one tick interval. It is in milliseconds, like the other `StepDelta` fields.
+Frames never line up with ticks, so an object moved by `Time.deltaTime` covers a different distance each tick, and that unevenness costs bandwidth. `NormalizedDeltaMilliseconds` adjusts each frame's delta so the frames between two ticks add up to exactly one tick interval. It is in milliseconds, like the other `StepDelta` fields.
 
 ## See also
 

@@ -121,7 +121,7 @@ Scripts that share a system run their `OnEarlyFixedUpdate` and `OnLateFixedUpdat
 - Scripts on the same order run in the order they linked the system.
 - Set it the same on every peer, since the server and a predicting client must run the steps in the same order.
 
-To move an object every frame, override `OnVariableUpdate` and move it by `stepDelta.NormalizedDelta` rather than moving it in `Update` by `Time.deltaTime`. The normalized delta keeps the distance moved each tick even, which costs far less to replicate. See [Tick rate and the loop in Unity](../core/unity-tick-rate-and-the-loop.md).
+To move an object every frame, override `OnVariableUpdate` and move it by `stepDelta.NormalizedDeltaMilliseconds` rather than moving it in `Update` by `Time.deltaTime`. The normalized delta keeps the distance moved each tick even, which costs far less to replicate. See [Tick rate and the loop in Unity](../core/unity-tick-rate-and-the-loop.md).
 
 ## Delay the start with CanStartSystem
 

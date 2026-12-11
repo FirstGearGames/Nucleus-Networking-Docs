@@ -7,7 +7,7 @@ title: "Diagnosing desync"
 "It looks wrong on the other peer" can be four different bugs. Check them in this order, because each one rules out the ones below it:
 
 1. **Is the object there at all?** If the receiver never spawned it, or it vanished, this is interest: an `IInterestCondition` culled the pair (`InterestEffect.Spawn`, resolving to `InterestMembership.Unspawned`), or the object really was despawned.
-2. **Is it there but frozen?** This is `InterestEffect.Stop`: the pair resolved to `InterestMembership.Stopped`, so the receiver keeps the object but is sent no more updates. It looks like a dead connection, but it is not.
+2. **Is it there but frozen?** This is an unmet `InterestEffect.Start`: the pair resolved to `InterestMembership.Stopped`, so the receiver keeps the object but is sent no more updates. It looks like a dead connection, but it is not.
 3. **Is it there and moving, but wrong?** A member holds a value that does not match the sender. See the next section.
 4. **Is it correct, but late?** This is interpolation and the retention window, not a data bug.
 

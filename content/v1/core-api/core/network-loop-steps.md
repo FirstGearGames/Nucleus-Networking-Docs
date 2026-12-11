@@ -34,7 +34,7 @@ Messages, RPCs and kicks are sent on every frame, not only on frames that tick: 
 
 - **Read replicated state on `LateStateUpdate` or later.** A read on `EarlyStateUpdate` or earlier can still see last tick's value.
 - **Write on `EarlySerialize` to send this tick.** A write on `LateSerialize` or later rides the next tick.
-- **Put per-frame code on a variable step,** such as `VariableUpdate`, and move things by `StepDelta.NormalizedDelta` rather than the raw frame delta, so each tick sees an even distance (see [Ticks, tick rate and time](./ticks-and-time.md)).
+- **Put per-frame code on a variable step,** such as `VariableUpdate`, and move things by `StepDelta.NormalizedDeltaMilliseconds` rather than the raw frame delta, so each tick sees an even distance (see [Ticks, tick rate and time](./ticks-and-time.md)).
 
 Typed messages are dispatched on `EarlyVariableUpdate` and system RPCs on `LateStateUpdate`; see [When a Message or Call Reaches Its Handler](../messaging/message-and-call-timing.md).
 

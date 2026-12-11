@@ -20,7 +20,7 @@ Interest is decided for one object and one client at a time, and a changed verdi
 ## A rule can stop spawning, stop updates, or both
 
 - **Spawn** (`InterestEffect.Spawn`): whether the object exists for the client at all. While unmet, the object never spawns there, and one already spawned is despawned like an ordinary despawn.
-- **Stop** (`InterestEffect.Stop`): whether the object still receives updates. While unmet, the object stays on the client, frozen, and costs nothing to keep current. Only a later unmet Spawn removes it.
+- **Start** (`InterestEffect.Start`): whether the object still receives updates. While unmet, the object stays on the client, frozen, and costs nothing to keep current. Only a later unmet Spawn removes it.
 
 See [Frozen or gone: what a stop does to the object](./stopping-objects-in-unity.md) for what each looks like on the client.
 
