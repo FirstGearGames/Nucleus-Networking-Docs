@@ -9,7 +9,7 @@ The harness is in every edition, in the `Nucleus.Testing` assembly. Only your te
 ## Add the harness to your test project
 
 - **In a .NET test project**, reference `Nucleus.Testing.dll` next to `Nucleus.dll`. It works with xUnit, NUnit or MSTest.
-- **In Unity**, `Nucleus.Testing.dll` sits beside `Nucleus.dll` in `Assets/Nucleus` and is limited to the editor. Open your test assembly definition, turn on **Override References**, and add `Nucleus.Testing.dll` to its **Assembly References**.
+- **In Unity**, `Nucleus.Testing.dll` sits beside `Nucleus.dll` in `Assets/Nucleus` and is limited to the editor. Open your test assembly definition, turn on **Override References**, and add `Nucleus.Testing.dll` to its **Assembly References**. For play-mode tests, also add `Nucleus.Testing.Unity` to its **Assembly Definition References**.
 
 Then add `using Nucleus.Testing;` to your test file.
 
@@ -33,7 +33,7 @@ public async Task ScoreReachesTheClient()
 }
 ```
 
-`RegisterGameTypes` stands for whatever your game does to each `CoreManager` before it connects, such as registering types and setting options. Each peer is a plain `CoreManager` with no Unity scene, so the harness tests game logic that lives in network systems and components.
+`RegisterGameTypes` stands for whatever your game does to each `CoreManager` before it connects, such as registering types and setting options. A peer the network builds is a plain `CoreManager` with no Unity scene. To test your prefabs, MonoBehaviours and physics, hand it your scene's `CoreManager`, as [Testing a Unity scene](#testing-a-unity-scene) shows.
 
 ## Time moves only when your test moves it
 
@@ -80,6 +80,39 @@ Every random choice the harness makes comes from the seed you pass to `BridgeNet
 - Read time from `CoreManager.NetworkClock`, never from `DateTime` or `Stopwatch`.
 - Seed any random numbers your game logic uses.
 - Wait with `RunUntil` or `AdvanceTicks`, never with `Task.Delay`.
+
+## Testing a Unity scene
+
+A play-mode test can hand its scene's `CoreManager` to the network, as the server, the host or a client. Its loop and clock move to the network, so your scene runs on simulated time beside the other peers, which are plain `CoreManager`s without GameObjects.
+
+```csharp
+[UnityTest]
+public IEnumerator PlayerSpawnsOnTheClient()
+{
+    // The scene's transport manager has its automatic start turned off.
+    CoreManager server = Object.FindAnyObjectByType<UnityCoreManager>().CoreManager;
+    BridgeNetwork network = new(seed: 1234);
+
+    yield return WaitFor(network.StartServerAsync(server));
+    Task<CoreManager> clientTask = network.AddClientAsync();
+    yield return WaitFor(clientTask);
+    CoreManager client = clientTask.Result;
+
+    network.SetConditions(client, Invoker.Server, NetworkConditions.PoorMobile);
+    yield return network.RunUntilRoutine(() => client.TransportManager.IsClientStarted);
+    yield return network.AdvanceTicksRoutine(60);
+
+    yield return WaitFor(network.ShutdownAsync());
+}
+```
+
+`WaitFor` stands for your own helper that yields until a `Task` completes.
+
+- `AdvanceTicksRoutine`, `AdvanceMillisecondsRoutine` and `RunUntilRoutine` work like `AdvanceTicks`, `AdvanceMilliseconds` and `RunUntil`, but run each tick in its own Unity frame. Unity's frame time is set to the tick interval while they run, so animators, NavMesh agents, smoothing and your own `Update` methods keep pace with the network.
+- Hand the scene's `CoreManager` over before anything starts it: turn off the transport manager's automatic start in the test scene.
+- When the network shuts down, your scene's `CoreManager` keeps running until the scene unloads.
+- To spawn one of your prefabs from a plain server for a Unity client, start a system with the prefab's id: `server.SystemManager.EnsureStartSystem(system, prefabId, isSceneObject: false)`.
+- One peer per test can be a Unity scene for now. The others are plain `CoreManager`s.
 
 ## The transport also works on its own
 
