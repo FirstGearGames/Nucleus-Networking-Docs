@@ -13,20 +13,24 @@ Add `NetworkAnimator` to the GameObject with the `Animator`. It requires a `Netw
 | Field | Default | Effect |
 |---|---|---|
 | Animator | empty | The `Animator` to replicate. Empty uses the one on this GameObject. |
-| State Correction Interval | `Disabled` | How often each layer's phase is refreshed between transitions. See [Choose a state correction interval](#choose-a-state-correction-interval). |
+| State Correction Enabled | off | Refreshes each layer's phase between transitions. See [Turn on state correction for long loops](#turn-on-state-correction-for-long-loops). |
+| State Correction Send Interval | `Long` | How often the phase is refreshed. Shown only while State Correction Enabled is on. |
 | Precise Playback Enabled | off | Followers play the authority's exact pose. See [Turn on precise playback to line up hitboxes](#turn-on-precise-playback-to-line-up-hitboxes). |
 | Root Motion Management Enabled | on | Clears `Animator.applyRootMotion` on every peer that does not drive the object, so root motion cannot fight the replicated pose, and restores it on the peer that does. Turn it off when other code owns the flag, or when the object does not replicate a transform. |
 
-## Choose a state correction interval
+## Turn on state correction for long loops
 
-**State Correction Interval** (`StateCorrectionInterval`) bounds how far a follower already in the session can drift from the authority's phase during a long loop. A follower whose state machine took a different branch is corrected on the tick it happens, whatever this is set to.
+**State Correction Enabled** bounds how far a follower already in the session can drift from the authority's phase during a long loop. A follower whose state machine took a different branch is corrected on the tick it happens, whether this is on or not. A late joiner always opens on the live phase.
 
-- `Disabled` (default): the phase updates only on a transition, so a follower in a long loop runs on its own clock until the next one. Costs nothing.
-- `Always`: refreshed every tick, so a follower's phase tracks the server's exactly. The most expensive.
-- `Short`: refreshed at most every 250 ms.
-- `Long`: refreshed at most once a second, for a loop a joiner only needs to open roughly in the right place.
+Off (the default), the phase updates only on a transition, so a follower in a long loop runs on its own clock until the next one. This costs nothing.
 
-`Short` and `Long` mean the same spans as the `SendInterval` values of the same names. Every value works in a Free build.
+On, **State Correction Send Interval** picks how often the phase is refreshed. It costs a value per layer on that interval for as long as the object exists.
+
+- `Normal`: every tick, so a follower's phase tracks the server's exactly. The most expensive.
+- `Short`: at most every 250 ms.
+- `Long` (default): at most once a second, for a loop a follower only needs to land roughly in the right place.
+
+These are the same `SendInterval` values the other components use. Every value works in a Free build.
 
 ## Turn on precise playback to line up hitboxes
 
