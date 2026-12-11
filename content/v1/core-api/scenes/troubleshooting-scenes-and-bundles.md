@@ -17,7 +17,7 @@ A parented object shows the same symptom. Unity only moves root GameObjects betw
 
 ## A load never completes
 
-- **Server side**: `SceneManager.LoadRequestTimeoutSeconds` (default 180; zero or less waits forever) is how long the server waits for a client's answer. When it expires, the server logs a warning naming the scene handle and the timeout, treats the load as failed, and raises `ClientSceneLoadFailed`.
+- **Server side**: `SceneManager.LoadRequestTimeoutSeconds` (default 180; zero or less waits forever) is how long the server waits for a client's answer. When it expires, the server logs a warning naming the scene handle and the timeout, treats the load as failed, and raises `ConnectionSceneLoadFailed`.
 - **Client side**: a custom `ISceneLoader.LoadSceneAsync` must return `true` or `false`, and Nucleus reports the result for you. One that awaits something that never resolves hangs until the server's timeout. A game that loads scenes itself, without a registered loader, must report through `SceneManager.NotifySceneLoaded` or `NotifySceneLoadFailed`.
 
 ## A load comes back as `Refused` rather than `Failed`

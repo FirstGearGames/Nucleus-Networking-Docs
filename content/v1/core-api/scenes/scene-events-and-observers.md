@@ -10,8 +10,8 @@ title: "Scene events and observers"
 | `SceneLoadStateChanged` | `SceneLoadStateChangedHandler(Connection connection, uint sceneHandle, bool isLoaded)` | server | A client's answer changes which scenes it holds. |
 | `SceneLoaded` | `SceneLoadedHandler(uint sceneHandle, ushort sceneId)` | client | The client's `ISceneLoader` finishes a load the server asked for, after the outcome is reported. Not raised for the server's own copy, a host included: await `OpenSceneAsync` there, which returns the handle, or `NetworkSystem.UnsetSceneHandle` if the scene could not load. |
 | `SceneUnloaded` | `SceneUnloadedHandler(uint sceneHandle, ushort sceneId)` | client | The client's `ISceneLoader` finishes a release the server asked for, after the report is sent. Not raised when the server closes its own copy: await `CloseSceneAsync` there. |
-| `SceneLoadFailed` | `SceneLoadFailedHandler(uint sceneHandle, ushort sceneId)` | local peer | This peer's own load fails, after the failure is reported. Also raised on the server when `OpenSceneAsync` could not load the server's own copy. |
-| `ClientSceneLoadFailed` | `ClientSceneLoadFailedHandler(Connection connection, uint sceneHandle)` | server | A client reports it could not load a scene, after the pending request is cancelled. |
+| `LocalSceneLoadFailed` | `LocalSceneLoadFailedHandler(uint sceneHandle, ushort sceneId)` | local peer | This peer's own load fails, after the failure is reported. Also raised on the server when `OpenSceneAsync` could not load the server's own copy. |
+| `ConnectionSceneLoadFailed` | `ConnectionSceneLoadFailedHandler(Connection connection, uint sceneHandle)` | server | A client reports it could not load a scene, after the pending request is cancelled. |
 | `SceneLoadProgressed` | `SceneLoadProgressedHandler(uint sceneHandle, ushort sceneId, float progress)` | local peer | This peer's own load advances, for a loading screen. Progress is never sent. |
 
 ```csharp
@@ -20,7 +20,7 @@ sceneManager.SceneLoadRequested += (sceneHandle, sceneId, isLoadRequested) =>
     // Show a loading screen, then load or release sceneId.
 };
 
-sceneManager.ClientSceneLoadFailed += (connection, sceneHandle) =>
+sceneManager.ConnectionSceneLoadFailed += (connection, sceneHandle) =>
 {
     // Decide what happens to a client that could not fetch the scene.
 };
@@ -37,7 +37,7 @@ public interface ISceneObserver
 {
     void OnSceneRequested(Connection connection, uint sceneHandle, bool isLoadRequested);
     void OnSceneLoadStateChanged(Connection connection, uint sceneHandle, bool isLoaded);
-    void OnClientSceneLoadFailed(Connection connection, uint sceneHandle);
+    void OnConnectionSceneLoadFailed(Connection connection, uint sceneHandle);
 }
 ```
 
@@ -73,7 +73,7 @@ bool cleared = sceneManager.TryClearSceneLoadFailure(connection, sceneHandle);
 - **Failed**: the load did not work. The content would not fetch, the scene would not resolve, or the load threw.
 - **Refused**: the client's loader is already at `ISceneLoader.MaximumConcurrentScenes`. The loader was never called.
 
-`Failed` and `Refused` both raise `ClientSceneLoadFailed` and `ISceneObserver.OnClientSceneLoadFailed`, and neither raises `SceneLoadStateChanged`. Only `Failed` triggers carry-failure handling for objects being carried into the scene (see [Moving and carrying objects between scenes](./moving-objects-between-scenes.md)). Fix a refusal by moving the client with `SceneReplaceMode.AllScenes` instead of adding the scene.
+`Failed` and `Refused` both raise `ConnectionSceneLoadFailed` and `ISceneObserver.OnConnectionSceneLoadFailed`, and neither raises `SceneLoadStateChanged`. Only `Failed` triggers carry-failure handling for objects being carried into the scene (see [Moving and carrying objects between scenes](./moving-objects-between-scenes.md)). Fix a refusal by moving the client with `SceneReplaceMode.AllScenes` instead of adding the scene.
 
 ## Two violations catch a client acting on its own
 

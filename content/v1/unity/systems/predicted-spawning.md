@@ -24,7 +24,7 @@ In the common case, the normal pool rent rents the object and asks in one step. 
 
 1. Rent the object's system unstarted (`canStartSystem: false`).
 2. Write everything the server needs to know about the object's birth, such as a shot's origin and velocity.
-3. Call `NetworkSystemObjectPool.EnsureStartPredicted`. It sends a snapshot of the object as it is at that moment.
+3. Call `marker.Spawn()`, the same call the server spawns with. On a client it sends a snapshot of the object as it is at that moment.
 
 ```csharp
 GameObject projectileObject = Instantiate(_projectilePrefab, _muzzle.position, Quaternion.LookRotation(direction));
@@ -43,17 +43,17 @@ if (projectileSystem.TryGetComponent(out PredictedProjectileComponent projectile
     projectileComponent.Velocity.Value = direction * _projectileSpeed;
 }
 
-if (NetworkSystemObjectPool.EnsureStartPredicted(marker, projectileSystem, out PredictedSpawnRefusal predictedSpawnRefusal))
+if (marker.Spawn())
 {
     // Started and sent. Wait for PredictedSpawnConfirmed or PredictedSpawnRejected.
     return;
 }
 
-// Refused locally, before anything was sent to the server.
+// Refused locally, before anything was sent to the server. Spawn logs the reason.
 Destroy(projectileObject);
 ```
 
-A request is sent only when the system is unstarted and grouped, as a `canStartSystem: false` rent gives you, and the policy includes `Spawn`. A `false` return with a `PredictedSpawnRefusal` means this client declined before sending anything, for example because its lease of group identifiers from the server has run out. It is not the server's answer.
+A request is sent only when the system is unstarted and grouped, as a `canStartSystem: false` rent gives you, and the policy includes `Spawn`. A `false` return means this client declined before sending anything, and the log names the `PredictedSpawnRefusal`, for example because its lease of group identifiers from the server has run out. It is not the server's answer.
 
 ## Watch the outcome
 
