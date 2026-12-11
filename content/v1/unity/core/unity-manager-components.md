@@ -7,21 +7,21 @@ Each manager component on the Nucleus GameObject sets up one core manager. For w
 
 ## Set fields before you press Play
 
-Each inspector field is copied into its core manager once, when the session starts. Editing a field during play changes the component but not the running session. To change a setting at runtime, set it on the component's `Nucleus*` property instead.
+Each inspector field is copied into its core manager once, when the session starts. Editing a field during play changes the component but not the running session. To change a setting at runtime, set it on the component's core manager property instead, which is named after the manager.
 
 ## Each component exposes its core manager
 
 | Component | Core manager property |
 |---|---|
-| `UnityNetworkLoopManager` | `NucleusNetworkLoopManager` (`Nucleus.Managers.NetworkLoop.NetworkLoopManager`) |
-| `UnityTransportManager` | `NucleusTransportManager` (`Nucleus.Managers.Transports.TransportManager`) |
-| `UnityServerManager` | `NucleusServerManager` (`Nucleus.Managers.Server.ServerManager`) |
-| `UnityClientManager` | `NucleusClientManager` (`Nucleus.Managers.Client.ClientManager`) |
-| `UnitySystemManager` | `NucleusSystemManager` (`Nucleus.Managers.Systems.SystemManager`) |
-| `UnityInterestManager` | `NucleusInterestManager` (`Nucleus.Managers.Interest.InterestManager`) |
-| `UnitySceneManager` | `NucleusSceneManager` (`Nucleus.Managers.Scenes.SceneManager`) |
-| `UnityPacketManager` | `NucleusPacketManager` |
-| `UnityMessageManager` | `NucleusMessageManager` |
+| `UnityNetworkLoopManager` | `NetworkLoopManager` (`Nucleus.Managers.NetworkLoop.NetworkLoopManager`) |
+| `UnityTransportManager` | `TransportManager` (`Nucleus.Managers.Transports.TransportManager`) |
+| `UnityServerManager` | `ServerManager` (`Nucleus.Managers.Server.ServerManager`) |
+| `UnityClientManager` | `ClientManager` (`Nucleus.Managers.Client.ClientManager`) |
+| `UnitySystemManager` | `SystemManager` (`Nucleus.Managers.Systems.SystemManager`) |
+| `UnityInterestManager` | `InterestManager` (`Nucleus.Managers.Interest.InterestManager`) |
+| `UnitySceneManager` | `SceneManager` (`Nucleus.Managers.Scenes.SceneManager`) |
+| `UnityPacketManager` | `PacketManager` |
+| `UnityMessageManager` | `MessageManager` |
 
 `UnityPacketManager` and `UnityMessageManager` have no inspector fields. `UnityClientManager` has one, **Maximum Framerate**: the most frames per second while this peer runs as a client, from 1 to 1000. On a host the higher of it and the server's limit applies, and Unity ignores it while vertical sync is on. The settings on `UnitySystemManager` (redundancy, state interpolation, partial state apply, host migration, controller retention), `UnityInterestManager` (evaluation cadence, host interest, interest conditions) and `UnitySceneManager` (join placement, automatic scene requests, load timeout) are covered on their own pages.
 

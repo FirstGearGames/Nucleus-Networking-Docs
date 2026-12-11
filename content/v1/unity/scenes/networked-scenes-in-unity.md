@@ -19,13 +19,13 @@ Leave the loader's **Manifest** field empty, and it uses the project's manifest.
 
 ## Open an instance and send a client to it
 
-`UnitySceneManager.NucleusSceneManager` is the core scene manager:
+`UnitySceneManager.SceneManager` is the core scene manager:
 
 ```csharp
 ushort sceneId; // the id the manifest gave your scene
-if (unitySceneManager.NucleusSceneManager.TryAddOpenScene(sceneId, SceneScope.Connections, out uint sceneHandle))
+if (unitySceneManager.SceneManager.TryAddOpenScene(sceneId, SceneScope.Connections, out uint sceneHandle))
 {
-    unitySceneManager.NucleusSceneManager.TryRequestSceneLoad(connection, sceneHandle);
+    unitySceneManager.SceneManager.TryRequestSceneLoad(connection, sceneHandle);
 }
 ```
 

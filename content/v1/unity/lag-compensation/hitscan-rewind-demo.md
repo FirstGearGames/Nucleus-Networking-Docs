@@ -81,7 +81,7 @@ With **Precise Playback** off, the client runs its own copy of the animation and
 
 ## Add these in a real game
 
-- **Walls.** Clip the shot first with [`LagCompensationWalls.GetDistance`](./clipping-shots-at-walls.md) and pass the result as the query's range.
+- **Walls.** Clip the shot first with [`LagCompensationWalls.GetRaycastDistance`](./clipping-shots-at-walls.md) and pass the result as the query's range.
 - **Immediate feedback.** The demo's marker waits a round trip for the verdict. Play your own effect at once and let the verdict confirm the damage.
 - **Per-region damage.** Read a component on the hit hitbox's GameObject through `NetworkHitboxRoot.TryGetHitbox`; see [Making an object hittable](./making-an-object-hittable.md#layers-and-per-region-rules).
 - **A rewind window that fits.** The demo keeps the default 500 milliseconds; see [UnityLagCompensationManager](./unity-lag-compensation-manager.md).

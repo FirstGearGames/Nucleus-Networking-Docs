@@ -20,7 +20,7 @@ The fields are applied once, when the managers are created.
 
 ## Reach the core SceneManager
 
-`NucleusSceneManager` holds the core `Nucleus.Managers.Scenes.SceneManager`. It is set when the managers are created.
+The `SceneManager` property holds the core `Nucleus.Managers.Scenes.SceneManager`. It is set when the managers are created.
 
 ## Translate between a scene handle and a Unity scene
 

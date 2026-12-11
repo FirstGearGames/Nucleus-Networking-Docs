@@ -26,7 +26,7 @@ The server never reads Remote Host. By default it listens on every address the m
 
 ## Tell which layer failed
 
-`LocalConnectionState` cannot tell you: a Synapse client reports `Connected` once it sends its handshake, and every failure ends at `Disconnected`. Watch `ClientManager.LocalClientAuthenticated` (in Unity, on `UnityClientManager.NucleusClientManager`), which fires when the server accepts the client:
+`LocalConnectionState` cannot tell you: a Synapse client reports `Connected` once it sends its handshake, and every failure ends at `Disconnected`. Watch `ClientManager.LocalClientAuthenticated` (in Unity, on `UnityClientManager.ClientManager`), which fires when the server accepts the client:
 
 - **`Disconnected` without `LocalClientAuthenticated`**: the client's packets never reached the server, and it dropped after the idle timeout (`Configuration.ConnectedTimeoutSeconds`, or **Idle Timeout Seconds** on `SynapseTransport`, 15 by default). Check the address, port, firewall and forward. A server that refuses the client drops it at once instead, and `ClientManager.LastAuthenticationDenialReason` holds the reason.
 - **`LocalClientAuthenticated`, then `Disconnected`**: the path worked at least once, then traffic stopped. Look for something intermittent, such as an expired NAT mapping, a selective firewall rule or a real network interruption, not the port or forward.

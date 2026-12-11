@@ -40,4 +40,4 @@ IReadOnlyList<Transport> transports = transportManager.Transports;
 
 `EnsureAddedAsync` adds transports only once; later calls return at once. `ShutdownAll` also runs when the component is destroyed.
 
-For anything else, use the core manager through `NucleusTransportManager`.
+For anything else, use the core manager through its `TransportManager` property.

@@ -76,7 +76,7 @@ public class Shooter : MonoBehaviour
     private void Judge(Connection shooterConnection, NetworkSystem ignoredNetworkSystem, LagCompensatedShot shot)
     {
         // Walls are not in the history, so clip the shot against the present scene first.
-        float range = LagCompensationWalls.GetDistance(shot.Origin.ToUnity(), shot.Direction.ToUnity(), _range, _wallLayers);
+        float range = LagCompensationWalls.GetRaycastDistance(shot.Origin.ToUnity(), shot.Direction.ToUnity(), _range, _wallLayers);
 
         if (!_coreManager.LagCompensationManager.TryRaycast(shooterConnection, ignoredNetworkSystem, shot.View, shot.Origin, shot.Direction, range, (uint)_hitboxLayers.value, out LagCompensatedHit lagCompensatedHit))
             return;
@@ -138,7 +138,7 @@ LagCompensatedShot shot = _coreManager.LagCompensationManager.CaptureShot(new(or
 ```
 
 ```csharp
-float range = LagCompensationWalls.GetDistance2D(shot.Origin2D.ToUnity(), shot.Direction2D.ToUnity(), _range, _wallLayers);
+float range = LagCompensationWalls.GetRaycastDistance2D(shot.Origin2D.ToUnity(), shot.Direction2D.ToUnity(), _range, _wallLayers);
 
 bool isHit = _coreManager.LagCompensationManager.TryRaycast2D(shooterConnection, ignoredNetworkSystem, shot.View, shot.Origin2D, shot.Direction2D, range, (uint)_hitboxLayers.value, out LagCompensatedHit lagCompensatedHit);
 ```

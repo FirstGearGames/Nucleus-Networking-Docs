@@ -48,14 +48,14 @@ Unloading the scene shuts the transports down for you, so you do not need to cal
 
 ## Check what is running
 
-`NucleusTransportManager` has three booleans:
+`unityTransportManager.TransportManager` has three booleans:
 
 - `IsServerStarted`: a server connection is established on any added transport.
 - `IsClientStarted`: a client connection is established **and authenticated**. It stays false after a socket-level connect until the local client finishes authenticating.
 - `IsHostStarted`: both are true.
 
 ```csharp
-if (unityTransportManager.NucleusTransportManager.IsClientStarted)
+if (unityTransportManager.TransportManager.IsClientStarted)
 {
     // The local client is connected and authenticated.
 }

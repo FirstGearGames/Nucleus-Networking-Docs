@@ -6,7 +6,7 @@ title: "Typed Messages in Unity"
 
 ## Reach the message manager
 
-`UnityMessageManager` has no inspector settings. Its `NucleusMessageManager` property is the core `MessageManager`. From any script, reach it through the bound session:
+`UnityMessageManager` has no inspector settings. Its `MessageManager` property is the core `MessageManager`. From any script, reach it through the bound session:
 
 ```csharp
 MessageManager messageManager = NucleusUnity.BoundCoreManager.MessageManager;
@@ -15,7 +15,7 @@ MessageManager messageManager = NucleusUnity.BoundCoreManager.MessageManager;
 From a script on the manager's GameObject or a child of it, you can also get the component:
 
 ```csharp
-MessageManager messageManager = GetComponent<UnityMessageManager>().NucleusMessageManager;
+MessageManager messageManager = GetComponent<UnityMessageManager>().MessageManager;
 ```
 
 ## Register and unregister a handler

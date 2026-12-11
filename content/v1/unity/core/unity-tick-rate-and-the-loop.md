@@ -24,7 +24,7 @@ The loop runs on unscaled time. With `Time.timeScale = 0` the game keeps receivi
 
 ## Read the clock from a script
 
-`UnityNetworkLoopManager.NucleusNetworkLoopManager` gives:
+`UnityNetworkLoopManager.NetworkLoopManager` gives:
 
 - `Tick`: the current local tick.
 - `TickRate`: ticks per second, fixed for the session.

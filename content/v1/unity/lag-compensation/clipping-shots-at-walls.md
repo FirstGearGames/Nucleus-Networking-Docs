@@ -8,11 +8,11 @@ title: "Clipping shots at walls"
 
 Lag compensation records hitboxes, not level geometry, so a rewound query sees no walls. On the server, judge a shot in two steps:
 
-1. Clip it against the present scene with `LagCompensationWalls.GetDistance`, which returns the distance to the nearest wall along the shot, or the full range when no wall is in reach.
-2. Pass that distance as the range of `TryRaycast` or any other 3D query from the same origin. For 2D, pass `GetDistance2D`'s result to `TryRaycast2D` or any other 2D query.
+1. Clip it against the present scene with `LagCompensationWalls.GetRaycastDistance`, which returns the distance to the nearest wall along the shot, or the full range when no wall is in reach.
+2. Pass that distance as the range of `TryRaycast` or any other 3D query from the same origin. For 2D, pass `GetRaycastDistance2D`'s result to `TryRaycast2D` or any other 2D query.
 
 ```csharp
-float range = LagCompensationWalls.GetDistance(shot.Origin.ToUnity(), shot.Direction.ToUnity(), maximumRange, wallLayerMask);
+float range = LagCompensationWalls.GetRaycastDistance(shot.Origin.ToUnity(), shot.Direction.ToUnity(), maximumRange, wallLayerMask);
 
 bool isHit = lagCompensationManager.TryRaycast(shooterConnection, shot.View, shot.Origin, shot.Direction, range, hitboxLayerMask, out LagCompensatedHit lagCompensatedHit);
 ```
@@ -35,16 +35,16 @@ A trigger never stops a shot, whatever `Physics.queriesHitTriggers` and `Physics
 
 A direction with no length, or an infinite or NaN one, returns zero, which stops the shot where it starts. A client can never clear a shot through walls by sending a direction the check cannot follow. Any other direction need not be of unit length.
 
-## Use GetDistance2D for 2D
+## Use GetRaycastDistance2D for 2D
 
-`GetDistance2D(Vector2 origin, Vector2 direction, float maximumDistance, LayerMask wallLayerMask)` does the same in the default 2D physics world. A 2D shot fired from the shooter's center starts inside its own collider, which is passed over like any other hitbox object's collider. A wall the shot itself starts inside stops it at distance zero while `Physics2D.queriesStartInColliders` is on, as an ordinary 2D raycast would.
+`GetRaycastDistance2D(Vector2 origin, Vector2 direction, float maximumDistance, LayerMask wallLayerMask)` does the same in the default 2D physics world. A 2D shot fired from the shooter's center starts inside its own collider, which is passed over like any other hitbox object's collider. A wall the shot itself starts inside stops it at distance zero while `Physics2D.queriesStartInColliders` is on, as an ordinary 2D raycast would.
 
 ## Pass the physics scene when scenes have their own
 
-`GetDistance(origin, direction, maximumDistance, wallLayerMask)` looks in `Physics.defaultPhysicsScene`, which holds none of the walls of a scene loaded into its own local physics world. A networked scene loads that way when `UnitySceneLoader.LocalPhysicsEnabled` is on, which the scene manager's stacked-scene simulation setting turns on; see [Local physics scenes](../physics/local-physics-scenes.md). Where that can happen, pass the shooter's physics scene first:
+`GetRaycastDistance(origin, direction, maximumDistance, wallLayerMask)` looks in `Physics.defaultPhysicsScene`, which holds none of the walls of a scene loaded into its own local physics world. A networked scene loads that way when `UnitySceneLoader.LocalPhysicsEnabled` is on, which the scene manager's stacked-scene simulation setting turns on; see [Local physics scenes](../physics/local-physics-scenes.md). Where that can happen, pass the shooter's physics scene first:
 
 ```csharp
-float range = LagCompensationWalls.GetDistance(shooterScene.GetPhysicsScene(), shot.Origin.ToUnity(), shot.Direction.ToUnity(), maximumRange, wallLayerMask);
+float range = LagCompensationWalls.GetRaycastDistance(shooterScene.GetPhysicsScene(), shot.Origin.ToUnity(), shot.Direction.ToUnity(), maximumRange, wallLayerMask);
 ```
 
-This is always safe, because a scene without its own world returns the default one. `GetDistance2D` always uses the default 2D world, because Nucleus only gives a scene a local world for 3D physics.
+This is always safe, because a scene without its own world returns the default one. `GetRaycastDistance2D` always uses the default 2D world, because Nucleus only gives a scene a local world for 3D physics.
