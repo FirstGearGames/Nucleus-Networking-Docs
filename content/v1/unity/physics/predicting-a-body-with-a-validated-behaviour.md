@@ -128,7 +128,7 @@ Follow the same rules as any predicted step:
 
 ## Hold every other body still during a replay
 
-A replay needs the default **NucleusPerTick** execution mode (see [Physics execution modes](./physics-execution-modes.md)). Every dynamic body that is not being replayed must be held still during a replay:
+A replay needs the default **NucleusStepped** execution mode (see [Physics execution modes](./physics-execution-modes.md)). Every dynamic body that is not being replayed must be held still during a replay:
 
 - A validated body that is not being replayed holds itself.
 - A `NetworkRigidbody` body adds a `ReplayHeldBody` by default. See [NetworkRigidbody](./network-rigidbody.md).

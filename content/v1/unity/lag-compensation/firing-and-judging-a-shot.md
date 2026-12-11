@@ -42,7 +42,7 @@ public class Shooter : MonoBehaviour
 
     private void Start()
     {
-        _coreManager = NucleusUnity.BoundCoreManager;
+        _coreManager = NucleusUnity.CoreManager;
         _coreManager.MessageManager.RegisterMessageHandler<ShotMessage>(OnShotReceived);
     }
 

@@ -4,11 +4,11 @@ title: "Handling violations in Unity"
 
 > **Driving the core API directly?** See [Violations](../../core-api/diagnostics/violations.md)
 
-There is no violation component and nothing to set in an inspector. Register handlers in C# on the `ViolationManager`, reached through `NucleusUnity.BoundCoreManager.ViolationManager`, with `RegisterViolationHandler<T0>`, `RegisterViolationDetectedHandler<T0>` or `RegisterViolationObserver`.
+There is no violation component and nothing to set in an inspector. Register handlers in C# on the `ViolationManager`, reached through `NucleusUnity.CoreManager.ViolationManager`, with `RegisterViolationHandler<T0>`, `RegisterViolationDetectedHandler<T0>` or `RegisterViolationObserver`.
 
 ## Registering at the right time
 
-Register from `Start`, or from `ManagersInstantiated` on a `UnityManager`, not from `Awake`. The managers may not exist yet when your `Awake` runs.
+Register from `Start`, or from `OnManagersInstantiated` on a `UnityManager`, not from `Awake`. The managers may not exist yet when your `Awake` runs.
 
 ```csharp
 private CoreManager _coreManager;
@@ -16,7 +16,7 @@ private ViolationManager.ViolationDetectedHandler<UnauthorizedMemberChangeViolat
 
 private void Start()
 {
-    _coreManager = NucleusUnity.BoundCoreManager;
+    _coreManager = NucleusUnity.CoreManager;
     _handler = OnUnauthorizedMemberChange;
     _coreManager.ViolationManager.UnauthorizedMemberChangeViolationDetected += _handler;
 }

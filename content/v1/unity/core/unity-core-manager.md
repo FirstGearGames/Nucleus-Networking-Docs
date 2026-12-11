@@ -17,7 +17,7 @@ To change a manager's settings, add that manager component to the same GameObjec
 
 ## Reach the session from a script
 
-The component's `CoreManager` property holds the session. A script anywhere in the scene can also reach it through `NucleusUnity.BoundCoreManager`. Every manager exists by the time your scripts' `Start` runs.
+The component's `CoreManager` property holds the session. A script anywhere in the scene can also reach it through `NucleusUnity.CoreManager`. Every manager exists by the time your scripts' `Start` runs.
 
 ## Destroying it ends the session
 

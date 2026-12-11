@@ -48,14 +48,14 @@ Nucleus has no attribute-driven RPCs. A remote call is a plain struct implementi
 | FishNet | Nucleus |
 |---|---|
 | `TimeManager` | `NetworkLoopManager` |
-| `InstanceFinder` | `CoreManager.Instance` (core) or `NucleusUnity.BoundCoreManager` (Unity) |
+| `InstanceFinder` | `CoreManager.Instance` (core) or `NucleusUnity.CoreManager` (Unity) |
 | `ObserverCondition` | `IInterestCondition` |
 | `Authenticator` | `IClientAuthenticator` |
 | `NetworkConnection` | `Connection` |
 | `ClientId` | `Connection.Id` |
 | kicking a client | `ServerManager.KickClient(connection)` |
 
-`CoreManager.Instance` is set when the first `CoreManager` is constructed, and `EnsureSetInstance` can point it at another. `NucleusUnity.BoundCoreManager` is the Unity equivalent. Each names one manager, so a process running several, such as a host pair or a two-peer test, should pass the `CoreManager` explicitly.
+`CoreManager.Instance` is set when the first `CoreManager` is constructed, and `EnsureSetInstance` can point it at another. `NucleusUnity.CoreManager` is the Unity equivalent. Each names one manager, so a process running several, such as a host pair or a two-peer test, should pass the `CoreManager` explicitly.
 
 ## Some names are the same in both
 

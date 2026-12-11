@@ -17,7 +17,7 @@ Reach them through the `UnityServerManager` and `UnityClientManager` components 
 
 ## Subscribe and unsubscribe
 
-1. Subscribe once the managers exist: in `Start` for an ordinary script, or in `ManagersInstantiated` for a `UnityManager` subclass. Never subscribe in `Awake`.
+1. Subscribe once the managers exist: in `Start` for an ordinary script, or in `OnManagersInstantiated` for a `UnityManager` subclass. Never subscribe in `Awake`.
 2. Unsubscribe every handler in `OnDestroy`. With domain reload disabled, a handler left subscribed survives into the next play session and fires against a `Connection` from a session that is gone. A `static` handler that never unsubscribes is the usual culprit.
 
 ```csharp
@@ -48,10 +48,10 @@ public class SessionLogger : MonoBehaviour
 }
 ```
 
-A script with no reference to the components can reach the session through `NucleusUnity.BoundCoreManager`:
+A script with no reference to the components can reach the session through `NucleusUnity.CoreManager`:
 
 ```csharp
-CoreManager coreManager = NucleusUnity.BoundCoreManager;
+CoreManager coreManager = NucleusUnity.CoreManager;
 if (coreManager != null)
     coreManager.ServerManager.ClientAuthenticated += OnClientAuthenticated;
 ```

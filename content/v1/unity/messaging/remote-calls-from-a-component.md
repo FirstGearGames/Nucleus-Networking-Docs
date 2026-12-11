@@ -66,4 +66,4 @@ if (IsStarted(Invoker.Client))
 
 ## Reach the RPC manager
 
-There is no RPC manager component, and no call setting appears in an inspector. Targets, local delivery and access are all set in C# on `RpcManager` or the system. Reach `RpcManager` as `CoreManager.RpcManager` inside a `NucleusBehaviour`, or `NucleusUnity.BoundCoreManager.RpcManager` anywhere else.
+There is no RPC manager component, and no call setting appears in an inspector. Targets, local delivery and access are all set in C# on `RpcManager` or the system. Reach `RpcManager` as `CoreManager.RpcManager` inside a `NucleusBehaviour`, or `NucleusUnity.CoreManager.RpcManager` anywhere else.

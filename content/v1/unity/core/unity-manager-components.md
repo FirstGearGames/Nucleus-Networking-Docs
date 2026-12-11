@@ -44,4 +44,4 @@ A Free build has neither field and sends every whole object on the tick it is ow
 
 ## Write your own manager component
 
-Derive from `UnityManager` and override `ManagersInstantiated(UnityCoreManager)`. It runs once, after the `CoreManager` and all its managers exist. Call `base.ManagersInstantiated(unityCoreManager)` first, then bind your core manager reference and push your inspector fields into it. The `UnityCoreManager` property holds the component that owns the session.
+Derive from `UnityManager` and override `OnManagersInstantiated(UnityCoreManager)`. It runs once, after the `CoreManager` and all its managers exist. Call `base.OnManagersInstantiated(unityCoreManager)` first, then bind your core manager reference and push your inspector fields into it. The `UnityCoreManager` property holds the component that owns the session.

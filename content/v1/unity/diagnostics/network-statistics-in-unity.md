@@ -4,7 +4,7 @@ title: "Reading network statistics in Unity"
 
 > **Driving the core API directly?** See [Network statistics](../../core-api/diagnostics/network-statistics.md)
 
-The counters live on `TransportManager`, reached through `CoreManager.TransportManager`. Get the `CoreManager` from `NucleusUnity.BoundCoreManager` in any script, from the `CoreManager` property of `UnityCoreManager`, or from the `CoreManager` property a `NucleusBehaviour` already has.
+The counters live on `TransportManager`, reached through `CoreManager.TransportManager`. Get the `CoreManager` from `NucleusUnity.CoreManager` in any script, from the `CoreManager` property of `UnityCoreManager`, or from the `CoreManager` property a `NucleusBehaviour` already has.
 
 ## Read a rate once a second
 
@@ -27,7 +27,7 @@ public class NetworkStatsReadout : MonoBehaviour, INetworkLoopStepCallback
 
     private void OnEnable()
     {
-        _coreManager = NucleusUnity.BoundCoreManager;
+        _coreManager = NucleusUnity.CoreManager;
         _coreManager?.NetworkLoopManager.RegisterNetworkLoopStepCallbacks(this);
     }
 

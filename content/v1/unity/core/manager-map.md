@@ -29,4 +29,4 @@ title: "The manager map"
 ## Reach a manager from a script
 
 - Through the component's property named after its core manager, for example `unityTransportManager.TransportManager`.
-- Through `UnityCoreManager.CoreManager` or `NucleusUnity.BoundCoreManager`, then the field, for example `NucleusUnity.BoundCoreManager.RpcManager`. Use this for `RpcManager` and `ViolationManager`, which have no component.
+- Through `UnityCoreManager.CoreManager` or `NucleusUnity.CoreManager`, then the field, for example `NucleusUnity.CoreManager.RpcManager`. Use this for `RpcManager` and `ViolationManager`, which have no component.

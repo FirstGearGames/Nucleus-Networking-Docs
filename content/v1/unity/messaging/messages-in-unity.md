@@ -9,7 +9,7 @@ title: "Typed Messages in Unity"
 `UnityMessageManager` has no inspector settings. Its `MessageManager` property is the core `MessageManager`. From any script, reach it through the bound session:
 
 ```csharp
-MessageManager messageManager = NucleusUnity.BoundCoreManager.MessageManager;
+MessageManager messageManager = NucleusUnity.CoreManager.MessageManager;
 ```
 
 From a script on the manager's GameObject or a child of it, you can also get the component:
@@ -29,7 +29,7 @@ public class DamageAlertListener : MonoBehaviour
 
     private void Start()
     {
-        _messageManager = NucleusUnity.BoundCoreManager.MessageManager;
+        _messageManager = NucleusUnity.CoreManager.MessageManager;
         _messageManager.RegisterMessageHandler<DamageAlertMessage>(OnDamageAlert);
     }
 
@@ -45,14 +45,14 @@ public class DamageAlertListener : MonoBehaviour
 }
 ```
 
-Cache the `MessageManager` in `Start` rather than resolving it in `OnDestroy`, because `NucleusUnity.BoundCoreManager` may already be null by then.
+Cache the `MessageManager` in `Start` rather than resolving it in `OnDestroy`, because `NucleusUnity.CoreManager` may already be null by then.
 
 ## Send to the server from a client
 
 `SendMessage<T0>` is a method on `Connection`. From a client, get the server connection with `TransportManager.TryGetServerConnection`:
 
 ```csharp
-if (NucleusUnity.BoundCoreManager.TransportManager.TryGetServerConnection(out Connection serverConnection))
+if (NucleusUnity.CoreManager.TransportManager.TryGetServerConnection(out Connection serverConnection))
     serverConnection.SendMessage(Channel.Reliable, new DamageAlertMessage());
 ```
 

@@ -6,9 +6,9 @@ title: "Physics troubleshooting"
 
 A `UnityPhysicsManager` is always present, so a missing manager is never the cause.
 
-- **Enabling a driver throws "No CoreManager is bound, so there is no physics to register with."** A `PhysicsSimulationDriver` needs a bound `CoreManager` when it is enabled. Add a `UnityCoreManager` to the scene.
+- **Enabling a driver throws "No CoreManager is set, so there is no physics to register with."** A `PhysicsSimulationDriver` needs `NucleusUnity.CoreManager` set when it is enabled. Add a `UnityCoreManager` to the scene.
 - **A scene has its own local physics world and no driver.** Nothing steps that world at all. Add a `PhysicsSimulationDriver` to the scene.
-- **The execution mode is `PhysicsExecutionMode.UnityRun`.** The default physics world is then stepped by Unity's own `FixedUpdate`, not the network tick. This is expected; see [Physics execution modes](./physics-execution-modes.md).
+- **The execution mode is `PhysicsExecutionMode.UnityStepped`.** The default physics world is then stepped by Unity's own `FixedUpdate`, not the network tick. This is expected; see [Physics execution modes](./physics-execution-modes.md).
 
 ## A body jitters or trails
 

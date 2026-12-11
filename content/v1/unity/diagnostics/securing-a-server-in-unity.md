@@ -53,14 +53,14 @@ To change the limits from a script, set `UnityServerManager.ClientLimits` at any
 
 ## Set the rest of the server's defences from a script
 
-These settings have no inspector field. Set them through `NucleusUnity.BoundCoreManager` from `Start`, not `Awake` (see [Handling violations in Unity](./handling-violations-in-unity.md#registering-at-the-right-time)):
+These settings have no inspector field. Set them through `NucleusUnity.CoreManager` from `Start`, not `Awake` (see [Handling violations in Unity](./handling-violations-in-unity.md#registering-at-the-right-time)):
 
 ```csharp
 public class ServerSecurity : MonoBehaviour
 {
     private void Start()
     {
-        CoreManager coreManager = NucleusUnity.BoundCoreManager;
+        CoreManager coreManager = NucleusUnity.CoreManager;
 
         coreManager.ServerManager.SetAuthenticator(new TokenClientAuthenticator(coreManager.MessageManager));
         coreManager.ServerManager.AuthenticationTimeoutSeconds = 15;

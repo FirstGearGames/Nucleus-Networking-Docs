@@ -23,10 +23,10 @@ networkRigidbody.Convergence.IsLocallyPredicted = true;
 
 Physics steps on the network tick, not on Unity's `FixedUpdate`, so force applied in `FixedUpdate` does nothing or fires at the wrong rate. Use one of these instead:
 
-- Subscribe to `PhysicsSimulationDriver.WorldStepStarted`, raised before each world step:
+- Subscribe to `PhysicsSimulationDriver.WorldStepStarting`, raised before each world step:
 
 ```csharp
-driver.WorldStepStarted += (tick, stepDelta) =>
+driver.WorldStepStarting += (tick, stepDelta) =>
 {
     rigidbody.AddForce(clientStateDirection * forceScale);
 };

@@ -75,14 +75,14 @@ Unsubscribe from the marker events in `OnDestroy`, as above. This matters most f
 
 ## Reach the manager from a plain MonoBehaviour
 
-A script that is not a `NucleusBehaviour` gets the session through `NucleusUnity.BoundCoreManager`:
+A script that is not a `NucleusBehaviour` gets the session through `NucleusUnity.CoreManager`:
 
 ```csharp
-CoreManager coreManager = NucleusUnity.BoundCoreManager;
+CoreManager coreManager = NucleusUnity.CoreManager;
 
 if (coreManager is null)
 {
-    Debug.LogError("No bound CoreManager; the scene needs a UnityCoreManager.");
+    Debug.LogError("No CoreManager; the scene needs a UnityCoreManager.");
     enabled = false;
     return;
 }

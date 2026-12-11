@@ -6,7 +6,7 @@ title: "UnityLagCompensationManager"
 
 `UnityLagCompensationManager` sets lag compensation and spawn compensation. Both are Pro; in a free build every value is stored and never read.
 
-A scene without this component gets one automatically, so add it yourself only to change the defaults. Its values are applied when the session starts, and the fields are disabled during play. To change a value after that, set it from code on the component's `LagCompensationManager` property, which is the same object as `NucleusUnity.BoundCoreManager.LagCompensationManager`.
+A scene without this component gets one automatically, so add it yourself only to change the defaults. Its values are applied when the session starts, and the fields are disabled during play. To change a value after that, set it from code on the component's `LagCompensationManager` property, which is the same object as `NucleusUnity.CoreManager.LagCompensationManager`.
 
 ## Set the rewind window and query rules
 
@@ -36,7 +36,7 @@ private CoreManager _coreManager;
 
 private void Start()
 {
-    _coreManager = NucleusUnity.BoundCoreManager;
+    _coreManager = NucleusUnity.CoreManager;
     _coreManager.ViolationManager.LagCompensationViewClampedViolationDetected += OnLagCompensationViewClamped;
 }
 
