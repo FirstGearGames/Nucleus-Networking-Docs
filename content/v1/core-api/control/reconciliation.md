@@ -134,7 +134,7 @@ public partial class MoverComponent : NetworkComponent
 A replay re-runs every tick since the start tick, so anything with an effect outside the simulation would happen again. While a replayed tick runs, these calls are refused, logging once per kind of call:
 
 - `TrySendRpc` returns false, and `Connection.SendMessage<T0>` sends nothing.
-- `EnsureStartPredictedSystem` and `EnsureStopPredictedSystem` refuse with `PredictedSpawnRefusal.Replaying`.
+- `EnsureStartSystem` and `EnsureStopSystem` on a client refuse with `PredictedSpawnRefusal.Replaying`.
 - Writes to collection members and reference members change nothing.
 - `NetworkAnimator.SetTrigger`, `ResetTrigger`, `CrossFade` and `Play` do nothing.
 

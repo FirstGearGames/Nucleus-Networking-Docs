@@ -20,25 +20,28 @@ Nothing is predictable until both of these are true:
 ## Ask from the client
 
 ```csharp
-public bool EnsureStartPredictedSystem(NetworkSystem networkSystem, uint platformId, ushort prefabBundleId, uint sceneHandle, out PredictedSpawnRefusal predictedSpawnRefusal);
+public bool EnsureStartSystem(NetworkSystem networkSystem);
 
-public bool EnsureStopPredictedSystem(NetworkSystem networkSystem, out PredictedSpawnRefusal predictedSpawnRefusal);
+public bool EnsureStartSystem(NetworkSystem networkSystem, uint platformId, bool isSceneObject, ushort prefabBundleId = 0, uint sceneHandle = NetworkSystem.UnsetSceneHandle);
+
+public bool EnsureStopSystem(NetworkSystem networkSystem, bool isPoolReturnRequestedOnDespawn = false);
 ```
 
-Both are on `SystemManager`. Both return `false` when the client's own framework refuses before anything is created, removed or sent (a host, an empty lease, a policy that does not allow it), report why in `predictedSpawnRefusal`, and raise `SystemManager.PredictedSpawnRefused`. This is separate from the server refusing a request it received.
+These are the same `SystemManager` calls the server starts and stops systems with. On a client they ask the server instead. Both return `false` when the client's own framework refuses before anything is created, removed or sent (an empty lease, a policy that does not allow it), log why, and raise `SystemManager.PredictedSpawnRefused` with the reason. This is separate from the server refusing a request it received.
 
 ### Spawn
 
-`EnsureStartPredictedSystem` creates the object locally and sends the server a request describing it.
+On a client, `EnsureStartSystem` creates the object locally and sends the server a request describing it.
 
 - Set the object's opening values **before** the call. The request captures the components during the call; later writes reach the server only if the object also replicates them.
 - `platformId` is the prefab's identifier within its bundle, or `NetworkSystem.UnsetPlatformId` for an object with no prefab.
 - `prefabBundleId` is the content bundle the prefab was registered from.
 - `sceneHandle` is the live scene instance, or `NetworkSystem.UnsetSceneHandle`.
+- `isSceneObject` must be `false`. A scene object is never predicted.
 
 ### Despawn
 
-`EnsureStopPredictedSystem` is the only way a client removes a networked object. A client cannot stop a replicated system, and destroying its engine object leaves nothing to bring back on a refusal.
+On a client, `EnsureStopSystem` is the only way to remove a networked object. Destroying its engine object leaves nothing to bring back on a refusal. `isPoolReturnRequestedOnDespawn` is not read on a client: the server's despawn always returns the system to its pool.
 
 The call parks the object rather than removing it:
 
