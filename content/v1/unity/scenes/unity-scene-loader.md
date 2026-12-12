@@ -26,7 +26,7 @@ The `Manifest` property returns the manifest in use, resolving the project's man
 
 To change one part of `UnitySceneLoader`, subclass it and override one of these hooks:
 
-- `TryGetScene(ushort sceneId, out NetworkSceneManifest.SceneEntry sceneEntry)`: looks up a scene id. Override it to read entries from somewhere other than a `NetworkSceneManifest`.
+- `TryGetSceneEntry(ushort sceneId, out NetworkSceneManifest.SceneEntry sceneEntry)`: looks up a scene id. Override it to read entries from somewhere other than a `NetworkSceneManifest`.
 - `EnsureSceneContentAsync(ushort requiredBundleId)`: makes sure the content bundle a scene ships in is available before the scene loads.
 - `LoadSceneCoreAsync(uint sceneHandle, ushort sceneId)`: the additive load, or `LoadAddressableSceneCoreAsync` when the entry is Addressable.
 - `LoadAddressableSceneCoreAsync(uint sceneHandle, ushort sceneId, NetworkSceneManifest.SceneEntry sceneEntry, Task<bool> bindingTask)`: the Addressables load, through `Addressables.LoadSceneAsync`. It is compiled only under `NUCLEUS_ADDRESSABLES`.

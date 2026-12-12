@@ -54,7 +54,7 @@ public class Shooter : MonoBehaviour
     // Call from your input code on the frame the player fires.
     public void Fire(Ray ray)
     {
-        LagCompensatedShot shot = _coreManager.LagCompensationManager.CaptureShot(ray.origin.ToNative(), ray.direction.ToNative());
+        LagCompensatedShot shot = _coreManager.LagCompensationManager.CaptureShot(ray.origin.ToNucleus(), ray.direction.ToNucleus());
 
         // A host judges its own shot at once. Its view is the present, and a null shooter skips nothing, so it names its avatar.
         if (_coreManager.TransportManager.IsServerStarted)
@@ -89,7 +89,7 @@ public class Shooter : MonoBehaviour
 
 ## Capture on the frame the player fires
 
-`CaptureShot(origin, direction)` takes `System.Numerics` vectors, so convert with `ToNative()` from `Nucleus.Integrations.Unity.Serializers`. It returns a `LagCompensatedShot` holding the ray unchanged and the view on screen, taken in the same call so the two always come from the same frame. The direction does not need to be of unit length.
+`CaptureShot(origin, direction)` takes `System.Numerics` vectors, so convert with `ToNucleus()` from `Nucleus.Integrations.Unity.Serializers`. It returns a `LagCompensatedShot` holding the ray unchanged and the view on screen, taken in the same call so the two always come from the same frame. The direction does not need to be of unit length.
 
 Call it from the frame the click happens, never from code that builds the next tick's client state. Each rendered frame within a tick draws a different blend, and the view records which one was on screen.
 
@@ -134,7 +134,7 @@ Every query has an overload taking a `NetworkSystem ignoredNetworkSystem` straig
 Capture with a Z of zero, and judge with the 2D queries, which take `System.Numerics.Vector2` and run in the plane Z = 0:
 
 ```csharp
-LagCompensatedShot shot = _coreManager.LagCompensationManager.CaptureShot(new(origin.ToNative(), 0f), new(direction.ToNative(), 0f));
+LagCompensatedShot shot = _coreManager.LagCompensationManager.CaptureShot(new(origin.ToNucleus(), 0f), new(direction.ToNucleus(), 0f));
 ```
 
 ```csharp

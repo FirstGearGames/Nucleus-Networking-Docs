@@ -41,7 +41,7 @@ public struct HitscanShotMessage : IMessage
 `HitscanShooter.Fire` runs on the frame the click happens. It captures the shot and sends it:
 
 ```csharp
-LagCompensatedShot lagCompensatedShot = _coreManager.LagCompensationManager.CaptureShot(ray.origin.ToNative(), ray.direction.ToNative());
+LagCompensatedShot lagCompensatedShot = _coreManager.LagCompensationManager.CaptureShot(ray.origin.ToNucleus(), ray.direction.ToNucleus());
 ```
 
 ```csharp

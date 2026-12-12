@@ -52,8 +52,8 @@ Call `RegisterAll()` when the shard's content loads, and `UnregisterAll()` when 
 
 `NetworkPrefabRegistry` maps a prefab's identity to the prefab a client instantiates. Collections fill it as they load and empty it as they unload.
 
-- `EnsureClaimBundle(bundleId, collection)` claims a bundle id for a collection before its prefabs register. Claiming a bundle id another loaded collection owns is an error.
+- `EnsureClaimBundleId(bundleId, collection)` claims a bundle id for a collection before its prefabs register. Claiming a bundle id another loaded collection owns is an error.
 - `Register(bundleId, localId, prefab)` adds a prefab under its identity.
 - `TryGet(bundleId, localId, out prefab)` finds the prefab registered for an identity.
 - `TryGetPredictedSpawnPolicy(bundleId, localId, out predictedSpawnPolicy)` finds what a client may do to that prefab ahead of the server.
-- `ReleaseBundle(bundleId, collection)` releases a bundle id when its collection unloads.
+- `ReleaseBundleId(bundleId, collection)` releases a bundle id when its collection unloads.

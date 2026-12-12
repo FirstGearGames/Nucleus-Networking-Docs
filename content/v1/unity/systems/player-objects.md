@@ -38,12 +38,12 @@ public bool TryGetPlayerObject(Connection connection, out NetworkSystemObject pl
 
 ```csharp
 public event PlayerObjectSpawnedHandler PlayerObjectSpawned;
-public event PlayerObjectReclaimedHandler PlayerObjectReclaimed;
+public event PlayerObjectAdoptedHandler PlayerObjectAdopted;
 public event PlayerObjectDespawnedHandler PlayerObjectDespawned;
 ```
 
 - **`PlayerObjectSpawned(Connection connection, NetworkSystemObject playerNetworkSystemObject)`**: raised on the server when a client is given a new object, after it has been made the controller.
-- **`PlayerObjectReclaimed(Connection connection, NetworkSystemObject playerNetworkSystemObject)`**: raised when a client is given an object that already existed, either redeemed from a retention record or already under its control after this peer adopted a world. The object keeps the state it had, so anything you reset for a fresh player must also run here and be safe on a used object.
+- **`PlayerObjectAdopted(Connection connection, NetworkSystemObject playerNetworkSystemObject)`**: raised when a client is given an object that already existed, either redeemed from a retention record or already under its control after this peer adopted a world. The object keeps the state it had, so anything you reset for a fresh player must also run here and be safe on a used object.
 - **`PlayerObjectDespawned(NetworkSystemObject playerNetworkSystemObject)`**: raised when a player object leaves the world, because its player left under `Despawn` or its retention record lapsed.
 
 ## Write your own spawner

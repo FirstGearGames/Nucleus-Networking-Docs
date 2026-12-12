@@ -26,15 +26,15 @@ A scene's id is keyed to its GUID, so it survives a rename or move and is kept a
 - `Entries`: every networked scene this peer knows, as an `IReadOnlyList<SceneEntry>`.
 - `UnsetSceneId`: the constant `0`, which no scene uses, so a failed lookup can be told apart from the first scene.
 - `ResourceName`: the constant `"NetworkSceneManifest"`, the file name the manifest must have under a `Resources` folder.
-- `TryGetScene(ushort sceneId, out SceneEntry sceneEntry)`: finds the entry for an id.
-- `TryGetSceneId(string scenePath, out ushort sceneId)`: finds the id for a scene's asset path.
+- `TryGetSceneEntry(ushort sceneId, out SceneEntry sceneEntry)`: finds the entry for an id.
+- `TryGetSceneIdByPath(string scenePath, out ushort sceneId)`: finds the id for a scene's asset path.
 - `TryGetSceneIdByGuid(string sceneGuid, out ushort sceneId)`: finds the id for a scene's GUID. Prefer it, since the id is keyed to the GUID.
 - `LoadProjectManifest()`: a static method that loads the project's manifest with `Resources.Load<NetworkSceneManifest>(ResourceName)`. It does not cache the result.
 
 ```csharp
 NetworkSceneManifest manifest = NetworkSceneManifest.LoadProjectManifest();
 
-if (manifest != null && manifest.TryGetScene(sceneId, out NetworkSceneManifest.SceneEntry entry))
+if (manifest != null && manifest.TryGetSceneEntry(sceneId, out NetworkSceneManifest.SceneEntry entry))
 {
     // entry.ScenePath is what you hand to Unity's scene loader.
 }
