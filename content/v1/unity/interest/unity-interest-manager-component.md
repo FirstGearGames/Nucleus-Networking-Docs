@@ -4,7 +4,7 @@ title: "Unity Interest Manager"
 
 `UnityInterestManager` holds the world-wide interest rules and settings for the core `InterestManager`. Its settings are applied when the session starts, so changing them during play has no effect.
 
-In a free build the inspector shows only **World Rules**, **Evaluation Cadence Ticks** and the two host switches. The **Distance Measurement** section is Pro.
+In a free build the inspector shows only **World Rules**, **Evaluation Interval Ticks** and the two host switches. The **Distance Measurement** section is Pro.
 
 ## World Rules apply to every object
 
@@ -16,7 +16,7 @@ Keep the Scene rule unless a rule of your own decides scene membership. Without 
 
 | Setting | Default | What it does |
 | --- | --- | --- |
-| **Evaluation Cadence Ticks** | `5` | Ticks between interest evaluations of any one object. A joining client and a newly started object are resolved at once, off the cadence. |
+| **Evaluation Interval Ticks** | `5` | Ticks between interest evaluations of any one object. A joining client and a newly started object are resolved at once, off the cadence. |
 | **Host Interest Enabled** | off | Resolves the host's own client against the rules, so the host learns which objects its client half would not have been sent. It costs the host one ordinary condition pass per evaluated pair, and culls nothing by itself. |
 | **Host Visibility Enabled** | on | Hides an object on the host while that report says its client half would not hold it. Because this is already on, setting **Host Interest Enabled** is all it takes to turn hiding on. Clear it to keep the report and act on it yourself, for example through `NetworkSystem.HostInterestChanged`. |
 

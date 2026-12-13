@@ -26,7 +26,7 @@ See [Frozen or gone: what a stop does to the object](./stopping-objects-in-unity
 
 ## Evaluation runs on a cadence
 
-**Evaluation Cadence Ticks** on the Unity Interest Manager sets how many ticks pass between evaluations of any one object. The default is 5, and 1 evaluates every object every tick. The work is spread across those ticks rather than done all at once.
+**Evaluation Interval Ticks** on the Unity Interest Manager sets how many ticks pass between evaluations of any one object. The default is 5, and 1 evaluates every object every tick. The work is spread across those ticks rather than done all at once.
 
 A client that just authenticated, and a system that just started, are evaluated at once.
 

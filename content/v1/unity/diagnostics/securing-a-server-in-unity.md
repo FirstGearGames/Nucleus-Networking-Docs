@@ -64,7 +64,7 @@ public class ServerSecurity : MonoBehaviour
 
         coreManager.ServerManager.SetAuthenticator(new TokenClientAuthenticator(coreManager.MessageManager));
         coreManager.ServerManager.AuthenticationTimeoutSeconds = 15;
-        coreManager.RpcManager.MaximumInboundRpcsPerConnectionPerDrain = 32;
+        coreManager.RpcManager.MaximumInboundRpcsPerConnectionPerTick = 32;
         coreManager.ViolationManager.RegisterViolationHandler<RpcFloodViolation>(OnRpcFlood);
     }
 
@@ -79,7 +79,7 @@ public class ServerSecurity : MonoBehaviour
 | `ServerManager.SetAuthenticator` | `AddressClientAuthenticator`, which approves everyone | Strangers joining a public server. Install your own before the server starts listening. | [Authenticating clients](../../core-api/core/authentication.md) |
 | `ServerManager.AuthenticationTimeoutSeconds` | `30` | A client holding a slot open without ever authenticating. Zero disables it. | [Authenticating clients](../../core-api/core/authentication.md#timeout) |
 | `ServerManager.KickTimeoutMilliseconds` | `500` | A kicked client that never acknowledges, keeping its link open. | [Kicking and disconnecting a client](../../core-api/core/kicking-and-disconnecting.md) |
-| `RpcManager.MaximumInboundRpcsPerConnectionPerDrain` | `64` | A client packing many remote calls together to cost the server work. | [Who may send a call, and how many](../../core-api/messaging/rpc-send-access.md#capping-calls-per-drain) |
+| `RpcManager.MaximumInboundRpcsPerConnectionPerTick` | `64` | A client packing many remote calls together to cost the server work. | [Who may send a call, and how many](../../core-api/messaging/rpc-send-access.md#capping-calls-per-tick) |
 | `SystemManager.PredictedSpawnValidator` (Pro) | none, so every predicted spawn is refused | A client creating objects it should not. | [Client-predicted spawning in Unity](../systems/predicted-spawning.md) |
 
 The one related setting with an inspector field is **Scene Load Timeout (s)** on the `UnitySceneManager` (180 by default). It gives up on a scene load a client never answers.

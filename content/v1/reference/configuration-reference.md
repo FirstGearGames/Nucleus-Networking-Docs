@@ -17,7 +17,7 @@ The step provider can change: `NetworkLoopManager.UseNetworkLoopStepProvider(INe
 
 ## Only the tick rate must match between peers
 
-Every other setting is local: a server and its clients can run different `StateInterpolation`, `EvaluationCadenceTicks`, timeout or retention values. A server and client with different `TickRate` values break replication and interpolation.
+Every other setting is local: a server and its clients can run different `StateInterpolation`, `EvaluationIntervalTicks`, timeout or retention values. A server and client with different `TickRate` values break replication and interpolation.
 
 ## SystemManager
 
@@ -40,7 +40,7 @@ Every other setting is local: a server and its clients can run different `StateI
 
 | Setting | Default | Notes |
 |---|---|---|
-| `EvaluationCadenceTicks` | 5 (`DefaultEvaluationCadenceTicks`) | How often, in ticks, a system's interest is re-evaluated per connection. |
+| `EvaluationIntervalTicks` | 5 (`DefaultEvaluationIntervalTicks`) | How often, in ticks, a system's interest is re-evaluated per connection. |
 | `MaximumMeasuredControlledSystems` | 1 (`DefaultMaximumMeasuredControlledSystems`) | `UnlimitedControlledInterestObjects` (0) measures against every controlled object. |
 
 ## SceneManager
@@ -56,7 +56,7 @@ Every other setting is local: a server and its clients can run different `StateI
 
 | Setting | Default | Notes |
 |---|---|---|
-| `MaximumInboundRpcsPerConnectionPerDrain` | 64 (`DefaultMaximumInboundRpcsPerConnectionPerDrain`) | `UnsetMaximumInboundRpcsPerConnectionPerDrain` (0) removes the bound. |
+| `MaximumInboundRpcsPerConnectionPerTick` | 64 (`DefaultMaximumInboundRpcsPerConnectionPerTick`) | `UnsetMaximumInboundRpcsPerConnectionPerTick` (0) removes the bound. |
 
 ## ServerManager
 

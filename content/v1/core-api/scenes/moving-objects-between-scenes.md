@@ -43,7 +43,7 @@ When the controlling client cannot follow the object, one of two things happened
 
 - `SurrenderControl` (default): return the object to server control and leave it where it is, live for whoever is in the scene.
 - `Despawn`: despawn the object, and its whole group. Usually right for a player's avatar.
-- `Retain`: change nothing, controller included. Your game resolves it, typically by moving the object back and asking the client into that scene.
+- `KeepControl`: change nothing, controller included. Your game resolves it, typically by moving the object back and asking the client into that scene.
 
 The action is resolved once per carried object. Each layer below outranks the one before it:
 

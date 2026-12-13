@@ -34,21 +34,21 @@ public struct RpcSendPermissionViolation : IViolation
 
 `SystemId` is the system the sender addressed. A well-behaved client can trigger it when permission is withdrawn while its calls are still in flight, so decide what it costs rather than always kicking. Subscribe through `ViolationManager.RpcSendPermissionViolationDetected`.
 
-## Capping calls per drain
+## Capping calls per tick
 
 `RpcManager` limits how many inbound calls one connection may deliver in a single drain:
 
 ```csharp
-public uint MaximumInboundRpcsPerConnectionPerDrain = DefaultMaximumInboundRpcsPerConnectionPerDrain;
+public uint MaximumInboundRpcsPerConnectionPerTick = DefaultMaximumInboundRpcsPerConnectionPerTick;
 
-public const uint DefaultMaximumInboundRpcsPerConnectionPerDrain = 64;
+public const uint DefaultMaximumInboundRpcsPerConnectionPerTick = 64;
 
-public const uint UnsetMaximumInboundRpcsPerConnectionPerDrain = 0;
+public const uint UnsetMaximumInboundRpcsPerConnectionPerTick = 0;
 ```
 
-The default is 64. Set it to `UnsetMaximumInboundRpcsPerConnectionPerDrain` to remove the limit.
+The default is 64. Set it to `UnsetMaximumInboundRpcsPerConnectionPerTick` to remove the limit.
 
-Calls past the limit are dropped, and `RpcFloodViolation` is raised once per drain:
+Calls past the limit are dropped, and `RpcFloodViolation` is raised once per tick:
 
 ```csharp
 public struct RpcFloodViolation : IViolation

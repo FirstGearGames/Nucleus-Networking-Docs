@@ -23,7 +23,7 @@ These come from state, recovery, spawning and remote calls. All default to `Igno
 | `RecoveryUnconfirmedViolation` | `UnconfirmedServeCount` | Whether the peer's connection is losing the recovery itself before assuming it is stalling on purpose. |
 | `UnauthorizedSpawnViolation` | `SystemId`, `SystemBundleId`, `SystemLocalId` | A client re-sending a system the server just despawned does not raise this, so a raise means the id was never one the server despawned. |
 | `RpcSendPermissionViolation` | `SystemId` | Whether permission was revoked while calls were in flight. An honest client raises this on that race alone. |
-| `RpcFloodViolation` | `ReceivedRpcCount`, `AllowedRpcCount` | `RpcManager.MaximumInboundRpcsPerConnectionPerDrain` against what the client honestly sends in one drain. |
+| `RpcFloodViolation` | `ReceivedRpcCount`, `AllowedRpcCount` | `RpcManager.MaximumInboundRpcsPerConnectionPerTick` against what the client honestly sends in one tick. |
 
 ## Unreadable data kicks the client in a release build
 

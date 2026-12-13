@@ -36,7 +36,7 @@ Fix: to despawn by distance, construct a `DistanceInterestCondition` in code, wh
 
 ## Objects flicker in and out at a cull boundary
 
-A distance cutoff has no hysteresis, so a player moving back and forth across it flips the verdict each evaluation. Only **Evaluation Cadence Ticks** limits this, because distance is measured once per that many ticks.
+A distance cutoff has no hysteresis, so a player moving back and forth across it flips the verdict each evaluation. Only **Evaluation Interval Ticks** limits this, because distance is measured once per that many ticks.
 
 Fix: widen the gap between the cutoff and how far a player can move in one evaluation cadence, by raising the cutoff, lowering the cadence, or both. No setting smooths the boundary itself.
 

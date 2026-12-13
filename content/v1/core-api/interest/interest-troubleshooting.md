@@ -24,9 +24,9 @@ On a grouped object (several systems sharing one `NetworkSystemGroup`), the obje
 
 ## Objects flicker in and out at a cull boundary
 
-A distance cull has no hysteresis, so a player moving back and forth across a cutoff flips the verdict each evaluation. Distance is re-measured only every `EvaluationCadenceTicks`, so flicker only happens when a player can cross from just inside to just past the cutoff within one cadence.
+A distance cull has no hysteresis, so a player moving back and forth across a cutoff flips the verdict each evaluation. Distance is re-measured only every `EvaluationIntervalTicks`, so flicker only happens when a player can cross from just inside to just past the cutoff within one cadence.
 
-**Fix:** widen the gap between the cutoff and how far a player can move in one `EvaluationCadenceTicks`, by raising the cutoff, lowering the cadence, or both. There is no setting to smooth the boundary itself.
+**Fix:** widen the gap between the cutoff and how far a player can move in one `EvaluationIntervalTicks`, by raising the cutoff, lowering the cadence, or both. There is no setting to smooth the boundary itself.
 
 ## A new client sees nothing for a second or two
 

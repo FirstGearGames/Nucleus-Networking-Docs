@@ -21,7 +21,7 @@ There are twenty-two violation types.
 | `RecoveryUnconfirmedViolation` | `UnconfirmedServeCount` | Whether packet loss is eating the recovery itself before assuming the peer is stalling on purpose. |
 | `UnauthorizedSpawnViolation` | `SystemId`, `SystemBundleId`, `SystemLocalId` | A client still sending state for an object the server just despawned does not raise this, so a raise means the id was never one the server despawned. |
 | `RpcSendPermissionViolation` | `SystemId` | Whether permission was revoked while calls were in flight. A well-behaved client reaches this on that race alone. |
-| `RpcFloodViolation` | `ReceivedRpcCount`, `AllowedRpcCount` | `RpcManager.MaximumInboundRpcsPerConnectionPerDrain` against what the client needs to send in one drain. |
+| `RpcFloodViolation` | `ReceivedRpcCount`, `AllowedRpcCount` | `RpcManager.MaximumInboundRpcsPerConnectionPerTick` against what the client needs to send in one tick. |
 
 ## Unreadable client data raises MalformedDataViolation
 

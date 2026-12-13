@@ -21,7 +21,7 @@ From the largest saving to the smallest:
 | --- | --- | --- |
 | Per-client egress | Bytes one client's connection sends per second, all the time. | Spawn and stop culling first, then interval and compression. Pacing does not help. |
 | Burst size | How much lands in one tick on a join, a scene load, a bundle release, or a client walking back into range. A large tick is costly to lose. | `ServerManager.MaximumObjectKilobytesPerTick` (default 50) spreads new objects over several ticks. It lowers neither the join's total cost nor steady egress, and a join that fits the budget never touches it. |
-| Interest evaluation | Server CPU spent deciding who sees what. It grows with the number of objects, clients and rules. | **Evaluation Cadence Ticks** is the only setting. |
+| Interest evaluation | Server CPU spent deciding who sees what. It grows with the number of objects, clients and rules. | **Evaluation Interval Ticks** is the only setting. |
 
 ## Read the cost before you change anything
 

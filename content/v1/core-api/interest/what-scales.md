@@ -17,7 +17,7 @@ From largest saving to smallest:
 
 - **Per-client egress:** how many bytes one peer's connection pushes per second, as `TotalBytesSent` and the per-object and state-only bandwidth stat providers measure. Fix it with spawn and stop culling first, then send interval and compression.
 - **Per-tick burst size:** how much lands in a single tick. A join, a scene load, a bundle release or a peer walking back into range can put many spawns into one tick, and a large tick is costly to lose. `ServerManager.MaximumObjectKilobytesPerTick` (default 50) caps how many kilobytes of new objects one peer is sent per tick, so a large join arrives over several ticks. It does not lower the join's total cost or steady-state egress. A higher `GlobalRedundancy` makes a burst more expensive, because the extra bandwidth applies to the whole burst.
-- **The resolution pass:** the server CPU spent deciding who sees what. Every registered `IInterestCondition` is evaluated per (system, Connection) pair every `InterestManager.EvaluationCadenceTicks`, so the cost grows with systems times connections however few pairs end up replicating. A world with no condition registered skips it. Cadence and staggering are the only levers.
+- **The resolution pass:** the server CPU spent deciding who sees what. Every registered `IInterestCondition` is evaluated per (system, Connection) pair every `InterestManager.EvaluationIntervalTicks`, so the cost grows with systems times connections however few pairs end up replicating. A world with no condition registered skips it. Cadence and staggering are the only levers.
 
 ## Read the counters before pulling a lever
 
@@ -42,7 +42,7 @@ Pro also compresses values more tightly than Free. This is fixed by the edition 
 Take 50 objects, each with one `NetworkMember` sending every tick at `SendInterval.Normal`, replicated to 20 connections.
 
 - **Egress:** each connection carries its own 50 objects' updates per tick, so per-connection egress grows with the number of objects it can see.
-- **Resolution pass:** one distance condition means 50 × 20 = 1,000 pair evaluations every `EvaluationCadenceTicks`. A cadence of 1 runs all 1,000 every tick. A cadence of 10 spreads them to about 100 per tick, at the cost of verdicts up to 10 ticks old.
+- **Resolution pass:** one distance condition means 50 × 20 = 1,000 pair evaluations every `EvaluationIntervalTicks`. A cadence of 1 runs all 1,000 every tick. A cadence of 10 spreads them to about 100 per tick, at the cost of verdicts up to 10 ticks old.
 - **Join burst:** a joining peer is owed all 50 spawns at once. Fifty small objects fit inside the default 50 kB budget, so pacing never engages.
 
 This world does not need any lever pulled yet.

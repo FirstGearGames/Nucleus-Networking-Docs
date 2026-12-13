@@ -23,7 +23,7 @@ The server refuses all of the following without any code from you. The offending
 - **A client that never finishes authenticating is dropped.** `ServerManager.AuthenticationTimeoutSeconds` (30 by default) disconnects a client that stays unapproved that long.
 - **Answers the server never asked for get the client kicked.** A client that sends a scene or bundle request, or reports a scene or bundle load the server never requested, raises one of the four protocol-direction violations, which default to `Kick`. See [Violation reference](./violation-reference.md#protocol-direction-violations).
 - **A client cannot stall a scene load forever.** `SceneManager.LoadRequestTimeoutSeconds` (180 by default) gives up on a load a client never answers.
-- **Remote calls are capped per drain.** `RpcManager.MaximumInboundRpcsPerConnectionPerDrain` (64 by default) drops calls past the cap and raises `RpcFloodViolation`.
+- **Remote calls are capped per tick.** `RpcManager.MaximumInboundRpcsPerConnectionPerTick` (64 by default) drops calls past the cap and raises `RpcFloodViolation`.
 - **Requests to repair lost state are capped.** A client may ask for at most four repairs per tick. The excess is refused with `StateLossReportFloodViolation`. A report sent to a peer that serves it no state is discarded with `UnexpectedStateLossReportViolation`.
 - **Repair traffic is budgeted.** With `SystemManager.RecoveryBudgetEnabled` on (the default), a client that keeps losing packets, or claims to, is not repaired past its budget. `RecoveryBudgetExhaustedViolation` tells you when a client keeps hitting it.
 - **A lag-compensated shot cannot ask for an arbitrarily old world.** In Pro, a shooter's claimed view is clamped to `LagCompensationManager.MaximumRewindMilliseconds` (500 by default) and raises `LagCompensationViewClampedViolation`. See [The rewind window and the view clamp](../lag-compensation/the-rewind-window.md).
@@ -171,7 +171,7 @@ Every server handler returns an `RpcRelayAction`. Return `RpcRelayAction.Cancel`
 
 ### Tune the call cap to your game
 
-`RpcManager.MaximumInboundRpcsPerConnectionPerDrain` (64 by default) bounds how many calls one client may deliver in a single drain. Lower it if your clients never send many calls at once. A public server should not set it to `UnsetMaximumInboundRpcsPerConnectionPerDrain` (`0`), which removes the cap.
+`RpcManager.MaximumInboundRpcsPerConnectionPerTick` (64 by default) bounds how many calls one client may deliver in a single drain. Lower it if your clients never send many calls at once. A public server should not set it to `UnsetMaximumInboundRpcsPerConnectionPerTick` (`0`), which removes the cap.
 
 ## Decide what each violation costs the client
 
@@ -184,7 +184,7 @@ A handler returns `ViolationAction.Kick` or `ViolationAction.Ignore`, and can se
 ```csharp
 coreManager.ViolationManager.RegisterViolationHandler<RpcFloodViolation>((ref ViolationContext<RpcFloodViolation> context) =>
 {
-    context.Log = LogEntry.Warning($"Sent {context.Violation.ReceivedRpcCount} calls in one drain.");
+    context.Log = LogEntry.Warning($"Sent {context.Violation.ReceivedRpcCount} calls in one tick.");
     return ViolationAction.Kick;
 });
 ```

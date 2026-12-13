@@ -31,7 +31,7 @@ On the client, `TrySendRpc` returns `false` without sending unless the client co
 
 1. **`RpcAccess`.** The sender must observe the system. `RpcSendAccess.AnyClient` then admits any client; otherwise only the controller is admitted. A host's own client half is held to the same rule. A refused call raises `RpcSendPermissionViolation` with the addressed system's `SystemId`.
 2. **A handler returns `RpcRelayAction.Cancel`.** Any one `Cancel` stops the relay, and a handler that throws counts as `Cancel`. See [Judging and Refusing a Relayed Call](./rpc-relay-and-moderation.md).
-3. **`MaximumInboundRpcsPerConnectionPerDrain`** (default 64). Calls past the cap are dropped and `RpcFloodViolation` is raised once per drain. See [Capping calls per drain](./rpc-send-access.md#capping-calls-per-drain).
+3. **`MaximumInboundRpcsPerConnectionPerTick`** (default 64). Calls past the cap are dropped and `RpcFloodViolation` is raised once per tick. See [Capping calls per tick](./rpc-send-access.md#capping-calls-per-tick).
 
 ## A host runs calls addressed to other players
 

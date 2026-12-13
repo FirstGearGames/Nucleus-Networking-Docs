@@ -26,14 +26,14 @@ These come from state, spawning, remote calls and lag compensation.
 | `PredictedMemberChangeViolation` | `SystemId` | Whether the member is really predicted. This usually means the member's transmission setup changed without the controller being rebuilt. |
 | `EmptyCollectionDeltaViolation` | `SystemId`, `MemberId` | Whether the two builds' serializers differ; a compliant sender cannot produce an empty collection change. |
 | `InvalidStateAckViolation` | `AckedTick` | Whether the two peers' tick counters really diverged (a restart, a save and load, a manual tick reset) before assuming a forgery. |
-| `RetentionExceededViolation` | `AckedTick`, `ConsecutiveCount` | The peer's latency against `SystemManager.StateRetentionMilliseconds`. A single raise is ordinary heavy loss. |
+| `RetentionExceededViolation` | `AckedTick`, `ConsecutiveFullWorldCount` | The peer's latency against `SystemManager.StateRetentionMilliseconds`. A single raise is ordinary heavy loss. |
 | `RecoveryUnconfirmedViolation` | `UnconfirmedServeCount` | Whether packet loss is eating the peer's recovery itself before assuming it is stalling on purpose. |
 | `RecoveryBudgetExhaustedViolation` | `ConsecutiveSeconds`, `SecondsInLastMinute` | The peer's packet loss. It is raised, at most once a second per `Connection`, for each second the server refused the peer some repair because it had already asked for its allowance. An honest peer gets through a burst of loss without it, so a long run means constant heavy loss, or a peer dropping packets or reporting losses on purpose. |
 | `StateLossReportFloodViolation` | `AllowedLossRepairCount` | Whether the peer just came out of a stall, which lets an honest peer ask for several ticks of repair at once. Repairs past the allowance are refused either way. |
 | `UnexpectedStateLossReportViolation` | `Tick` | Whether a handover changed which peer serves the sender while the report was in flight. The report is discarded, and this type logs a warning by default. |
 | `UnauthorizedSpawnViolation` | `SystemId`, `SystemBundleId`, `SystemLocalId` | Whether that id was ever one the server despawned. A client re-sending a spawn the server just despawned raises nothing, so a raise means it was not. |
 | `RpcSendPermissionViolation` | `SystemId` | Whether permission was revoked while calls were still in flight; an honest client reaches this on that race alone. |
-| `RpcFloodViolation` | `ReceivedRpcCount`, `AllowedRpcCount` | `RpcManager.MaximumInboundRpcsPerConnectionPerDrain` against what the client really needs to send in one drain. |
+| `RpcFloodViolation` | `ReceivedRpcCount`, `AllowedRpcCount` | `RpcManager.MaximumInboundRpcsPerConnectionPerTick` against what the client really needs to send in one tick. |
 | `InvalidStateRequestViolation` | `SystemId`, `StateIndex` | Whether the client's build lists the same states as the server's. A client asking a replicated state machine for a state it does not hold raises this; one refused by the machine's request access raises nothing. |
 | `LagCompensationViewClampedViolation` | `ReportedTick`, `ClampedTick` | The shooter's latency against `LagCompensationManager.MaximumRewindMilliseconds`. The shot is still judged at the clamped tick, so only a steady stream from a client on a fast link suggests abuse. The type exists in both editions, but only Pro raises it. |
 
