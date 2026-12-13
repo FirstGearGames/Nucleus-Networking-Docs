@@ -33,12 +33,13 @@ These act on the attached `NavMeshAgent` and work only on the peer that controls
 
 ```csharp
 public bool SetDestination(Vector3 destination);
-public void Stop();
-public void Resume();
+public void SetPaused(bool isPaused);
 public bool Warp(Vector3 position);
 ```
 
 The path is found on the controlling peer only, so other peers never learn the destination. A `Warp` reaches followers through the next leg, whose origin is the warped-to position, and follows the Resync Distance and Teleport Distance rules above.
+
+`SetPaused(true)` halts the agent where it stands and keeps its path; `SetPaused(false)` walks on along it. Followers halt and walk on with it.
 
 ## Read where the agent is walking
 
@@ -46,7 +47,9 @@ The path is found on the controlling peer only, so other peers never learn the d
 public Vector3 NextPoint { get; }
 public Vector3 PreviousPoint { get; }
 public float FollowerSpeed { get; }
+public bool IsPaused { get; }
 ```
 
 - `NextPoint` and `PreviousPoint` are the current leg's endpoints in world space.
 - `FollowerSpeed` is the speed a follower is walking at right now. It ramps toward the replicated speed and drops through a turn. It reads zero on the controller, which walks its real agent.
+- `IsPaused` is true while `SetPaused(true)` holds the agent. It reads false on a follower.
