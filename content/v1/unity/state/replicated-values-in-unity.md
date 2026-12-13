@@ -50,7 +50,7 @@ Reading a replicated value needs no guard: once linked, every peer's `Component`
 
 ## Guard writes with IsController
 
-`IsController(ControllerType)` reports whether this peer controls the linked system, and `IsStarted(Invoker)` whether `Invoker.Server` or `Invoker.Client` is up. Both return false while no system is linked, so they are safe to call anywhere.
+`IsController(ControllerType)` reports whether this peer controls the linked system, and `IsStarted(NetworkRole)` whether `NetworkRole.Server` or `NetworkRole.Client` is up. Both return false while no system is linked, so they are safe to call anywhere.
 
 Input handlers, RPC sends and per-tick writes run on peers that do not control the object as a matter of course, so use these quiet forms there:
 
@@ -64,6 +64,6 @@ protected override void OnEarlyFixedUpdate(StepDelta stepDelta, SimulationContex
 }
 ```
 
-Use `EnsureIsController(ControllerType)` and `EnsureIsStarted(Invoker)` only where reaching the code without that control or role is a bug, such as a server-only method called only by other server code. They return the same answer but also log a warning naming the calling member, once per calling member on each behaviour.
+Use `EnsureIsController(ControllerType)` and `EnsureIsStarted(NetworkRole)` only where reaching the code without that control or role is a bug, such as a server-only method called only by other server code. They return the same answer but also log a warning naming the calling member, once per calling member on each behaviour.
 
 For previous-value access, interpolation and the constructor options that control how a member replicates, see [NetworkMember](../../core-api/state/network-member.md).

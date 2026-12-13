@@ -4,17 +4,17 @@ title: "Server, client and host roles"
 
 > **Using Unity?** See [Starting and stopping a session in Unity](../../unity/core/unity-starting-and-stopping.md).
 
-## Invoker names the role an operation acts for
+## NetworkRole names the role an operation acts for
 
 ```csharp
-public enum Invoker : byte
+public enum NetworkRole : byte
 {
     Client = 0,
     Server = 1,
 }
 ```
 
-`Invoker` is a parameter, not a status check: it does not assert that the role is started.
+`NetworkRole` is a parameter, not a status check: it does not assert that the role is started.
 
 ## Start a role on a transport
 
@@ -23,11 +23,11 @@ Construct and configure the transport (see the transports pages), add it to the 
 ```csharp
 await transportManager.TryAddTransportAsync(transport);
 
-await transport.ConnectAsync(Invoker.Server);
-await transport.ConnectAsync(Invoker.Client);
+await transport.ConnectAsync(NetworkRole.Server);
+await transport.ConnectAsync(NetworkRole.Client);
 ```
 
-`ConnectAsync(Invoker.Server)` begins listening, and `ConnectAsync(Invoker.Client)` connects the local client to the server, using the transport's current configuration. Calling both starts a host.
+`ConnectAsync(NetworkRole.Server)` begins listening, and `ConnectAsync(NetworkRole.Client)` connects the local client to the server, using the transport's current configuration. Calling both starts a host.
 
 ## Read which roles are started
 
@@ -48,17 +48,17 @@ if (networkSystem.IsServerStarted)
 }
 ```
 
-Being the server and controlling a system are separate questions. Use `IsServerStarted` for the first and `NetworkSystem.IsController(ControllerType)` for the second; see [What control means](../control/the-control-model.md). The guards `EnsureIsController(ControllerType)` and `EnsureIsStarted(Invoker)` exist only on the Unity `NucleusBehaviourBase`.
+Being the server and controlling a system are separate questions. Use `IsServerStarted` for the first and `NetworkSystem.IsController(ControllerType)` for the second; see [What control means](../control/the-control-model.md). The guards `EnsureIsController(ControllerType)` and `EnsureIsStarted(NetworkRole)` exist only on the Unity `NucleusBehaviourBase`.
 
 ## Stop a role
 
 ```csharp
-await transport.DisconnectLocalConnectionAsync(Invoker.Client);
+await transport.DisconnectLocalConnectionAsync(NetworkRole.Client);
 
 await transport.DeinitializeAsync();
 ```
 
-`DisconnectLocalConnectionAsync(Invoker)` disconnects the local connection for that role and closes its open sockets; the transport stays ready to `ConnectAsync` again. `DeinitializeAsync` disconnects every local connection and releases what `InitializeAsync` set up, so the transport cannot connect again until it is initialized again, which only adding it to a `TransportManager` does. It does not remove the transport from the `TransportManager`: remove it with `TryRemoveTransport`, which deinitializes it for you, and add it again to reuse it. To stop a role you will start again, use `DisconnectLocalConnectionAsync`.
+`DisconnectLocalConnectionAsync(NetworkRole)` disconnects the local connection for that role and closes its open sockets; the transport stays ready to `ConnectAsync` again. `DeinitializeAsync` disconnects every local connection and releases what `InitializeAsync` set up, so the transport cannot connect again until it is initialized again, which only adding it to a `TransportManager` does. It does not remove the transport from the `TransportManager`: remove it with `TryRemoveTransport`, which deinitializes it for you, and add it again to reuse it. To stop a role you will start again, use `DisconnectLocalConnectionAsync`.
 
 ## Check the ConnectionStateChangeResult
 

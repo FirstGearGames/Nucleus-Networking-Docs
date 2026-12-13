@@ -83,7 +83,7 @@ public bool TryGetSceneHandle(Scene scene, out uint sceneHandle);
 
 ### NetworkSceneLoader and UnitySceneLoader
 
-`NetworkSceneLoader` is the abstract `MonoBehaviour` base for loading networked scenes. It implements `ISceneLoader` and registers itself as the peer's scene loader on `Awake`; turn off `_automaticRegistrationEnabled` to call `Initialize` yourself. Derived classes implement `LoadSceneAsync` and `UnloadSceneAsync`.
+`NetworkSceneLoader` is the abstract `MonoBehaviour` base for loading networked scenes. It implements `ISceneLoader` and registers itself as the peer's scene loader on `Awake`; turn off `_automaticRegistrationEnabled` to call `Initialize` yourself. Derived classes implement `TryLoadSceneAsync` and `TryUnloadSceneAsync`.
 
 `UnitySceneLoader` is the shipped loader. It resolves a scene through a manifest, loads the scene's content bundle first if it needs one, then loads the scene additively.
 
@@ -105,6 +105,6 @@ A `ScriptableObject` (**Create > Nucleus > Network Bundle Manifest**) mapping th
 
 ### NetworkBundleLoader and UnityAssetBundleLoader (Pro)
 
-`NetworkBundleLoader` is the abstract `MonoBehaviour` base for loading content bundles. It implements `IBundleLoader` and registers itself on `Awake`, like `NetworkSceneLoader`. Derived classes implement `LoadBundleAsync` and `UnloadBundleAsync`.
+`NetworkBundleLoader` is the abstract `MonoBehaviour` base for loading content bundles. It implements `IBundleLoader` and registers itself on `Awake`, like `NetworkSceneLoader`. Derived classes implement `TryLoadBundleAsync` and `TryUnloadBundleAsync`.
 
 `UnityAssetBundleLoader` is the shipped loader. Assign its `_bundleManifest`; without one, every load logs an error and fails. Once a bundle loads, it registers every `NetworkPrefabCollection` the bundle ships, so spawns waiting on that content can land.

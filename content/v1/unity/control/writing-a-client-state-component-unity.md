@@ -66,7 +66,7 @@ namespace MyGame
 
         protected override void OnSystemLinked()
         {
-            if (IsStarted(Invoker.Server))
+            if (IsStarted(NetworkRole.Server))
                 Component.Position.Value = transform.position;
             else
                 transform.position = Component.Position.Value;
@@ -90,7 +90,7 @@ namespace MyGame
             if (simulationContext.Type is SimulationType.Forward && IsController(ControllerType.Client))
                 Component.Direction.Value = _frameDirection;
 
-            if (!IsStarted(Invoker.Server))
+            if (!IsStarted(NetworkRole.Server))
                 return;
 
             // A tick whose client state did not arrive: keep the last direction rather than stopping.

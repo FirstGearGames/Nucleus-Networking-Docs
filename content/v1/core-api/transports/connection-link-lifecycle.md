@@ -2,12 +2,12 @@
 title: "Link states and connection events"
 ---
 
-## Invoker names which role acted
+## NetworkRole names which role acted
 
-A host runs a server and a client in one process. Every state-change event and connect or disconnect result carries an `Invoker` saying which half it is about:
+A host runs a server and a client in one process. Every state-change event and connect or disconnect result carries a `NetworkRole` saying which half it is about:
 
 ```csharp
-public enum Invoker : byte
+public enum NetworkRole : byte
 {
     Client = 0,
     Server = 1,
@@ -64,7 +64,7 @@ public delegate void ConnectionStateChangedHandler(ConnectionStateChange connect
 ```csharp
 public readonly struct ConnectionStateChange
 {
-    public readonly Invoker Invoker;
+    public readonly NetworkRole NetworkRole;
     public readonly Connection Connection;
     public readonly bool IsRemoteStateChange;
     public readonly bool IsLocallyRequested;
@@ -85,8 +85,8 @@ public readonly struct ConnectionStateChange
 These `Transport` calls return a result instead of throwing:
 
 ```csharp
-public abstract Task<ConnectionStateChangeResult> ConnectAsync(Invoker invoker);
-public abstract Task<ConnectionStateChangeResult> DisconnectLocalConnectionAsync(Invoker invoker);
+public abstract Task<ConnectionStateChangeResult> ConnectAsync(NetworkRole networkRole);
+public abstract Task<ConnectionStateChangeResult> DisconnectLocalConnectionAsync(NetworkRole networkRole);
 public abstract Task<ConnectionStateChangeResult> DisconnectRemoteClientAsync(Connection connection);
 ```
 

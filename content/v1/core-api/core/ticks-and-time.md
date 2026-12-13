@@ -32,10 +32,10 @@ public uint Tick { get; private set; } = FirstTick;
 
 It starts at `FirstTick` (1). `UnsetTick` is 0, and a live tick is never the unset value.
 
-`Tick` is this peer's own counter. A client's `Tick` and the server's are independent counters that run at the same rate, not a shared clock. To estimate the server's tick, use `Connection.TryGetServerTickEstimate`:
+`Tick` is this peer's own counter. A client's `Tick` and the server's are independent counters that run at the same rate, not a shared clock. To estimate the server's tick, use `Connection.TryGetRemoteTickEstimate`:
 
 ```csharp
-public bool TryGetServerTickEstimate(uint localTick, out uint serverTickEstimate)
+public bool TryGetRemoteTickEstimate(uint localTick, out uint remoteTickEstimate)
 ```
 
 It derives the estimate from the newest state received from that connection, and returns `false` until at least one has arrived.

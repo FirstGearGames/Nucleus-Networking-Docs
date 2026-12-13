@@ -31,7 +31,7 @@ TransportManager transportManager = coreManager.TransportManager;
 Synapse synapse = (Synapse)await transportManager.AddTransportAsync<Synapse>();
 synapse.Configuration.Port = 7777;
 
-await synapse.ConnectAsync(Invoker.Server);
+await synapse.ConnectAsync(NetworkRole.Server);
 
 // Ctrl+C and a container stop (SIGTERM raises ProcessExit) both end the loop below.
 CancellationTokenSource stopSource = new();
@@ -91,7 +91,7 @@ sealed class MainThreadStepProvider : INetworkLoopStepProvider
 ```
 
 - Pass your own step provider. With none, `new CoreManager()` starts a default one on a thread-pool timer before the constructor returns, so adding the transport and connecting race a loop that is already running.
-- Set `Configuration.Port` before `ConnectAsync(Invoker.Server)`, which starts listening.
+- Set `Configuration.Port` before `ConnectAsync(NetworkRole.Server)`, which starts listening.
 - The `while` loop passes the time since its previous pass to the provider, whose `NetworkLoopStepDriver` decides when a tick runs. See [Driving the loop yourself](../core/custom-loop-step-provider.md).
 
 ## Callbacks run on the thread that steps the loop

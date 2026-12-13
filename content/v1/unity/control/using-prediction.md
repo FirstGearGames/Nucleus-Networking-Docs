@@ -190,7 +190,7 @@ Give the object its starting values on the server when it links:
 ```csharp
 protected override void OnSystemLinked()
 {
-    if (IsStarted(Invoker.Server))
+    if (IsStarted(NetworkRole.Server))
     {
         Component.Position.Value = new(transform.position.x, 0f, transform.position.z);
         Component.Health.Value = 100;

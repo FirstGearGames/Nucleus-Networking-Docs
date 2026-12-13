@@ -129,7 +129,7 @@ The client sends `TokenAuthentication` to the server as soon as its link is up, 
 ```csharp
 coreManager.TransportManager.ConnectionLocalStateChanged += connectionStateChange =>
 {
-    if (connectionStateChange.Invoker is not Invoker.Client || connectionStateChange.Connection.LocalState is not LocalConnectionState.Connected)
+    if (connectionStateChange.NetworkRole is not NetworkRole.Client || connectionStateChange.Connection.LocalState is not LocalConnectionState.Connected)
         return;
 
     if (coreManager.TransportManager.TryGetServerConnection(out Connection serverConnection))

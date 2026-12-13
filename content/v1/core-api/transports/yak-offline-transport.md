@@ -8,7 +8,7 @@ Yak tells you nothing about what a real socket does: packet loss, latency, split
 
 ## Add and connect it
 
-Connect both `Invoker.Server` and `Invoker.Client` on the same `Yak` instance:
+Connect both `NetworkRole.Server` and `NetworkRole.Client` on the same `Yak` instance:
 
 ```csharp
 Yak yak = new();
@@ -18,8 +18,8 @@ if (!await transportManager.TryAddTransportAsync(yak))
     // handle failure
 }
 
-_ = yak.ConnectAsync(Invoker.Server);
-_ = yak.ConnectAsync(Invoker.Client);
+_ = yak.ConnectAsync(NetworkRole.Server);
+_ = yak.ConnectAsync(NetworkRole.Client);
 ```
 
 No Unity component ships for Yak. In Unity, add it to the `CoreManager` from a script.
@@ -39,8 +39,8 @@ Synapse synapse = (Synapse)await coreManager.TransportManager.AddTransportAsync<
 synapse.Configuration.Port = port;
 synapse.RemoteHost = IPAddress.Loopback;
 
-await synapse.ConnectAsync(Invoker.Server);
-await synapse.ConnectAsync(Invoker.Client);
+await synapse.ConnectAsync(NetworkRole.Server);
+await synapse.ConnectAsync(NetworkRole.Client);
 ```
 
 Started systems keep their state and ids. Another peer can then join over the real socket and receive the same world.

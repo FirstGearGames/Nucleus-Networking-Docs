@@ -11,7 +11,7 @@ public class MyTransport : SocketPairTransport<MyServerSocket, MyClientSocket> {
 ```
 
 - Both sockets are rented and initialized in `InitializeAsync`. Override `OnSocketsInitialized()` to prepare the pair together once both are ready.
-- Every other member routes to the socket for the calling `Invoker`. Reach the sockets through `ServerSocket` and `ClientSocket`.
+- Every other member routes to the socket for the calling `NetworkRole`. Reach the sockets through `ServerSocket` and `ClientSocket`.
 - `Transport.SendPacket` applies the packet transform and counts bytes before it reaches your socket, so send anything the engine built through it, never through the socket directly.
 
 ## Write a server socket and a client socket
@@ -41,8 +41,8 @@ The engine never calls `PollForIncomingPackets()`, so poll inside `ReceivePacket
 A socket reports state through these `TransportManager` calls:
 
 - `RentInitializedConnection(CommonSocket commonSocket)`: rents and initializes a `Connection` for a socket. `InitializeConnection()` calls it for you.
-- `ChangeLocalConnectionState(Invoker invoker, LocalConnectionState nextLocalConnectionState, Connection? connection, string? disconnectReason = null)`: changes a connection's local state and raises callbacks.
-- `SetRemoteConnectionStateAsConnected(uint idBySocket, Connection connection)`: server-only; marks a connection remotely connected and raises callbacks.
+- `ChangeLocalConnectionState(NetworkRole networkRole, LocalConnectionState nextLocalConnectionState, Connection? connection, string? disconnectReason = null)`: changes a connection's local state and raises callbacks.
+- `SetRemoteConnectionStateAsConnected(uint socketId, Connection connection)`: server-only; marks a connection remotely connected and raises callbacks.
 
 To report a client that has left, a server socket calls its own protected `SetRemoteConnectionStateAsDisconnected(Connection connection, string? disconnectReason = null)`. The reason reaches game code as `ConnectionStateChange.DisconnectReason`. Game code drops a client with `Connection.Kick()` instead.
 

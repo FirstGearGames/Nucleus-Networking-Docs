@@ -46,7 +46,7 @@ float ticksToProject = GetTicksToProject(physicsComponent);
 convergence.Step(physicsBody, in snapshot, tickDelta, ticksToProject);
 ```
 
-`ticksToProject` is the snapshot's age in ticks. Peers do not share a tick counter, so do not subtract `CaptureTick` from this peer's tick. Measure the age in the server's numbering with `Connection.TryGetServerTickEstimate` on the connection to the server:
+`ticksToProject` is the snapshot's age in ticks. Peers do not share a tick counter, so do not subtract `CaptureTick` from this peer's tick. Measure the age in the server's numbering with `Connection.TryGetRemoteTickEstimate` on the connection to the server:
 
 ```csharp
 private const float FallbackTicksToProject = 2f;
@@ -57,7 +57,7 @@ private float GetTicksToProject(NetworkPhysicsComponent physicsComponent)
 
     if (captureTick != NetworkLoopManager.UnsetTick
         && coreManager.TransportManager.TryGetServerConnection(out Connection serverConnection)
-        && serverConnection.TryGetServerTickEstimate(coreManager.NetworkLoopManager.Tick, out uint serverTick)
+        && serverConnection.TryGetRemoteTickEstimate(coreManager.NetworkLoopManager.Tick, out uint serverTick)
         && serverTick > captureTick)
         return serverTick - captureTick;
 

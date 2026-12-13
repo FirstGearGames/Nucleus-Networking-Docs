@@ -13,14 +13,14 @@ public interface ISceneLoader
 {
     uint MaximumConcurrentScenes { get; }
 
-    Task<bool> LoadSceneAsync(uint sceneHandle, ushort sceneId);
+    Task<bool> TryLoadSceneAsync(uint sceneHandle, ushort sceneId);
 
-    Task<bool> UnloadSceneAsync(uint sceneHandle);
+    Task<bool> TryUnloadSceneAsync(uint sceneHandle);
 }
 ```
 
-- `LoadSceneAsync` loads one live instance of the scene `sceneId`, keyed under `sceneHandle`. Return `true` on success.
-- `UnloadSceneAsync` releases the instance at `sceneHandle`. Return `true` on success.
+- `TryLoadSceneAsync` loads one live instance of the scene `sceneId`, keyed under `sceneHandle`. Return `true` on success.
+- `TryUnloadSceneAsync` releases the instance at `sceneHandle`. Return `true` on success.
 
 Both may await anything, such as a download or an asset load, and may finish on any thread. The network loop never blocks on them.
 
@@ -38,4 +38,4 @@ Each `SceneManager` has one loader. There is no default and no fallback.
 
 `MaximumConcurrentScenes` is how many live scene instances this peer can hold at once. A loader that replaces the running world on each load can hold one; one that adds scenes alongside each other can hold any number. `SceneManager.UnlimitedConcurrentScenes` (0) means no limit.
 
-A request over the limit never reaches `LoadSceneAsync`. It comes back as `SceneLoadOutcome.Refused` at once.
+A request over the limit never reaches `TryLoadSceneAsync`. It comes back as `SceneLoadOutcome.Refused` at once.

@@ -57,10 +57,10 @@ private void OnFireButton()
 }
 ```
 
-`IsStarted(Invoker)` reports whether a role is running, for code that cares about the role rather than control:
+`IsStarted(NetworkRole)` reports whether a role is running, for code that cares about the role rather than control:
 
 ```csharp
-if (IsStarted(Invoker.Client))
+if (IsStarted(NetworkRole.Client))
     NetworkSystem.TrySendRpc(RpcTarget.Server, Channel.Reliable, new AddScoreRpc { Amount = 1 });
 ```
 

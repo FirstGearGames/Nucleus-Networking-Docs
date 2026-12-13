@@ -62,16 +62,16 @@ The settings are saved in `Assets/Resources/NucleusProjectSettings.asset`, so th
 
 ## Use the loud guards only for programming errors
 
-`EnsureIsController(ControllerType)` and `EnsureIsStarted(Invoker)` return the same answer as `IsController` and `IsStarted`, but log a warning naming the calling member when it is false, once per calling member on each behaviour.
+`EnsureIsController(ControllerType)` and `EnsureIsStarted(NetworkRole)` return the same answer as `IsController` and `IsStarted`, but log a warning naming the calling member when it is false, once per calling member on each behaviour.
 
 - Use `IsController` and `IsStarted` where a false answer is normal: input handling, RPC sends and per-frame or per-tick hooks all run on peers that do not control the object.
 - Use the `Ensure` forms only where reaching the code without that control or role is a bug, such as a server-only method called only by other server code.
 
 ## Check roles with IsStarted, not control
 
-`IsStarted(Invoker)` reports whether this peer's server or client role is running. `Invoker` has only `Server` and `Client`; check a host with `IsHostStarted`.
+`IsStarted(NetworkRole)` reports whether this peer's server or client role is running. `NetworkRole` has only `Server` and `Client`; check a host with `IsHostStarted`.
 
-A role is not control. On a host, `IsStarted(Invoker.Server)` is true for every object, including ones a client controls. Use `IsController` to ask whether this peer controls the object, and `IsStarted` or `IsHostStarted` for setup that depends only on the role.
+A role is not control. On a host, `IsStarted(NetworkRole.Server)` is true for every object, including ones a client controls. Use `IsController` to ask whether this peer controls the object, and `IsStarted` or `IsHostStarted` for setup that depends only on the role.
 
 ## React to control changing
 

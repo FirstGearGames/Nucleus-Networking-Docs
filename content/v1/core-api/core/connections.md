@@ -12,9 +12,9 @@ Keep a `Connection` only while its peer is connected, and [drop it when the peer
 |---|---|
 | `Id` | The connection's unique Id across all transports. `UnsetId` (`0`) means no Id is assigned. |
 | `IsIdUnset` | `true` when `Id == UnsetId`. |
-| `IdBySocket` | The Id assigned by the socket-level Transport. Unique within that transport, not across transports. Server sockets always read `ServerIdBySocket`. |
-| `ServerIdBySocket` | Constant (`uint.MaxValue`) used for `IdBySocket` when the connection is a server socket. |
-| `IsServer` | `true` when `IdBySocket == ServerIdBySocket`. |
+| `SocketId` | The Id assigned by the socket-level Transport. Unique within that transport, not across transports. Server sockets always read `ServerSocketId`. |
+| `ServerSocketId` | Constant (`uint.MaxValue`) used for `SocketId` when the connection is a server socket. |
+| `IsServer` | `true` when `SocketId == ServerSocketId`. |
 | `IsClient` | `!IsServer`. |
 | `IsLocalStateConnected` | `true` when `LocalState == LocalConnectionState.Connected`: this peer's own socket is connected. Always `false` for a server's connection to a remote client; use `IsUsable` for that. |
 | `IsAuthenticated` | `true` when this side is a client that has authenticated, or when `IsServer`, or when `IsEmulated`. |
@@ -81,7 +81,7 @@ public delegate void ConnectionStateChangedHandler(ConnectionStateChange connect
 
 public readonly struct ConnectionStateChange
 {
-    public readonly Invoker Invoker;
+    public readonly NetworkRole NetworkRole;
     public readonly Connection Connection;
     public readonly bool IsRemoteStateChange;
     public readonly bool IsLocallyRequested;
@@ -89,7 +89,7 @@ public readonly struct ConnectionStateChange
 }
 ```
 
-`Invoker` says which side raised it, `Connection` is the connection that changed, and `IsRemoteStateChange` says whether `RemoteState` or `LocalState` changed. `IsLocallyRequested` is true when this peer asked for its own link to go down. `DisconnectReason` says why a link went down, in the transport's words, or is `null` when no reason was given.
+`NetworkRole` says which side raised it, `Connection` is the connection that changed, and `IsRemoteStateChange` says whether `RemoteState` or `LocalState` changed. `IsLocallyRequested` is true when this peer asked for its own link to go down. `DisconnectReason` says why a link went down, in the transport's words, or is `null` when no reason was given.
 
 ## Log a connection with AsString
 
@@ -97,6 +97,6 @@ public readonly struct ConnectionStateChange
 public static string AsString(this Connection? connection);
 ```
 
-`ConnectionExtensions.AsString` reports the connection's `LocalState`, `Id`, `IdBySocket`, transport Id, `IsServer` and `IsAuthenticated`, and is safe to call on `null`.
+`ConnectionExtensions.AsString` reports the connection's `LocalState`, `Id`, `SocketId`, transport Id, `IsServer` and `IsAuthenticated`, and is safe to call on `null`.
 
 For round-trip time and packet loss, see [Round-trip time, jitter and packet loss](../diagnostics/link-quality-measurement.md).

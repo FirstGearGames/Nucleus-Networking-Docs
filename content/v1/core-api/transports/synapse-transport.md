@@ -12,12 +12,12 @@ Synapse is Nucleus's production UDP transport. Every setting is a plain C# prope
 Synapse synapse = (Synapse)await transportManager.AddTransportAsync<Synapse>();
 synapse.RemoteHost = IPAddress.Loopback;
 
-await synapse.ConnectAsync(Invoker.Server);
-await synapse.ConnectAsync(Invoker.Client);
+await synapse.ConnectAsync(NetworkRole.Server);
+await synapse.ConnectAsync(NetworkRole.Client);
 ```
 
-- `RemoteHost` is the address the client dials. It defaults to `IPAddress.Loopback`; set it before `ConnectAsync(Invoker.Client)` to reach another machine. The server always binds every local address, so `RemoteHost` does not affect it.
-- A host calls `ConnectAsync` on the same `Synapse` instance twice, once with `Invoker.Server` and once with `Invoker.Client`.
+- `RemoteHost` is the address the client dials. It defaults to `IPAddress.Loopback`; set it before `ConnectAsync(NetworkRole.Client)` to reach another machine. The server always binds every local address, so `RemoteHost` does not affect it.
+- A host calls `ConnectAsync` on the same `Synapse` instance twice, once with `NetworkRole.Server` and once with `NetworkRole.Client`.
 - `SetPort(ushort)` sets both `Configuration.Port`, which the server binds, and `RemotePort`, which the client dials.
 
 ## Configure it
@@ -60,9 +60,9 @@ The event is raised on the network loop thread. A handler must not block, stop t
 
 ## Start and stop it
 
-- `ConnectAsync(Invoker.Server)` starts listening for clients.
-- `ConnectAsync(Invoker.Client)` connects the local client to `RemoteHost`.
-- `DisconnectLocalConnectionAsync(Invoker)` disconnects the local server or client and closes its sockets.
+- `ConnectAsync(NetworkRole.Server)` starts listening for clients.
+- `ConnectAsync(NetworkRole.Client)` connects the local client to `RemoteHost`.
+- `DisconnectLocalConnectionAsync(NetworkRole)` disconnects the local server or client and closes its sockets.
 - `DisconnectRemoteClientAsync(Connection)` disconnects one remote client from the server.
 - `DeinitializeAsync()` disconnects every local connection and releases what initializing set up; the transport cannot connect again until it is added to a `TransportManager` again.
 

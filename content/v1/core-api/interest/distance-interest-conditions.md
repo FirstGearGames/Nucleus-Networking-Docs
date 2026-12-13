@@ -19,11 +19,11 @@ protected abstract bool TryReadSourcePosition(NetworkSystem networkSystem, out V
 ## A ladder is built from a spawn cutoff and a stop cutoff
 
 ```csharp
-public DistanceInterestLadder(float stopDistance, float spawnDistance)
+public DistanceInterestLadder(float stopDistance, float despawnDistance)
 ```
 
 - `stopDistance`: past this, the system stops for the connection but keeps its object.
-- `spawnDistance`: past this, the system is despawned.
+- `despawnDistance`: past this, the system is despawned.
 
 `Resolve(float distance)` checks despawn before stop, so a distance past both cutoffs despawns.
 

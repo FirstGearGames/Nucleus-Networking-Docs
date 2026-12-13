@@ -45,11 +45,11 @@ Each frame runs the server first and then the clients in the order they joined. 
 
 ## You can put any network between the server and a client
 
-`SetConditions` sets one direction of one client's connection. `Invoker.Server` is the direction from the server to the client, and `Invoker.Client` is the way back.
+`SetConditions` sets one direction of one client's connection. `NetworkRole.Server` is the direction from the server to the client, and `NetworkRole.Client` is the way back.
 
 ```csharp
-network.SetConditions(client, Invoker.Server, NetworkConditions.Mobile);
-network.SetConditions(client, Invoker.Client, new NetworkConditions { LatencyMilliseconds = 80, PacketLossChance = 0.05f });
+network.SetConditions(client, NetworkRole.Server, NetworkConditions.Mobile);
+network.SetConditions(client, NetworkRole.Client, new NetworkConditions { LatencyMilliseconds = 80, PacketLossChance = 0.05f });
 ```
 
 - Four presets describe common connections: `NetworkConditions.LocalNetwork`, `Broadband`, `Mobile` and `PoorMobile`. The same presets work on the Synapse transport in a real game.
@@ -98,7 +98,7 @@ public IEnumerator PlayerSpawnsOnTheClient()
     yield return WaitFor(clientTask);
     CoreManager client = clientTask.Result;
 
-    network.SetConditions(client, Invoker.Server, NetworkConditions.PoorMobile);
+    network.SetConditions(client, NetworkRole.Server, NetworkConditions.PoorMobile);
     yield return network.RunUntilRoutine(() => client.TransportManager.IsClientStarted);
     yield return network.AdvanceTicksRoutine(60);
 

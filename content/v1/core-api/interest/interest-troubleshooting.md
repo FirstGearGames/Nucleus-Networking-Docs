@@ -56,7 +56,7 @@ If that warning fires, the world spawns faster than the budget lets that peer re
 
 The inspector-authored Unity rule (`AuthoredDistanceInterestCondition`) only exposes a stop distance. It always leaves the despawn cutoff unset (`DistanceInterestLadder.UnsetDistance`), so an object authored this way only stops by distance, never culls.
 
-**Fix:** to cull by distance, construct a `DistanceInterestCondition` in code. It takes `stopDistance` and `spawnDistance` separately.
+**Fix:** to cull by distance, construct a `DistanceInterestCondition` in code. It takes `stopDistance` and `despawnDistance` separately.
 
 ## Every distance lever on this page is Pro-only
 

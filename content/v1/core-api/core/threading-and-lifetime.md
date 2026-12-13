@@ -32,6 +32,6 @@ A Debug build of `Nucleus.dll` logs an error when Nucleus is called from the wro
 
 ## Loaders may complete on any thread
 
-`ISceneLoader.LoadSceneAsync` and `UnloadSceneAsync` return `Task<bool>` and may await freely, such as a download, a disk read or an engine operation, without minding which thread the continuation resumes on. The loop never blocks on them, and the engine handles the outcome on the loop thread, so you never have to return to it yourself.
+`ISceneLoader.TryLoadSceneAsync` and `TryUnloadSceneAsync` return `Task<bool>` and may await freely, such as a download, a disk read or an engine operation, without minding which thread the continuation resumes on. The loop never blocks on them, and the engine handles the outcome on the loop thread, so you never have to return to it yourself.
 
-`IBundleLoader` (Pro-only) is the same for bundles: `LoadBundleAsync` and `UnloadBundleAsync` return `Task<bool>` and may complete on any thread.
+`IBundleLoader` (Pro-only) is the same for bundles: `TryLoadBundleAsync` and `TryUnloadBundleAsync` return `Task<bool>` and may complete on any thread.

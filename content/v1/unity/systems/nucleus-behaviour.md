@@ -33,9 +33,9 @@ If a script needs a system it did not declare, rent or find it through the core 
 ## Check role and control
 
 - `IsController(ControllerType controllerType)` returns `NetworkSystem.IsController(controllerType)`, or false while no system is linked.
-- `IsStarted(Invoker invoker)` returns whether this peer's server or client role is started, for a linked system.
+- `IsStarted(NetworkRole networkRole)` returns whether this peer's server or client role is started, for a linked system.
 
-`EnsureIsController(ControllerType controllerType)` and `EnsureIsStarted(Invoker invoker)` return the same answers, and log a warning naming the calling member when the answer is false. Each warns once per calling member and argument.
+`EnsureIsController(ControllerType controllerType)` and `EnsureIsStarted(NetworkRole networkRole)` return the same answers, and log a warning naming the calling member when the answer is false. Each warns once per calling member and argument.
 
 Use the `Ensure` form only where reaching the code without that role or control is a programming error, such as a server-only method that only server code calls. Use the plain form for checks that are expected to fail on some peers, such as input handling, RPC sends and per-tick callbacks:
 

@@ -62,4 +62,4 @@ Nucleus has no attribute-driven RPCs. A remote call is a plain struct implementi
 - `Channel.Reliable`, `Channel.Unreliable`
 - `IsHostStarted`, on a `NucleusBehaviour` as well as on `TransportManager` and `NetworkSystem`
 
-`IsServerStarted` and `IsClientStarted` exist on `TransportManager` and `NetworkSystem`, but not on a `NucleusBehaviour`. Inside a script, use `IsStarted(Invoker.Server)` or `IsStarted(Invoker.Client)`.
+`IsServerStarted` and `IsClientStarted` exist on `TransportManager` and `NetworkSystem`, but not on a `NucleusBehaviour`. Inside a script, use `IsStarted(NetworkRole.Server)` or `IsStarted(NetworkRole.Client)`.

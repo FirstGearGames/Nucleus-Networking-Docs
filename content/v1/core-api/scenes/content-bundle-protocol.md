@@ -13,13 +13,13 @@ Implement `IBundleLoader`:
 ```csharp
 public interface IBundleLoader
 {
-    Task<bool> LoadBundleAsync(ushort bundleId);
-    Task<bool> UnloadBundleAsync(ushort bundleId);
+    Task<bool> TryLoadBundleAsync(ushort bundleId);
+    Task<bool> TryUnloadBundleAsync(ushort bundleId);
 }
 ```
 
-- `LoadBundleAsync` must register the bundle's prefabs before its task completes, because completion tells the server it may spawn from the bundle at once.
-- `UnloadBundleAsync` releases the bundle.
+- `TryLoadBundleAsync` must register the bundle's prefabs before its task completes, because completion tells the server it may spawn from the bundle at once.
+- `TryUnloadBundleAsync` releases the bundle.
 
 Both may complete on any thread. Mapping a bundle id to an asset bundle, an Addressables entry or a download is up to you.
 
@@ -60,15 +60,15 @@ A repeat while a request for that client and bundle is outstanding is dropped.
 To load or release a bundle on this peer itself, for example a server loading a zone before spawning from it, or a client preloading:
 
 ```csharp
-bool loaded = await coreManager.BundleManager.LoadBundleAsync(bundleId);
-bool unloaded = await coreManager.BundleManager.UnloadBundleAsync(bundleId);
+bool loaded = await coreManager.BundleManager.TryLoadBundleAsync(bundleId);
+bool unloaded = await coreManager.BundleManager.TryUnloadBundleAsync(bundleId);
 ```
 
 This runs through your `IBundleLoader`. On a client it is only a preload: the load is reported only if the server is already waiting on that bundle. Otherwise the server still asks when a spawn needs the bundle, and records the client's answer to that request. A bundle-backed scene load uses this call too.
 
 ## Report outcomes from your own loading code
 
-`LoadBundleAsync` and `UnloadBundleAsync` report to the server for you. Call `BundleManager.NotifyBundleLoaded(ushort bundleId)` and `NotifyBundleUnloaded(ushort bundleId)` only if your game loads outside an `IBundleLoader`. A load report is sent only in answer to a server request, and an unload report only for a bundle the server records the client holding.
+`TryLoadBundleAsync` and `TryUnloadBundleAsync` report to the server for you. Call `BundleManager.NotifyBundleLoaded(ushort bundleId)` and `NotifyBundleUnloaded(ushort bundleId)` only if your game loads outside an `IBundleLoader`. A load report is sent only in answer to a server request, and an unload report only for a bundle the server records the client holding.
 
 On the server, `Connection.IsBundleLoaded(ushort bundleId)` reports whether a client holds a bundle.
 

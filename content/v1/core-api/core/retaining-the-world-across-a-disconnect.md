@@ -28,7 +28,7 @@ Honoring `RetainReceivedWorld` is Pro-only. The field exists in every edition, b
 coreManager.ServerManager.AuthorityAdopted += OnAuthorityAdopted;
 
 if (coreManager.ServerManager.TryAdoptRetainedWorld())
-    await transport.ConnectAsync(Invoker.Server);
+    await transport.ConnectAsync(NetworkRole.Server);
 
 void OnAuthorityAdopted(uint adoptedSystemCount, uint adoptedSceneCount)
 {

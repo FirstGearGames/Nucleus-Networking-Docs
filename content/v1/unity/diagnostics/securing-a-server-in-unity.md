@@ -8,7 +8,7 @@ title: "Securing a server in Unity"
 
 ## Only a check on the server counts
 
-A modified client can skip any check it holds, so every check here must run on the server, for example behind `IsStarted(Invoker.Server)` on a `NucleusBehaviour`. A client may run the same code only to predict an answer or grey out a button.
+A modified client can skip any check it holds, so every check here must run on the server, for example behind `IsStarted(NetworkRole.Server)` on a `NucleusBehaviour`. A client may run the same code only to predict an answer or grey out a button.
 
 ## Limit how much each client can send
 
@@ -89,7 +89,7 @@ The one related setting with an inspector field is **Scene Load Timeout (s)** on
 By default only the server and the controlling client may set a `NetworkSystem`'s members (`MemberWriteAccess.Controller`) or send it remote calls (`RpcSendAccess.Controller`). Neither has an inspector field. Only the server can widen them, from a `NucleusBehaviour` through its `NetworkSystem` property:
 
 ```csharp
-if (IsStarted(Invoker.Server))
+if (IsStarted(NetworkRole.Server))
     NetworkSystem.TrySetRpcAccess(RpcSendAccess.AnyClient);
 ```
 

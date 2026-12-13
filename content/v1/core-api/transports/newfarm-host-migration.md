@@ -10,7 +10,7 @@ It lives in `Nucleus.dll`, in the `Nucleus.Integrations.Newfarm` namespace, and 
 
 ## Have these in place first
 
-- Pro. With a free `Nucleus.dll`, `StartHostingAsync` and `JoinAsync` refuse: they log an error, raise `Abandoned` and return `false`. `ServerManager.IsHostMigrationAvailable` says which you have.
+- Pro. With a free `Nucleus.dll`, `TryStartHostingAsync` and `TryJoinAsync` refuse: they log an error, raise `Abandoned` and return `false`. `ServerManager.IsHostMigrationAvailable` says which you have.
 - A newfarm directory server that every player can reach. The public directory at `newfarm.nucleus-networking.com` (UDP port `47778`) is free to use, and it is where Unity's host migration components register by default. You can also run your own.
 - An `ISessionHost` for the service the session runs over.
 - `ClientManager.DisconnectResetMode` set to `DisconnectResetMode.RetainReceivedWorld` on every peer, so a survivor still holds the world when its link drops. Set it before the first link comes up.
@@ -36,9 +36,9 @@ The second constructor takes a `NewfarmClientConfig` instead of an endpoint, for
 
 Call `Poll()` once a frame or once a tick, on the thread that drives the engine. Every event is raised from inside `Poll()`, and everything that touches the engine happens there too.
 
-1. On the first host, call `StartHostingAsync()`. It opens a session with the directory, hosts it through the `ISessionHost`, and returns `true` once this peer is hosting.
+1. On the first host, call `TryStartHostingAsync()`. It opens a session with the directory, hosts it through the `ISessionHost`, and returns `true` once this peer is hosting.
 2. Hand `SessionId` to the other players through your own channel, such as a lobby or an invite.
-3. On every other peer, call `JoinAsync(sessionId)`. It asks the directory where the session lives and joins it. A peer can be elected to host while it is joining, which still returns `true`; read `State` to learn which it became.
+3. On every other peer, call `TryJoinAsync(sessionId)`. It asks the directory where the session lives and joins it. A peer can be elected to host while it is joining, which still returns `true`; read `State` to learn which it became.
 4. Keep calling `Poll()` on every peer. When the host goes, the directory elects one survivor, which adopts the world it kept and hosts it, and the others rejoin it. Nothing else is needed from you.
 
 When a host should leave without the session ending, call `TrySurrenderHosting()`. The directory elects someone else at once, and this peer rejoins as a client. When the match is over, call `CloseSession()` to end the session for everybody.
@@ -49,8 +49,8 @@ When a host should leave without the session ending, call `TrySurrenderHosting()
 
 | Member | What it does |
 |---|---|
-| `StartHostingAsync(uint timeoutMilliseconds = DefaultTimeoutMilliseconds)` | Opens a session and hosts it on this peer. Returns `true` when this peer is hosting. |
-| `JoinAsync(ulong sessionId, uint timeoutMilliseconds = DefaultTimeoutMilliseconds)` | Finds a session by its id and joins it, or hosts it if this peer is elected while asking. Returns `true` when this peer is in the session. |
+| `TryStartHostingAsync(uint timeoutMilliseconds = DefaultTimeoutMilliseconds)` | Opens a session and hosts it on this peer. Returns `true` when this peer is hosting. |
+| `TryJoinAsync(ulong sessionId, uint timeoutMilliseconds = DefaultTimeoutMilliseconds)` | Finds a session by its id and joins it, or hosts it if this peer is elected while asking. Returns `true` when this peer is in the session. |
 | `TrySurrenderHosting()` | Hands the session to whoever the directory elects next and stays in it as a client. Returns `false` when this peer is not hosting. |
 | `CloseSession()` | Ends the session for everybody. |
 | `Poll()` | Drives the directory link and the session host, and watches for the host going. |
@@ -76,7 +76,7 @@ When a host should leave without the session ending, call `TrySurrenderHosting()
 | `OpeningSession` | Waiting for the directory to open a session. |
 | `Hosting` | Hosting the session. |
 | `Joining` | Finding the session for the first time. |
-| `Playing` | In the session as a client, watching for the host going. |
+| `Joined` | In the session as a client, watching for the host going. |
 | `Waiting` | The host went, and this peer is waiting to be told who hosts next. |
 | `Promoting` | Elected, and standing the session up. |
 | `Abandoned` | No longer part of the session. |

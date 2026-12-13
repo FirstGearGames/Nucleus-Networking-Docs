@@ -78,8 +78,8 @@ transportManager.ConnectionRemoteStateChanged += change =>
         change.Connection.SendMessage(Channel.Reliable, new HelloMessage { Text = "hello from the server" });
 };
 
-await yak.ConnectAsync(Invoker.Server);
-await yak.ConnectAsync(Invoker.Client);
+await yak.ConnectAsync(NetworkRole.Server);
+await yak.ConnectAsync(NetworkRole.Client);
 
 CancellationTokenSource stopSource = new();
 Console.CancelKeyPress += (_, eventArgs) =>

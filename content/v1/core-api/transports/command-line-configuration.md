@@ -10,7 +10,7 @@ Nothing applies launch arguments for you. Call `Transport.ApplyCommandLineArgume
 Transport transport = await coreManager.TransportManager.AddTransportAsync<Synapse>();
 transport.ApplyCommandLineArguments();
 
-await transport.ConnectAsync(invoker);
+await transport.ConnectAsync(networkRole);
 ```
 
 To apply arguments that did not come from this process's command line, such as a launcher's configuration, pass a `CommandLineArguments`:

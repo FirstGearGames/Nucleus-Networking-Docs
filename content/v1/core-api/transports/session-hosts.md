@@ -36,10 +36,10 @@ A credential and an adapter tag can each be at most 64 characters, so check a lo
 | Value | Return it when |
 |---|---|
 | `Success` | The operation did what was asked. |
-| `CredentialUnreachable` | From `JoinAsync` only: the service answered, and the answer was no. The session is not there, or will not take this peer. |
+| `CredentialRefused` | From `JoinAsync` only: the service answered, and the answer was no. The session is not there, or will not take this peer. |
 | `LocalFailure` | This peer could not do its part: the service was unreachable from here, the configuration was wrong, or the engine refused the state change. |
 
-The difference matters. `CredentialUnreachable` is reported to the directory, which takes it as a sign the host may be gone. A `LocalFailure` is never reported, so a peer whose own setup is broken cannot get a healthy host replaced. When the service says nothing at all, return `LocalFailure`: a host that is truly gone stops answering the directory too.
+The difference matters. `CredentialRefused` is reported to the directory, which takes it as a sign the host may be gone. A `LocalFailure` is never reported, so a peer whose own setup is broken cannot get a healthy host replaced. When the service says nothing at all, return `LocalFailure`: a host that is truly gone stops answering the directory too.
 
 ## Follow these rules in every implementation
 

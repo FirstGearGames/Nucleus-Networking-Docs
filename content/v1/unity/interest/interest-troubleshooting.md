@@ -32,7 +32,7 @@ Fix: check `DespawnWhenStoppedEnabled` on every system in the group, not just on
 
 The inspector's Distance rule (`AuthoredDistanceInterestCondition`) has only a **Stop Distance** and no despawn distance, so it never despawns by distance.
 
-Fix: to despawn by distance, construct a `DistanceInterestCondition` in code, which takes a `stopDistance` and a `spawnDistance` separately, and register it globally or per system.
+Fix: to despawn by distance, construct a `DistanceInterestCondition` in code, which takes a `stopDistance` and a `despawnDistance` separately, and register it globally or per system.
 
 ## Objects flicker in and out at a cull boundary
 

@@ -75,7 +75,7 @@ public class NetworkStatsReadout : MonoBehaviour, INetworkLoopStepCallback
 - The readout registers itself with the network loop as a plain `MonoBehaviour`. A `NucleusBehaviour` only receives loop steps while a networked system is linked to it, and a readout for the whole process has none.
 - `PacketLossPercentage` already runs from 0 to 100, so print it with `F1`, not `P1`.
 - A client reads its own link from `TryGetServerConnection`. On a client, `ActiveConnections` holds stand-ins for the other players, which carry no link figures.
-- `TransportManager.GetLocalConnections(Invoker.Server)` (or `Invoker.Client`) returns this peer's own connection for that role on each transport. On a client, the `Invoker.Server` entry is the same connection `TryGetServerConnection` returns.
+- `TransportManager.GetLocalConnections(NetworkRole.Server)` (or `NetworkRole.Client`) returns this peer's own connection for that role on each transport. On a client, the `NetworkRole.Server` entry is the same connection `TryGetServerConnection` returns.
 
 ## Sample on a loop step, not `Update`
 

@@ -4,10 +4,10 @@ title: "How distances are measured: pairwise and the spatial grid"
 
 ## Choose a technique
 
-`InterestManager.SetInterestTechnique(InterestTechnique interestTechnique, GridInterestAxes gridInterestAxes = GridInterestAxes.Xyz)` sets how every distance condition in a world measures distance. Both techniques reach identical verdicts; only the cost differs.
+`InterestManager.SetInterestTechnique(InterestTechnique interestTechnique, InterestAxes interestAxes = InterestAxes.Xyz)` sets how every distance condition in a world measures distance. Both techniques reach identical verdicts; only the cost differs.
 
 ```csharp
-interestManager.SetInterestTechnique(InterestTechnique.SpatialGrid, GridInterestAxes.Xz);
+interestManager.SetInterestTechnique(InterestTechnique.SpatialGrid, InterestAxes.Xz);
 ```
 
 The current choice reads back from `Technique` and `InterestAxes`.
@@ -19,7 +19,7 @@ Pick the technique from the world's geometry, not from player count.
 
 ## Restrict the axes for a flat world
 
-`GridInterestAxes` chooses which axes a distance is measured across: `Xyz` (the default), `Xy`, `Xz` or `Yz`. It applies to both techniques. A top-down or side-on world can measure only in its plane, so a tower directly overhead no longer counts as a step away.
+`InterestAxes` chooses which axes a distance is measured across: `Xyz` (the default), `Xy`, `Xz` or `Yz`. It applies to both techniques. A top-down or side-on world can measure only in its plane, so a tower directly overhead no longer counts as a step away.
 
 ## The technique is locked once a distance condition registers
 
@@ -33,6 +33,6 @@ Pick the technique from the world's geometry, not from player count.
 - `Insert(uint id, Vector3 position)` adds one point for the current pass. A non-finite position is dropped.
 - `CollectWithin(Vector3 center, float radius, HashSet<uint> results)` adds the id of every inserted point within `radius` of `center`. Results are exact.
 - `IsIndexed(uint id)` reports whether an id added any point this pass, which tells "indexed and out of range" apart from "never indexed".
-- `ConfigureAxes(GridInterestAxes gridInterestAxes)` chooses the plane, from the next rebuild.
+- `ConfigureAxes(InterestAxes interestAxes)` chooses the plane, from the next rebuild.
 
 `CellSize` reads the current cell size, which is never below `DefaultCellSize` (32 units).

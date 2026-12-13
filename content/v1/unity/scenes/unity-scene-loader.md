@@ -20,7 +20,7 @@ The `Manifest` property returns the manifest in use, resolving the project's man
 
 `NetworkSceneLoader` is the abstract `MonoBehaviour` base that implements `ISceneLoader`, and `UnitySceneLoader` derives from it. It defines:
 
-- `LoadSceneAsync(uint sceneHandle, ushort sceneId)` and `UnloadSceneAsync(uint sceneHandle)`: abstract and asynchronous. They may take as long as needed.
+- `TryLoadSceneAsync(uint sceneHandle, ushort sceneId)` and `TryUnloadSceneAsync(uint sceneHandle)`: abstract and asynchronous. They may take as long as needed.
 - `MaximumConcurrentScenes`: a `virtual uint` that defaults to `SceneManager.UnlimitedConcurrentScenes`. Override it only if your loader cannot hold every scene the server asks for at once.
 - **Auto Register** and `Initialize(CoreManager)`, as above.
 
@@ -28,9 +28,9 @@ To change one part of `UnitySceneLoader`, subclass it and override one of these 
 
 - `TryGetSceneEntry(ushort sceneId, out NetworkSceneManifest.SceneEntry sceneEntry)`: looks up a scene id. Override it to read entries from somewhere other than a `NetworkSceneManifest`.
 - `EnsureSceneContentAsync(ushort requiredBundleId)`: makes sure the content bundle a scene ships in is available before the scene loads.
-- `LoadSceneCoreAsync(uint sceneHandle, ushort sceneId)`: the additive load, or `LoadAddressableSceneCoreAsync` when the entry is Addressable.
-- `LoadAddressableSceneCoreAsync(uint sceneHandle, ushort sceneId, NetworkSceneManifest.SceneEntry sceneEntry, Task<bool> bindingTask)`: the Addressables load, through `Addressables.LoadSceneAsync`. It is compiled only under `NUCLEUS_ADDRESSABLES`.
-- `UnloadSceneCoreAsync(uint sceneHandle)`: the unload.
+- `TryLoadSceneCoreAsync(uint sceneHandle, ushort sceneId)`: the additive load, or `TryLoadAddressableSceneCoreAsync` when the entry is Addressable.
+- `TryLoadAddressableSceneCoreAsync(uint sceneHandle, ushort sceneId, NetworkSceneManifest.SceneEntry sceneEntry, Task<bool> bindingTask)`: the Addressables load, through `Addressables.LoadSceneAsync`. It is compiled only under `NUCLEUS_ADDRESSABLES`.
+- `TryUnloadSceneCoreAsync(uint sceneHandle)`: the unload.
 - `ResolveManifest()`: returns the assigned manifest, or `NetworkSceneManifest.LoadProjectManifest()` when none is assigned.
 
 `ResolveManifest` is `protected`; the others are `protected virtual`.

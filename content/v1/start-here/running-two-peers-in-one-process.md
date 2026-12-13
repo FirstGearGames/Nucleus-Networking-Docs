@@ -27,8 +27,8 @@ CoreManager client = new(networkLoopStepProvider: clientLoop);
 Synapse clientSynapse = (Synapse)await client.TransportManager.AddTransportAsync<Synapse>();
 clientSynapse.SetPort(7777);
 
-await serverSynapse.ConnectAsync(Invoker.Server);
-await clientSynapse.ConnectAsync(Invoker.Client);
+await serverSynapse.ConnectAsync(NetworkRole.Server);
+await clientSynapse.ConnectAsync(NetworkRole.Client);
 
 CancellationTokenSource stopSource = new();
 Console.CancelKeyPress += (_, eventArgs) =>

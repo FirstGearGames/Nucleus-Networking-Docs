@@ -14,7 +14,7 @@ public partial class CastComponent : NetworkComponent
     private uint _castStartTick;
     private uint _elapsedCastTicks;
 
-    protected override void WritePayload(Writer writer, PayloadReason reason, Invoker author, ulong serializedMemberFlags)
+    protected override void WritePayload(Writer writer, PayloadReason reason, NetworkRole author, ulong serializedMemberFlags)
     {
         // This serialization never carried the spell, so there is no cast here to describe.
         if ((serializedMemberFlags & (ulong)CastComponentFlags.SpellIndex) == 0)
@@ -23,7 +23,7 @@ public partial class CastComponent : NetworkComponent
         writer.WriteUInt32(CoreManager.NetworkLoopManager.Tick - _castStartTick);
     }
 
-    protected override void ReadPayload(Reader reader, PayloadReason reason, Invoker author, ulong serializedMemberFlags)
+    protected override void ReadPayload(Reader reader, PayloadReason reason, NetworkRole author, ulong serializedMemberFlags)
     {
         if ((serializedMemberFlags & (ulong)CastComponentFlags.SpellIndex) == 0)
             return;
@@ -55,16 +55,16 @@ By the time `ReadPayload` runs, every member of the component has been applied, 
 ## Use the arguments to decide what to write
 
 - `serializedMemberFlags`: which members this serialization carried, one bit per member Id, matching the generated `<Component>Flags` enum. It is `NetworkComponent.EverySerializedMember` when the whole component is carried (a spawn, resync, interest serve or reconcile). A recovery carries only the members the lost tick carried, so a payload about one member should test that member's bit and return when it is clear.
-- `author`: an `Invoker` saying which side wrote the body: this peer when writing, the sender when reading. Each reason means the same thing whichever side wrote it.
+- `author`: a `NetworkRole` saying which side wrote the body: this peer when writing, the sender when reading. Each reason means the same thing whichever side wrote it.
 - `reason`: why the whole component is being sent, one of three `PayloadReason` values:
 
 | Reason | When |
 |---|---|
-| `Serve` | The receiver builds the object, or rebuilds it from nothing it can trust. From the authority: a spawn, a resync or an interest serve. From a client: a predicted spawn. |
+| `Full` | The receiver builds the object, or rebuilds it from nothing it can trust. From the authority: a spawn, a resync or an interest serve. From a client: a predicted spawn. |
 | `Reconcile` | The authority is correcting the client that controls the object. |
 | `Recovery` | The authority is repairing a tick a peer lost. The only reason whose member flags can be narrower than the whole component. |
 
-A controlled object reconciles to its controller constantly, so a payload written on `Reconcile` is paid for on every tick of prediction, while one written on `Serve` is paid for once. Return early for reasons you have nothing to say for.
+A controlled object reconciles to its controller constantly, so a payload written on `Reconcile` is paid for on every tick of prediction, while one written on `Full` is paid for once. Return early for reasons you have nothing to say for.
 
 ## Read back every bit you write
 

@@ -6,11 +6,11 @@ title: "Host mode"
 
 A host is one process that starts a server and connects its own client to it. `TransportManager.IsServerStarted` and `IsClientStarted` are both true, and `IsHostStarted` is `IsServerStarted && IsClientStarted`. It uses the same `CoreManager` and transport as any other peer.
 
-## Start a host by connecting both invokers
+## Start a host by connecting both roles
 
 ```csharp
-await transport.ConnectAsync(Invoker.Server);
-await transport.ConnectAsync(Invoker.Client);
+await transport.ConnectAsync(NetworkRole.Server);
+await transport.ConnectAsync(NetworkRole.Client);
 ```
 
 ## A host holds one Connection for its own player
