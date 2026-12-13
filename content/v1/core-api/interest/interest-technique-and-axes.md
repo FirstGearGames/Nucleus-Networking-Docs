@@ -29,7 +29,7 @@ Pick the technique from the world's geometry, not from player count.
 
 `SpatialInterestGrid` is the index `InterestTechnique.SpatialGrid` uses. It knows nothing about transforms. It answers "which of these points lie within this radius of this point".
 
-- `TryBeginPass(uint pass)` opens a pass. It returns `true` when the caller must insert this pass's points, so several callers can share one grid in a pass and only the first builds it.
+- `TryStartPass(uint pass)` opens a pass. It returns `true` when the caller must insert this pass's points, so several callers can share one grid in a pass and only the first builds it.
 - `Insert(uint id, Vector3 position)` adds one point for the current pass. A non-finite position is dropped.
 - `CollectWithin(Vector3 center, float radius, HashSet<uint> results)` adds the id of every inserted point within `radius` of `center`. Results are exact.
 - `IsIndexed(uint id)` reports whether an id added any point this pass, which tells "indexed and out of range" apart from "never indexed".

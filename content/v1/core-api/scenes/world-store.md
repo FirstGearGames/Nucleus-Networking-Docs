@@ -20,13 +20,13 @@ CoreManager.WorldPersistenceManager.SetWorldStore(new JsonWorldStore(CoreManager
 public interface IWorldStore
 {
     Task<bool> SaveAsync(IWorldDocument worldDocument);
-    IWorldDocument BeginSave();
+    IWorldDocument StartSave();
     Task<IWorldDocument> LoadAsync();
     WorldLoadFailureAction OnSceneUnavailable(ushort sceneId, uint sceneHandle);
 }
 ```
 
-- `BeginSave`: return an empty document for the engine to write the world into. Nothing is committed until the write completes, so a failed save leaves the previous one intact.
+- `StartSave`: return an empty document for the engine to write the world into. Nothing is committed until the write completes, so a failed save leaves the previous one intact.
 - `SaveAsync(IWorldDocument)`: keep the finished document. Return `true` once it is safely stored.
 - `LoadAsync`: return the document to read, or `null` when there is nothing to load.
 - `OnSceneUnavailable(ushort sceneId, uint sceneHandle)`: called once for each saved scene instance this build cannot open, before any object from it is built. Return a `WorldLoadFailureAction`.
@@ -41,8 +41,8 @@ A document is streamed, so neither saving nor loading holds a second copy of the
 public interface IWorldDocument
 {
     void WriteScene(uint sceneHandle, ushort sceneId, SceneScope sceneScope);
-    IWorldStateWriter BeginSystem(uint systemId, in WorldSystemIdentity worldSystemIdentity);
-    void EndSystem();
+    IWorldStateWriter OpenSystem(uint systemId, in WorldSystemIdentity worldSystemIdentity);
+    void CloseSystem();
     bool TryReadScene(out uint sceneHandle, out ushort sceneId, out SceneScope sceneScope);
     bool TryReadSystem(out uint systemId, out WorldSystemIdentity worldSystemIdentity, out IWorldStateReader worldStateReader);
 }
@@ -51,8 +51,8 @@ public interface IWorldDocument
 Writing:
 
 - `WriteScene` records one open scene instance.
-- `BeginSystem` opens one object and returns the `IWorldStateWriter` its components are written through.
-- `EndSystem` closes that object.
+- `OpenSystem` opens one object and returns the `IWorldStateWriter` its components are written through.
+- `CloseSystem` closes that object.
 
 Reading:
 
@@ -66,16 +66,16 @@ Reading:
 ```csharp
 public interface IWorldStateWriter
 {
-    void BeginComponent(string componentTypeName);
+    void OpenComponent(string componentTypeName);
     void Write(string memberName, NetworkMemberBase networkMember);
-    void EndComponent();
+    void CloseComponent();
 }
 
 public interface IWorldStateReader
 {
-    bool TryBeginComponent(string componentTypeName);
+    bool TryOpenComponent(string componentTypeName);
     bool TryRead(string memberName, NetworkMemberBase networkMember);
-    void EndComponent();
+    void CloseComponent();
 }
 ```
 
@@ -133,4 +133,4 @@ public sealed class JsonWorldStore : IWorldStore
 
 A save writes to a temporary file beside the target and moves it over only when complete, so an interrupted save leaves the previous world in place.
 
-If your store needs an in-memory document to write into before sending it to your target, use `WorldDocument`, the `IWorldDocument`, `IWorldStateWriter` and `IWorldStateReader` implementation that `JsonWorldStore` returns from `BeginSave`.
+If your store needs an in-memory document to write into before sending it to your target, use `WorldDocument`, the `IWorldDocument`, `IWorldStateWriter` and `IWorldStateReader` implementation that `JsonWorldStore` returns from `StartSave`.

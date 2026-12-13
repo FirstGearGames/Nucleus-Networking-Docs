@@ -236,11 +236,11 @@ public event ReconcileAppliedHandler? ReconcileApplied;
 When something on the system overrides a fixed update or registers a simulation callback, the engine replays it after `ReconcileApplied`, so do not replay it a second time. A system nothing simulates is left to you. Replay it on the `Reconcile` step (an `INetworkLoopStepCallback` returning `NetworkLoopSteps.Reconcile`), bracketing every past tick in tick order:
 
 ```csharp
-public void BeginReplayTick(uint tick);
-public void EndReplayTick();
+public void StartReplayTick(uint tick);
+public void StopReplayTick();
 ```
 
-1. For each tick from `rewoundTick + 1` up to the tick before the current one, call `BeginReplayTick(tick)`, re-simulate, then call `EndReplayTick()`. Inside the bracket, `Validate` members write that tick's value, `Predict` members read its client state, and `NetworkLoopManager.SimulationType` reads `Replayed`, so the refusals above apply.
+1. For each tick from `rewoundTick + 1` up to the tick before the current one, call `StartReplayTick(tick)`, re-simulate, then call `StopReplayTick()`. Inside the bracket, `Validate` members write that tick's value, `Predict` members read its client state, and `NetworkLoopManager.SimulationType` reads `Replayed`, so the refusals above apply.
 2. Apply the current tick's values normally.
 
 A write to a predicted member outside the bracket lands on the live value and breaks the next compare with the server's values. Systems held for the reconcile stay held until the `Reconcile` step's callbacks have run.

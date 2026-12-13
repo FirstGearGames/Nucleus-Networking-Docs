@@ -39,7 +39,7 @@ Divide a state bit difference by eight to get bytes.
 
 ## See what sent the bytes, tick by tick
 
-`TransportManager.TrafficStatistics` records what this peer sends and receives on each tick of the last 60 seconds: each component type and how many times it was sent, each of its members, the objects that sent the most, client state, and each message and call type. It is a Pro feature, and it is off until you enable it.
+`TransportManager.TrafficStatistics` records what this peer sends and receives on each tick of the last 60 seconds: each component type and how many times it was sent, each of its members, the objects that sent the most, client state, and each message and call type. It is a Pro feature, and it is off until you start recording.
 
 ```csharp
 using System;
@@ -47,10 +47,10 @@ using System.Collections.Generic;
 using Nucleus.Managers.Transports;
 
 TrafficStatistics trafficStatistics = coreManager.TransportManager.TrafficStatistics;
-trafficStatistics.Enable();
+trafficStatistics.StartRecording();
 
 // ... let the session run, then hold the history still while you read it ...
-trafficStatistics.Disable();
+trafficStatistics.StopRecording();
 
 List<TrafficTick> trafficTicks = new();
 List<TrafficEntry> trafficEntries = new();
@@ -65,7 +65,7 @@ foreach (TrafficTick trafficTick in trafficTicks)
         Console.WriteLine($"Tick {trafficTick.Tick}: {trafficEntry.Kind} {trafficEntry.Type.Name} {trafficEntry.MemberName} sent {trafficEntry.Count} times, {trafficEntry.Bits / 8} bytes");
 }
 
-trafficStatistics.Enable();
+trafficStatistics.StartRecording();
 ```
 
 - `GetTicks` lists each tick that had traffic, oldest first. `TotalBytes` is everything the transports moved that tick, and `NamedBits` is the part the entries name. The rest is the engine's own overhead and resends.

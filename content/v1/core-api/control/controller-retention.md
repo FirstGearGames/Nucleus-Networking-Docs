@@ -38,19 +38,19 @@ It does not check that the returning peer is the same player. Prove that first, 
 ## Three events report a record's lifetime
 
 - `ControllerRetained`: a record opened for a departing connection. Raised only when at least one object was retained.
-- `ControllerRetentionEnded`: a record stopped being redeemable. Carries the token and a `ControllerRetentionEndReason`.
+- `ControllerRetentionStopped`: a record stopped being redeemable. Carries the token and a `ControllerRetentionStopReason`.
 - `ControllerRetentionAdopted`: a record standing after this peer adopted a dead host's world. It only means anything under host migration, which [`NewfarmHostMigration`](../transports/newfarm-host-migration.md) provides and the Steam transport add-on ships for Unity.
 
 ## Only a reclaim returns the objects
 
-`ControllerRetentionEndReason` says why a record ended:
+`ControllerRetentionStopReason` says why a record stopped:
 
 - `Reclaimed` (0): a returning connection redeemed the token and was handed the objects.
 - `Expired` (1): the record outlived `SystemManager.ControllerRetentionSeconds`.
 - `Evicted` (2): the record was the oldest standing when a new one needed room under `SystemManager.MaximumRetainedControllerRecords`.
 - `Emptied` (3): every object in the record left the world or was handed to another controller.
 
-Every reason but `Reclaimed` leaves the objects uncontrolled and unrelated to one another. To act on a record's objects as a set, such as despawning a player's belongings when they don't return, do it in `ControllerRetentionEnded`, before the reason takes effect.
+Every reason but `Reclaimed` leaves the objects uncontrolled and unrelated to one another. To act on a record's objects as a set, such as despawning a player's belongings when they don't return, do it in `ControllerRetentionStopped`, before the reason takes effect.
 
 ## Limit records by time and by count
 

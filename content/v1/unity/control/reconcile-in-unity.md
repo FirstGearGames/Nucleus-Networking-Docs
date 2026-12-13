@@ -181,11 +181,11 @@ protected override void OnReconcile(StepDelta stepDelta)
 
     for (uint tick = _pendingRewoundTick + 1; tick < currentTick; tick++)
     {
-        NetworkSystem.BeginReplayTick(tick);
+        NetworkSystem.StartReplayTick(tick);
 
         // Re-run this tick's step: Predict members already read this tick's client state.
 
-        NetworkSystem.EndReplayTick();
+        NetworkSystem.StopReplayTick();
     }
 
     _pendingRewoundTick = NetworkLoopManager.UnsetTick;
@@ -195,7 +195,7 @@ protected override void OnReconcile(StepDelta stepDelta)
 - `ReconcileApplied` is raised on the `Reconcile` step after the restore, before `OnReconcile` runs.
 - `rewoundTick` is the start tick. The server's value there already includes that tick's client state, so replay from the tick after it.
 - `rewoundTick` is `NetworkLoopManager.UnsetTick` when a server `SendReconcile` arrived without the client state tick it processed. Skip the replay then.
-- Bracket every past tick with `BeginReplayTick` and `EndReplayTick`, in tick order. A write to a predicted member outside the bracket lands on the live value and breaks the next comparison.
+- Bracket every past tick with `StartReplayTick` and `StopReplayTick`, in tick order. A write to a predicted member outside the bracket lands on the live value and breaks the next comparison.
 - A server correction of your client state alone does not raise `ReconcileApplied`. The component raises `OnMembersChanged` with `MemberChangeDirection.Correction` instead.
 
 ## See also
