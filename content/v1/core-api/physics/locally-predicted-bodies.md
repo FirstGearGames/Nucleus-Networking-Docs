@@ -14,11 +14,11 @@ Set `IsLocallyPredicted` on the `PhysicsConvergence` of a body this peer drives.
 |---|---|---|
 | Projection cap | `Settings.MaximumProjectionSeconds` | `PredictionMaximumProjectionSeconds`, larger by default; must cover a full round trip. |
 | Teleport past `Settings.TeleportDistance` | Yes | Never. Any gap closes smoothly. |
-| Correction | Past `Settings.PositionThreshold`, blends at `BlendPerTick` per `ConvergenceBlendMode`. | Only past `Settings.PositionThreshold` or `Settings.RotationThreshold`, closed through the body's motion at `PredictionCorrectionRate`. |
+| Correction | Past `Settings.PositionThreshold`, blends at `BlendPerTick` per `ConvergenceBlendMode`. | Only past `Settings.PositionThreshold` or `Settings.RotationThreshold`, closed through the body's motion at `PredictionCorrectionPerTick`. |
 
-## Tune the correction with PredictionCorrectionRate
+## Tune the correction with PredictionCorrectionPerTick
 
-`PredictionCorrectionRate` (default `0.1f`) is the fraction of the position or rotation gap removed per tick once past threshold. A body that stays inside the thresholds is never nudged. Higher values pull the body back to the server harder and sooner; lower values correct more gently.
+`PredictionCorrectionPerTick` (default `0.1f`) is the fraction of the position or rotation gap removed per tick once past threshold. A body that stays inside the thresholds is never nudged. Higher values pull the body back to the server harder and sooner; lower values correct more gently.
 
 `0` disables correction. Since a predicted body never teleports either, nothing then pulls it back onto the server. Use `0` only to isolate prediction drift while debugging.
 

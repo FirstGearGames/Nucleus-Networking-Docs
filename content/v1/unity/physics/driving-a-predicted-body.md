@@ -45,7 +45,7 @@ protected override void OnEarlyFixedUpdate(StepDelta stepDelta, SimulationContex
 
 ## Tune the correction
 
-A predicted body ignores **Blend Per Tick** and uses **Prediction Correction Rate** (`Convergence.PredictionCorrectionRate`): the fraction of a position or rotation error closed per tick once past the threshold. Higher snaps back harder; lower corrects gently. `0` turns correction off entirely, and the body is then also exempt from teleporting, so a desync never closes. Leave some nonzero rate.
+A predicted body ignores **Blend Per Tick** and uses **Prediction Correction Per Tick** (`Convergence.PredictionCorrectionPerTick`): the fraction of a position or rotation error closed per tick once past the threshold. Higher snaps back harder; lower corrects gently. `0` turns correction off entirely, and the body is then also exempt from teleporting, so a desync never closes. Leave some nonzero rate.
 
 A healthy predicted body corrects rarely: only on a genuine divergence such as a hit, a collision the server resolved differently, or a dropped tick of client state. A good correction looks like a brief nudge that eases back in over a few ticks. If corrections look like a snap, the rate is too high, the threshold is too tight, or the divergence itself is worth chasing.
 

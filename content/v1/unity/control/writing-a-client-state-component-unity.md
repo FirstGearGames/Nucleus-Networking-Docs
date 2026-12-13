@@ -24,7 +24,7 @@ namespace MyGame
         // A member only the server computes from it.
         public readonly NetworkMember<Vector3> Position = new();
 
-        // Runs on the server for each tick of client state it takes. Write the member and decline to keep your own value instead.
+        // Runs on the server for each tick of client state it takes. Write the member and return `Reject` to keep your own value instead.
         public MemberWriteAction ValidateMemberWrite(NetworkMember<Vector2> networkMember, Vector2 proposedValue, Connection writingClientConnection)
         {
             float length = proposedValue.magnitude;
@@ -34,16 +34,16 @@ namespace MyGame
 
             Direction.Value = proposedValue / length;
 
-            return MemberWriteAction.Decline;
+            return MemberWriteAction.Reject;
         }
 
-        // Only the server moves this object, so a client write to the position is declined.
-        public MemberWriteAction ValidateMemberWrite(NetworkMember<Vector3> networkMember, Vector3 proposedValue, Connection writingClientConnection) => MemberWriteAction.Decline;
+        // Only the server moves this object, so a client write to the position is rejected.
+        public MemberWriteAction ValidateMemberWrite(NetworkMember<Vector3> networkMember, Vector3 proposedValue, Connection writingClientConnection) => MemberWriteAction.Reject;
     }
 }
 ```
 
-The validator runs on the server once per `Predict` member for every client tick it takes. Return `Accept` to take the value, `Decline` to keep what the member holds, or write the member and return `Decline` to keep your own value, as the direction clamp does. A validator that throws declines.
+The validator runs on the server once per `Predict` member for every client tick it takes. Return `Accept` to take the value, `Reject` to keep what the member holds, or write the member and return `Reject` to keep your own value, as the direction clamp does. A validator that throws rejects.
 
 ## Read the device in Update, write it on the tick
 

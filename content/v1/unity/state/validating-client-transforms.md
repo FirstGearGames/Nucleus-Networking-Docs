@@ -2,7 +2,7 @@
 title: "Validating a client-authoritative NetworkTransform"
 ---
 
-A client that controls a `NetworkTransform` moves its own object, and the server takes each position it sends. To stop a modified client teleporting or moving faster than your game allows, have the server judge every position against your own game state and decline the ones that cheat. The rules every validator follows are on [Judging and arbitrating client writes](../../core-api/state/validating-client-writes.md).
+A client that controls a `NetworkTransform` moves its own object, and the server takes each position it sends. To stop a modified client teleporting or moving faster than your game allows, have the server judge every position against your own game state and reject the ones that cheat. The rules every validator follows are on [Judging and arbitrating client writes](../../core-api/state/validating-client-writes.md).
 
 ## Judge each position on the server
 
@@ -27,7 +27,7 @@ A client that controls a `NetworkTransform` moves its own object, and the server
             // Two ticks of movement per write, so a write that arrives a tick late is not refused.
             float maximumStep = (IsBoosted ? BoostedSpeed : WalkSpeed) * 2f / CoreManager.NetworkLoopManager.TickRate;
 
-            return Vector3.Distance(networkMember.Value, proposedValue) <= maximumStep ? MemberWriteAction.Accept : MemberWriteAction.Decline;
+            return Vector3.Distance(networkMember.Value, proposedValue) <= maximumStep ? MemberWriteAction.Accept : MemberWriteAction.Reject;
         }
     }
     ```
@@ -57,9 +57,9 @@ The host's copy of the player stays where it was, and nothing reaches other play
 
 The position is measured in the transform's **Transform Space**. For a player with no parent, that is the world position.
 
-## The client is put back after a decline
+## The client is put back after a rejection
 
-When the server declines a position, the `NetworkTransform` moves the client's player back to the position the server kept, and the client carries on moving from there. You write nothing for this.
+When the server rejects a position, the `NetworkTransform` moves the client's player back to the position the server kept, and the client carries on moving from there. You write nothing for this.
 
 ## Leave room for honest movement
 

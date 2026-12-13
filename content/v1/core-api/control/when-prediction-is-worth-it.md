@@ -33,7 +33,7 @@ Most objects need none of this. From cheapest:
 | Members | client state `PredictionRole.Predict`, result replicated, written by the server | client state `PredictionRole.Predict`, result `PredictionRole.Validate` | result replicated, written by the controller |
 | Who runs the simulation | the server | the controller and the server | the controller |
 | The controller sees its input | a round trip late | at once | at once |
-| A result the server disagrees with | cannot happen: the client sends only client state | reconciled to the server's result | declined by your validator and put back |
+| A result the server disagrees with | cannot happen: the client sends only client state | reconciled to the server's result | rejected by your validator and put back |
 | Server cost | runs the simulation | runs the simulation | runs your validator only |
 
 The Unity demo SimulationStyles runs all three side by side from the same keys, with a key that cheats.

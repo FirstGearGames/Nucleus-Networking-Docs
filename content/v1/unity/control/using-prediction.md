@@ -212,12 +212,12 @@ public partial class JumperComponent : NetworkComponent, IMemberWriteValidator<V
 
         networkMember.Value = clampedValue;
 
-        return MemberWriteAction.Decline;
+        return MemberWriteAction.Reject;
     }
 }
 ```
 
-Writing the member and returning `Decline` keeps your corrected value. The server simulates with it, its result differs from the client's, and the client is corrected. You never need to validate `Validate` members: the server works out its own results and never uses the client's.
+Writing the member and returning `Reject` keeps your corrected value. The server simulates with it, its result differs from the client's, and the client is corrected. You never need to validate `Validate` members: the server works out its own results and never uses the client's.
 
 Finally, change health on the server only. In the demo the server drains health while the jumper stands in a red zone, which causes the intentional desyncs described at the top:
 

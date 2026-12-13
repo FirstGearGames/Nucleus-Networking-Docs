@@ -29,7 +29,7 @@ Call `Step` once per physics step for each proxy body, before your engine simula
 | `PositionThreshold` | `0.1` | Positional divergence in metres past which the body blends back toward the target. |
 | `RotationThreshold` | `5` | Rotational divergence in degrees past which the body blends back toward the target. |
 | `BlendPerTick` | `0.1` | Fraction of the remaining gap closed per tick while over threshold, from 0 (never) to 1 (onto the target in one tick). |
-| `ResidualCloseRate` | `0.5` | How quickly, per second, an offset under `PositionThreshold` closes on a slow body, through its motion. Zero leaves the offset in place. |
+| `ResidualClosePerSecond` | `0.5` | How quickly, per second, an offset under `PositionThreshold` closes on a slow body, through its motion. Zero leaves the offset in place. |
 | `ResidualCloseMaximumSpeed` | `0.5` | Body speed in metres per second above which an offset under threshold is left alone, so a bumped or moving body is not pulled against its motion. |
 | `TeleportDistance` | `4` | Positional divergence in metres past which the whole pose snaps onto the target. Zero disables the teleport. |
 | `MaximumProjectionSeconds` | `0.2` | Cap, in seconds, on how far a stale snapshot is projected before the blend takes over. |
@@ -40,7 +40,7 @@ Each step, `Step` measures the divergence and responds in one of three ways:
 
 - **Over `TeleportDistance`:** position and rotation snap onto the target, and `HasTeleportedThisStep` is set. A locally predicted body never teleports.
 - **Over a threshold:** position and rotation blend toward the target at `BlendPerTick`, per `BlendMode`.
-- **Under threshold:** position is left alone, except that a body slower than `ResidualCloseMaximumSpeed` closes the offset through its motion at `ResidualCloseRate`.
+- **Under threshold:** position is left alone, except that a body slower than `ResidualCloseMaximumSpeed` closes the offset through its motion at `ResidualClosePerSecond`.
 
 ## Choose how a divergence closes with ConvergenceBlendMode
 
@@ -61,4 +61,4 @@ By default `Step` projects the snapshot along a plain ballistic path. Set `Targe
 
 ## Predicted bodies use their own settings
 
-`IsLocallyPredicted`, `PredictionMaximumProjectionSeconds` and `PredictionCorrectionRate` apply only to a body this peer drives with its own client state. See [Locally predicted bodies](./locally-predicted-bodies.md).
+`IsLocallyPredicted`, `PredictionMaximumProjectionSeconds` and `PredictionCorrectionPerTick` apply only to a body this peer drives with its own client state. See [Locally predicted bodies](./locally-predicted-bodies.md).

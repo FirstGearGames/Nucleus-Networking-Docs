@@ -27,7 +27,7 @@ public sealed class Stunned : MachineState
     public Stunned()
     {
         TickLimit = 30;
-        ExpiredStateIndex = 0;
+        StateIndexAfterTickLimit = 0;
     }
 
     public override bool CanEnter(StateMachine stateMachine, byte previousStateIndex) => previousStateIndex != 2;
@@ -45,7 +45,7 @@ A state has two kinds of callback:
 
 The default state's `OnEnter` does not run when the machine starts; its `OnEnterRender` does, on the first frame.
 
-`MachineState.TickLimit` ends a state after that many ticks by moving to `ExpiredStateIndex`. Any other rule goes in `TrySelectTransition`.
+`MachineState.TickLimit` ends a state after that many ticks by moving to `StateIndexAfterTickLimit`. Any other rule goes in `TrySelectTransition`.
 
 ## Ask for a state
 

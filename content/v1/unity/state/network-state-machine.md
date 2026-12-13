@@ -44,7 +44,7 @@ public class StunnedState : MachineStateBehaviour
 }
 ```
 
-Every `MachineStateBehaviour` has **Tick Limit**, which ends the state after that many ticks, and **Expired State**, the state it moves to then (empty for the default). Logic callbacks run inside the tick; render callbacks run once a frame and never during a replay. The machine only calls render callbacks when one of its states overrides one.
+Every `MachineStateBehaviour` has **Tick Limit**, which ends the state after that many ticks, and **State After Tick Limit**, the state it moves to then (empty for the default). Logic callbacks run inside the tick; render callbacks run once a frame and never during a replay. The machine only calls render callbacks when one of its states overrides one.
 
 ## Ask for a state
 

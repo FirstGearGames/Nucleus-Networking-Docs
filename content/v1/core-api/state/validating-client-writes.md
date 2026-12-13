@@ -2,7 +2,7 @@
 title: "Judging and arbitrating client writes"
 ---
 
-## Decline a value with IMemberWriteValidator
+## Reject a value with IMemberWriteValidator
 
 Control, and in Pro `MemberWriteAccess`, decides whether a client may write a member at all. To judge the value itself, implement `IMemberWriteValidator<T0>` on the `NetworkComponent` that owns the member and return a `MemberWriteAction` from `ValidateMemberWrite`:
 
@@ -14,12 +14,12 @@ public partial class SwitchBankComponent : NetworkComponent, IMemberWriteValidat
     public readonly NetworkMember<uint> ActiveSwitchIndex = new();
 
     public MemberWriteAction ValidateMemberWrite(NetworkMember<uint> networkMember, uint proposedValue, Connection writingClientConnection) =>
-        proposedValue < SwitchCount ? MemberWriteAction.Accept : MemberWriteAction.Decline;
+        proposedValue < SwitchCount ? MemberWriteAction.Accept : MemberWriteAction.Reject;
 }
 ```
 
 - `MemberWriteAction.Accept` (the zero value): the value lands as if there were no validator.
-- `MemberWriteAction.Decline`: the member keeps the value it holds.
+- `MemberWriteAction.Reject`: the member keeps the value it holds.
 
 Inside the call, `networkMember.Value` is still the current value, so you can compare it with `proposedValue`.
 
@@ -61,26 +61,26 @@ public class PlayerTransform : NetworkTransform
 }
 ```
 
-`PlayerMovementRules` implements `IMemberWriteValidator<System.Numerics.Vector3>` and declines any step longer than the speed your server code allows the player right now, such as a faster speed while the server sees it on a speed pad. [Validating a client-authoritative NetworkTransform](../../unity/state/validating-client-transforms.md) builds it step by step.
+`PlayerMovementRules` implements `IMemberWriteValidator<System.Numerics.Vector3>` and rejects any step longer than the speed your server code allows the player right now, such as a faster speed while the server sees it on a speed pad. [Validating a client-authoritative NetworkTransform](../../unity/state/validating-client-transforms.md) builds it step by step.
 
 ## Judge references and collections the same way
 
 Reference and collection members have a `WriteValidator` field too, filled and assigned by the same rules.
 
 - `NetworkSystemMember` and `NetworkConnectionMember` take an `IReferenceWriteValidator<NetworkSystem>` or an `IReferenceWriteValidator<Connection>`. Its `ValidateReferenceWrite(NetworkReferenceMember<T0> networkMember, T0 proposedTarget, uint proposedTargetId, Connection writingClientConnection)` receives the target the client named. `proposedTarget` is `null` when the client cleared the reference, which `proposedTargetId` shows as 0, or when it named something the server does not hold.
-- A collection member takes an `ICollectionWriteValidator<T0, T1>`, where `T0` is the member type and `T1` the collection the proposed contents arrive in, for example `ICollectionWriteValidator<NetworkListMember<int>, List<int>>`, or `ArraySegment<T0>` for a `NetworkArrayMember<T0>`. Its `ValidateCollectionWrite(T0 networkMember, T1 proposedValues, Connection writingClientConnection)` is asked once per write with the whole proposed contents, while the member still holds its current contents. Read `proposedValues` during the call only, and do not change it. A decline refuses the whole write.
+- A collection member takes an `ICollectionWriteValidator<T0, T1>`, where `T0` is the member type and `T1` the collection the proposed contents arrive in, for example `ICollectionWriteValidator<NetworkListMember<int>, List<int>>`, or `ArraySegment<T0>` for a `NetworkArrayMember<T0>`. Its `ValidateCollectionWrite(T0 networkMember, T1 proposedValues, Connection writingClientConnection)` is asked once per write with the whole proposed contents, while the member still holds its current contents. Read `proposedValues` during the call only, and do not change it. A rejection refuses the whole write.
 
 ## Only the server validates
 
-Every validator runs only on the server, only for a client's write, and never for the server's own writes. A validator that throws declines the write, and the exception is logged.
+Every validator runs only on the server, only for a client's write, and never for the server's own writes. A validator that throws rejects the write, and the exception is logged.
 
-## A declined value is never relayed
+## A rejected value is never relayed
 
-Nothing else the client sent is undone. The declined value is not sent to other observers.
+Nothing else the client sent is undone. The rejected value is not sent to other observers.
 
 The server sends the client that wrote it the server's value, and the member on that client returns to it. A client writing a system it does not control first keeps showing its own value until the answer has had time to arrive (see [Letting clients set members](./state-write-access.md)).
 
-Declining is not a violation and does not count against the client. Use violations only for something a client should never have been able to send.
+Rejecting is not a violation and does not count against the client. Use violations only for something a client should never have been able to send.
 
 ## The first write wins
 

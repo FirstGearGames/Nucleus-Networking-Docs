@@ -16,7 +16,7 @@ A `UnityPhysicsManager` is always present, so a missing manager is never the cau
 - **Blend Mode is Position on a body in contact.** On a body resting in a stack or on the ground, `ConvergenceBlendMode.Position` fights the contacts and shows as jitter. Set **Blend Mode** to `ConvergenceBlendMode.Velocity`, which corrects through the body's own motion.
 - **Residual Close Maximum Speed is too low.** A moving body stays above it, so its small error is never closed and shows as a small, persistent trail. Raise it above the body's ordinary travel speed.
 
-The small-error close (**Residual Close Rate**) pauses above **Residual Close Maximum Speed** on purpose, so it never fights a body that was just bumped. It resumes once the body slows down.
+The small-error close (**Residual Close Per Second**) pauses above **Residual Close Maximum Speed** on purpose, so it never fights a body that was just bumped. It resumes once the body slows down.
 
 ## A body snaps
 

@@ -41,7 +41,7 @@ To give a part its own settings, put a separate `NetworkTransform` directly on t
 
 ## Judge a client's position on the server
 
-A client that controls the object writes its position, and the server takes it. To decline a teleport or a speed hack, subclass `NetworkTransform`, override `OnServerStarted`, and assign a validator to the position member's `WriteValidator` field there. `OnServerStarted` runs each time the server sets the object up, with the transform's members ready. See [Validating a client-authoritative NetworkTransform](./validating-client-transforms.md).
+A client that controls the object writes its position, and the server takes it. To reject a teleport or a speed hack, subclass `NetworkTransform`, override `OnServerStarted`, and assign a validator to the position member's `WriteValidator` field there. `OnServerStarted` runs each time the server sets the object up, with the transform's members ready. See [Validating a client-authoritative NetworkTransform](./validating-client-transforms.md).
 
 ## Use NetworkRigidbody for a simulated body
 

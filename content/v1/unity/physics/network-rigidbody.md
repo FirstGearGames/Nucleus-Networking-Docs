@@ -26,9 +26,9 @@ A proxy is a body this peer only follows. A predicted body is one whose `Converg
 | **Position Threshold** (metres) | The position error past which the body blends back toward where it should be. Below it, the body keeps its small offset unless the residual fields close it. Applies to proxies and predicted bodies. |
 | **Rotation Threshold** (degrees) | The rotation error past which the body blends back. Applies to proxies and predicted bodies. |
 | **Blend Per Tick** | The fraction of the remaining gap a proxy closes per tick while over a threshold. A predicted body ignores it. |
-| **Prediction Correction Rate** (default `0.1`) | The fraction of the gap a predicted body closes per tick once past Position Threshold. Higher snaps back harder and sooner; lower lets the prediction ride looser. |
+| **Prediction Correction Per Tick** (default `0.1`) | The fraction of the gap a predicted body closes per tick once past Position Threshold. Higher snaps back harder and sooner; lower lets the prediction ride looser. |
 | **Blend Mode** | `ConvergenceBlendMode.Position` moves the body straight toward where it should be, so a correction into geometry can briefly push it in before it is pushed back out. `ConvergenceBlendMode.Velocity` corrects through the body's own motion, so contacts, stacks and other bodies are never disrupted. The two look the same in open space. |
-| **Residual Close Rate** (per second) | How quickly an error below Position Threshold is closed. Higher closes a slow body's drift faster, lower is gentler at first contact, and `0` leaves the offset in place. |
+| **Residual Close Per Second** | How quickly an error below Position Threshold is closed. Higher closes a slow body's drift faster, lower is gentler at first contact, and `0` leaves the offset in place. |
 | **Residual Close Maximum Speed** | The body speed above which a small error is left alone, so the close never fights a fresh contact. |
 | **Teleport Distance** (metres) | Proxies only. The error past which the whole pose snaps onto the target instead of gliding; the smoothed visual jumps too. `0` disables it. A predicted body never teleports. |
 | **Maximum Projection Time** (seconds) | Proxies only. How far a proxy may lead its last received state. |

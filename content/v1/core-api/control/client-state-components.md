@@ -31,7 +31,7 @@ public partial class MoverComponent : NetworkComponent, IMemberWriteValidator<Ve
 
     private const float Speed = 5f;
 
-    // Server: once per Predict member per client tick taken. Write the member and decline to keep your own value.
+    // Server: once per Predict member per client tick taken. Write the member and return `Reject` to keep your own value.
     public MemberWriteAction ValidateMemberWrite(NetworkMember<Vector2> networkMember, Vector2 proposedValue, Connection writingClientConnection)
     {
         if (proposedValue.LengthSquared() <= 1f)
@@ -39,7 +39,7 @@ public partial class MoverComponent : NetworkComponent, IMemberWriteValidator<Ve
 
         MoveDirection.Value = Vector2.Normalize(proposedValue);
 
-        return MemberWriteAction.Decline;
+        return MemberWriteAction.Reject;
     }
 
     protected override void OnEarlyFixedUpdate(StepDelta stepDelta, SimulationContext simulationContext)
@@ -74,7 +74,7 @@ public partial class MoverComponent : NetworkComponent, IMemberWriteValidator<Ve
 
 A pure client sends its Predict members to the server, stamped with its tick. A lost tick of client state never breaks the ticks after it.
 
-A host playing its own object writes the members in the same process, so nothing travels upstream. Each tick it still puts their values to the same validator a remote controller faces, and a declined value is reported to it as a correction.
+A host playing its own object writes the members in the same process, so nothing travels upstream. Each tick it still puts their values to the same validator a remote controller faces, and a rejected value is reported to it as a correction.
 
 ## Validate client state on the server
 
@@ -85,9 +85,9 @@ MemberWriteAction ValidateMemberWrite(NetworkMember<T0> networkMember, T0 propos
 ```
 
 - `MemberWriteAction.Accept` takes the client's value.
-- `MemberWriteAction.Decline` keeps what the member already holds.
-- To clamp rather than refuse, write the member inside the call and decline. The server keeps your value, simulates with it and forwards it.
-- A validator that throws declines.
+- `MemberWriteAction.Reject` keeps what the member already holds.
+- To clamp rather than refuse, write the member inside the call and return `Reject`. The server keeps your value, simulates with it and forwards it.
+- A validator that throws rejects.
 
 Several members of one type share one implementation, so compare the `networkMember` argument against your fields when they need different rules. The same interface judges a client's writes to ordinary members; see [Validating client writes](../state/validating-client-writes.md).
 
