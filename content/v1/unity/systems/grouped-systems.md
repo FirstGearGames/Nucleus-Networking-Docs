@@ -12,10 +12,10 @@ All systems on one marker share one `GroupId`, and a receiver hosts them all on 
 
 ## Require a second system from a second script
 
-Each script on the object declares its own need with `NetworkSystemObjectPool.RequireSystem` in its own `Awake`. `NetworkAnimator`, for example, does this:
+Each script on the object declares its own need with `NetworkSystemObjectPool.DeclareSystem` in its own `Awake`. `NetworkAnimator`, for example, does this:
 
 ```csharp
-NetworkSystemObjectPool.RequireSystem<NetworkSystem, UnityAnimatorComponent>(this, OnSystemAcquired, OnSystemReleased);
+NetworkSystemObjectPool.DeclareSystem<NetworkSystem, UnityAnimatorComponent>(this, OnSystemAcquired, OnSystemReleased);
 ```
 
 Each requirement is served once, from a system the marker already links or from a fresh rent, whether the script's `Awake` runs before or after that system links. You never retry or guard against a double rent.
@@ -46,7 +46,7 @@ void OnSystemsLinked(NetworkSystemObject networkSystemObject)
 }
 ```
 
-[NetworkSystemObject component](./network-system-object.md) lists `Systems`, `LinkedSystemCount`, `System` and the other events.
+[NetworkSystemObject component](./network-system-object.md) lists `Systems`, `LinkedSystemCount`, `FirstSystem` and the other events.
 
 ## Despawn one system or all of them
 

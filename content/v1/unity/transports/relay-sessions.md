@@ -1,21 +1,23 @@
 ---
 title: "Testing host migration on one machine"
-components: "LoopbackRelayNetworkTransport, LoopbackRelayHostMigration"
+components: "LoopbackRelayTransport, LoopbackRelayHostMigration"
 ---
 
-`LoopbackRelayNetworkTransport` and `LoopbackRelayHostMigration` let you test host migration with two editors on one machine, with nothing to install or launch. They are for testing only. A shipped game uses the Steam transport instead.
+`LoopbackRelayTransport` and `LoopbackRelayHostMigration` let you test host migration with two editors on one machine, with nothing to install or launch. They are for testing only. A shipped game uses the Steam transport instead.
 
 ## The main editor runs the relay
 
 While the scene plays, the main editor runs a relay inside its own process, on the loopback address. A second editor, either a ParrelSync clone or a Multiplayer Play Mode player, runs no relay and uses the main editor's.
 
-`LoopbackRelayNetworkTransport`:
+`LoopbackRelayTransport`:
 
 | Field | Default | Purpose |
 |---|---|---|
 | Relay Hosting Enabled | on | Runs the relay in the main editor while the scene plays. |
 | Relay Port | `47779` | TCP port the relay listens on. Every editor sharing the relay uses the same port. |
 | Room Id | `1` | Room a client start joins without host migration. Joining by session id ignores it. |
+
+From code, `RoomId` reads and sets the room a client start joins, and `HostedRoomId` reads the room this peer hosts, or `LoopbackRelaySockets.UnsetRoomId` while it hosts none.
 
 `LoopbackRelayHostMigration`, on the same GameObject:
 
@@ -35,12 +37,12 @@ If the relay's port is already taken, for example by another project playing the
 
 ## Test a handover with two editors
 
-1. Add `LoopbackRelayNetworkTransport` and `LoopbackRelayHostMigration` to the `UnityCoreManager`'s GameObject, and leave **Automatic Start Mode** on the `UnityTransportManager` at `None`. The session calls start the server and client themselves.
+1. Add `LoopbackRelayTransport` and `LoopbackRelayHostMigration` to the `UnityCoreManager`'s GameObject, and leave **Automatic Start Mode** on the `UnityTransportManager` at `None`. The session calls start the server and client themselves.
 2. Having `LoopbackRelayHostMigration` there is what turns host migration on. It also sets `ClientManager.DisconnectResetMode` to `RetainReceivedWorld`, so a client keeps its world when the host drops. See [Keeping the world across a disconnect](../../core-api/core/retaining-the-world-across-a-disconnect.md).
 3. Write a script that hosts in the main editor and joins in the clone, as below. Call `EnsureAddedAsync()` on the `UnityTransportManager` first, because the session calls refuse until the transport is added.
 4. Open the scene in a ParrelSync clone. See [Test with two editors](../../start-here/testing-with-two-editors.md).
 5. Press Play in the main editor first, so the relay is running, then in the clone.
-6. Hand the session over by calling `TrySurrenderHostingSession()` on the host. Once the clone hosts, stopping play in it tests a lost host. Stopping play in the main editor ends the session for everybody instead, because it runs the relay.
+6. Hand the session over by calling `TrySurrenderHosting()` on the host. Once the clone hosts, stopping play in it tests a lost host. Stopping play in the main editor ends the session for everybody instead, because it runs the relay.
 
 When the handover works, the clone hosts the session with every object it was receiving from the main editor.
 
@@ -48,11 +50,11 @@ When the handover works, the clone hosts the session with every object it was re
 await unityTransportManager.EnsureAddedAsync();
 
 // In the main editor:
-bool isHosting = await loopbackRelayHostMigration.StartHostingSessionAsync();
+bool isHosting = await loopbackRelayHostMigration.StartHostingAsync();
 ulong sessionId = loopbackRelayHostMigration.SessionId;
 
 // In the clone, with the session id the main editor handed over:
-bool isJoined = await loopbackRelayHostMigration.JoinSessionAsync(sessionId);
+bool isJoined = await loopbackRelayHostMigration.JoinAsync(sessionId);
 ```
 
 Pass the session id to the clone however suits the test, such as a file both editors read. In a game it travels through your own invite channel, such as a lobby or a friend list.
@@ -67,11 +69,11 @@ A room closes with the peer that opened it, so the room changes at every handove
 
 ## Join a room directly without host migration
 
-Without a `LoopbackRelayHostMigration`, the relay works by room: start the server through the `UnityTransportManager`, and start clients to join the room in **Room Id**. In a Free build the component is there but `StartHostingSessionAsync`, `JoinSessionAsync` and `TrySurrenderHostingSession` refuse with a logged error, and `SessionId` reads `UnsetSessionId` (`0`).
+Without a `LoopbackRelayHostMigration`, the relay works by room: start the server through the `UnityTransportManager`, and start clients to join the room in **Room Id**. In a Free build the component is there but `StartHostingAsync`, `JoinAsync` and `TrySurrenderHosting` refuse with a logged error, and `SessionId` reads `UnsetSessionId` (`0`).
 
 ## Ship on the Steam transport
 
-The loopback relay never leaves this machine, so a shipped game needs a transport its players can reach. The Steam transport add-on, `SteamTransport`, reaches players by Steam ID or IP address. Put a `SteamHostMigration` beside it, which has the same `StartHostingSessionAsync`, `JoinSessionAsync`, `SessionId` and `TrySurrenderHostingSession`. Both compile when Steamworks.NET is installed. Like every host migration component it registers with the public directory by default, and you can point it at your own.
+The loopback relay never leaves this machine, so a shipped game needs a transport its players can reach. The Steam transport add-on, `SteamTransport`, reaches players by Steam ID or IP address. Put a `SteamHostMigration` beside it, which has the same `StartHostingAsync`, `JoinAsync`, `SessionId` and `TrySurrenderHosting`. Both compile when Steamworks.NET is installed. Like every host migration component it registers with the public directory by default, and you can point it at your own.
 
 ## Carry sessions over another service
 

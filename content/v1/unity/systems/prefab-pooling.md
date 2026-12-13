@@ -24,7 +24,7 @@ The assignment works before or after the integration starts, and lasts until you
 
 A reused instance does not run `Awake` again. What carries over between lives:
 
-- Its `NetworkSystemObject` keeps its `SystemLinked` and `SystemUnlinked` subscriptions and the `RequireSystem` declarations its scripts made. They clear only when the GameObject is destroyed, so the next life is served without declaring anything again.
+- Its `NetworkSystemObject` keeps its `SystemLinked` and `SystemUnlinked` subscriptions and the `DeclareSystem` declarations its scripts made. They clear only when the GameObject is destroyed, so the next life is served without declaring anything again.
 - The `NetworkSystem` does not carry over. It despawns with the old life, and so do the remote-call handlers registered on it. Register them again against the next system through `SystemLinked`.
 
 Reset per-life state in `SystemLinked` and `SystemUnlinked`, or in `OnSystemLinked` and `OnSystemUnlinked` on a `NucleusBehaviour`.
@@ -39,5 +39,5 @@ GameObject Rent(GameObject prefabGameObject, ushort prefabBundleId, ushort prefa
 void Return(GameObject pooledGameObject, ushort prefabBundleId, ushort prefabLocalId);
 ```
 
-- `prefabBundleId` and `prefabLocalId` are the prefab's identity, the same values a `NetworkSystemObject` exposes as `PrefabBundleId` and `PrefabId`. Key your pool on them: instances of different prefabs are never interchangeable.
+- `prefabBundleId` and `prefabLocalId` are the prefab's identity, the same values a `NetworkSystemObject` exposes as `PrefabBundleId` and `PrefabLocalId`. Key your pool on them: instances of different prefabs are never interchangeable.
 - `Rent` must apply `position`, `rotation` and `scale` before the instance runs any of its own code, so a script reading its transform in `Awake` or `OnEnable` sees the spawn pose rather than the prefab's.

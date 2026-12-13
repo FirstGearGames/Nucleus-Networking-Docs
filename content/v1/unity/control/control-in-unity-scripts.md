@@ -48,7 +48,7 @@ A script on **Project Default** gets a system of its own instead when it names i
 
 To use the components another script already holds instead, set **System** to **Script** and drag that script, such as the turret's `NetworkTransform`, into **System Source**. The chosen system must carry `TComponent0`, or the behaviour links nothing and logs an error.
 
-To choose in code, call `TrySetSystemAttachment(SystemAttachment.Script, script)`, or pass another `SystemAttachment` with no script. Call it on the prefab or before the object is activated: the first system is built from every script's choice as the first script wakes, so a call from your script's own `Awake` can come too late. It returns `false` and logs an error for a script on another object, a destroyed script, and a source that leads back to the behaviour. **First** chosen after the first system has started adds nothing to it. Every peer must make the same choice, because **Self** and **First** change the object's systems.
+To choose in code, call `TrySetSystemLink(SystemLink.Script, script)`, or pass another `SystemLink` with no script. Call it on the prefab or before the object is activated: the first system is built from every script's choice as the first script wakes, so a call from your script's own `Awake` can come too late. It returns `false` and logs an error for a script on another object, a destroyed script, and a source that leads back to the behaviour. **First** chosen after the first system has started adds nothing to it. Every peer must make the same choice, because **Self** and **First** change the object's systems.
 
 ## Set the project default
 

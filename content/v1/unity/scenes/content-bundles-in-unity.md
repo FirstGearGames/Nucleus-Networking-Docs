@@ -29,7 +29,7 @@ The main assembly is bundle `0` without the attribute. A named assembly that is 
 
 In the Nucleus window (**Tools > Nucleus**), select the **Build** tab, then:
 
-1. Click **Rebuild** next to **Rebuild Network Prefab Collection**. It groups every prefab carrying a `NetworkSystemObject` by its asset bundle, and stamps each prefab's `PrefabId` and its shard's `PrefabBundleId`. Ids are kept across rebuilds, so a bundle built before a change still resolves on a client built after it.
+1. Click **Rebuild** next to **Rebuild Network Prefab Collection**. It groups every prefab carrying a `NetworkSystemObject` by its asset bundle, and stamps each prefab's `PrefabLocalId` and its shard's `PrefabBundleId`. Ids are kept across rebuilds, so a bundle built before a change still resolves on a client built after it.
 2. Click **Build** next to **Build Content Bundles**. It rebuilds the collections, builds every asset bundle into `Assets/StreamingAssets`, and fills in the `NetworkBundleManifest` from what it built.
 
 If the project has no `NetworkBundleManifest`, the build creates one and reports where. If it finds more than one, it changes none of them and warns, so keep exactly one.
@@ -58,4 +58,4 @@ Use the override when a prefab needs a different bundle than the one that ships 
 - **Override Required Bundle**: turns the override on. When off, the required bundle is the prefab's own `PrefabBundleId`.
 - **Required Bundle Id**: the bundle a client must hold before the object spawns for it. Shown only while the override is on.
 
-`NetworkSystemObject.RequiredBundleId` returns the override when it is on, otherwise `PrefabBundleId`. The prefab's identity, `PrefabBundleId` paired with `PrefabId`, does not change.
+`NetworkSystemObject.RequiredBundleId` returns the override when it is on, otherwise `PrefabBundleId`. The prefab's identity, `PrefabBundleId` paired with `PrefabLocalId`, does not change.

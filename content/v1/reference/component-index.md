@@ -73,7 +73,7 @@ title: "Component Index"
 | --- | --- |
 | `NetworkTransport` | Base for an Inspector-configurable transport component. |
 | `SynapseTransport` | Inspector-configurable component for the Synapse UDP transport: port, remote host, and timeouts. |
-| `LoopbackRelayNetworkTransport` | Inspector-configurable component for the loopback relay, which the main editor runs so host migration can be tested on one machine. |
+| `LoopbackRelayTransport` | Inspector-configurable component for the loopback relay, which the main editor runs so host migration can be tested on one machine. |
 | `NetworkHostMigration` | Base for host migration beside a transport: registers the session with a newfarm directory so it survives losing its host (Pro). |
 | `LoopbackRelayHostMigration` | Host migration over the loopback relay, for testing a handover between editors on one machine. |
 

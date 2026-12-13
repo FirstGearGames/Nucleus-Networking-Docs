@@ -4,12 +4,12 @@ title: "Spawning and despawning objects"
 
 > **Driving the core API directly?** See [Starting and stopping systems](../../core-api/systems/spawning-systems.md).
 
-## Declare what an object needs with RequireSystem
+## Declare what an object needs with DeclareSystem
 
-From a component on a networked object, call `NetworkSystemObjectPool.RequireSystem<TSystem, TComponent0...>` once. It hands you the system as soon as one exists: at once if the object already holds a matching system, rented on the spot if this peer creates it, or when it arrives from the server. It also waits while the transport is still starting.
+From a component on a networked object, call `NetworkSystemObjectPool.DeclareSystem<TSystem, TComponent0...>` once. It hands you the system as soon as one exists: at once if the object already holds a matching system, rented on the spot if this peer creates it, or when it arrives from the server. It also waits while the transport is still starting.
 
 ```csharp
-NetworkSystemObjectPool.RequireSystem<NetworkSystem, ColorPulseComponent>(
+NetworkSystemObjectPool.DeclareSystem<NetworkSystem, ColorPulseComponent>(
     this,
     OnSystemAcquired,
     OnSystemReleased,
@@ -48,12 +48,12 @@ It returns `true` once a system is linked to the object, and `false` on an error
 - The rent finds the `NetworkSystemObject` on the context component or one of its parents.
 - A second rent against the same marker gives a second system. The two share one `GroupId`, so a receiver hosts both on one GameObject; see [Several systems on one object](./grouped-systems.md).
 - On a receiving client, a rent in a freshly instantiated prefab's `Awake` must ask for the same `TSystem` and component types the server spawned, or it logs an error and returns `false`.
-- `TryRent` and `RequireSystem` take up to 31 component types (`TComponent0` through `TComponent30`), or none for a system that carries only a spawn payload.
-- When the number of components comes from data, both take a count: `TryRent<TSystem, TComponent0>(this, componentCount, out networkSystem)` and `RequireSystem<TSystem, TComponent0>(this, componentCount, onAcquired)` give one system carrying `TComponent0` that many times. A system matches only when it holds exactly that many, all of that type. Reach each with `NetworkSystem.TryGetComponent(componentId, out component)`. This is how `NetworkTransform` puts every part it lists on one system.
+- `TryRent` and `DeclareSystem` take up to 31 component types (`TComponent0` through `TComponent30`), or none for a system that carries only a spawn payload.
+- When the number of components comes from data, both take a count: `TryRent<TSystem, TComponent0>(this, componentCount, out networkSystem)` and `DeclareSystem<TSystem, TComponent0>(this, componentCount, onAcquired)` give one system carrying `TComponent0` that many times. A system matches only when it holds exactly that many, all of that type. Reach each with `NetworkSystem.TryGetComponent(componentId, out component)`. This is how `NetworkTransform` puts every part it lists on one system.
 
 ## A scene object needs no separate spawn call
 
-An object already in a loaded scene is resolved by the same `TryRent` or `RequireSystem` call that spawns a dynamic prefab. It is built locally and bound once the server's spawn arrives.
+An object already in a loaded scene is resolved by the same `TryRent` or `DeclareSystem` call that spawns a dynamic prefab. It is built locally and bound once the server's spawn arrives.
 
 ## Despawn on the server
 
@@ -78,6 +78,6 @@ A body whose position its controller drives, such as a `NetworkRigidbody` anothe
 
 Data an object needs only when it arrives, such as a random seed or a loot table, goes in a spawn payload rather than a member. Pick a payload type from **Payload** in the marker's **Spawn Payload** section, or declare one from code with `NetworkSystem.SetSpawnPayload`. [Starting and stopping systems](../../core-api/systems/spawning-systems.md) explains how payloads work and who may declare them.
 
-An object that needs only a payload can require a system with no components: `NetworkSystemObjectPool.RequireSystem<NetworkSystem>(this, OnSystemAcquired)`.
+An object that needs only a payload can require a system with no components: `NetworkSystemObjectPool.DeclareSystem<NetworkSystem>(this, OnSystemAcquired)`.
 
 On a client, a scene object is bound after it has already linked. Read its payload in the payload's own `ReadSpawnPayload`, or from `SystemManager.SystemStarted` or a system watch, not in `OnSystemLinked`.

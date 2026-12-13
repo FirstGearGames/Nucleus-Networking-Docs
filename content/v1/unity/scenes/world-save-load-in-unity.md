@@ -78,5 +78,5 @@ public class WorldLoader : MonoBehaviour
 A load despawns every object, closes every open scene, reopens the saved scenes through the registered `ISceneLoader` under their saved handles, then rebuilds the saved objects. Every connected client sees a world of despawns followed by a world of spawns, so consider putting players on a loading scene while it runs.
 
 - A scene object is bound to the object already in its reopened scene, matched by `PlatformId`.
-- Any other object is constructed from its saved system type, then looked up in the prefab registry by its `PrefabId` and prefab bundle id. A prefab missing from the collection that shipped that bundle cannot come back.
+- Any other object is constructed from its saved system type, then looked up in the prefab registry by its `PrefabLocalId` and prefab bundle id. A prefab missing from the collection that shipped that bundle cannot come back.
 - A scene the loader cannot open is the most common failure. The store's `WorldLoadFailureAction` decides whether that scene's objects are dropped or the whole load fails. A failed load leaves an empty world, not the old one.

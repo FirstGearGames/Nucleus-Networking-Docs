@@ -25,11 +25,11 @@ A duplicated prefab carries the same **Prefab Id** as its source. Rebuilding the
 
 | Member | Type | Meaning |
 |---|---|---|
-| `System` | `NetworkSystem` | The first system linked to this object, or `null`. If it leaves while others remain, the next-oldest takes its place. |
+| `FirstSystem` | `NetworkSystem` | The first system linked to this object, or `null`. If it leaves while others remain, the next-oldest takes its place. |
 | `Systems` | `IReadOnlyCollection<NetworkSystem>` | Every linked system, in the order each linked. |
 | `LinkedSystemCount` | `int` | How many systems are linked. |
-| `TryGetFirstSystem(out NetworkSystem)` | `bool` | Resolves `System`. Use it for object-wide work, such as registering remote-call handlers. |
-| `PrefabId` | `ushort` | The prefab identifier stamped by the prefab collection build, or zero when unset. |
+| `TryGetFirstSystem(out NetworkSystem)` | `bool` | Resolves `FirstSystem`. Use it for object-wide work, such as registering remote-call handlers. |
+| `PrefabLocalId` | `ushort` | The prefab identifier stamped by the prefab collection build, or zero when unset. |
 | `PrefabBundleId` | `ushort` | The content bundle whose collection stamped this prefab. |
 | `RequiredBundleId` | `ushort` | **Required Bundle Id** when **Override Required Bundle** is on, otherwise `PrefabBundleId`. |
 | `SceneObjectId` | `uint` | This object's identifier within its scene, or zero when it is not a scene object. |
@@ -38,7 +38,7 @@ A duplicated prefab carries the same **Prefab Id** as its source. Rebuilding the
 
 `NetworkSystemObject.TryGetLinked(NetworkSystem, out NetworkSystemObject)` goes the other way: it finds the marker linked to a system, or returns false when none is.
 
-Remote-call handlers belong on a `NetworkSystem`, which implements `IRpcScope`, never on the marker. Resolve the system through `System`, `Systems` or `TryGetFirstSystem`.
+Remote-call handlers belong on a `NetworkSystem`, which implements `IRpcScope`, never on the marker. Resolve the system through `FirstSystem`, `Systems` or `TryGetFirstSystem`.
 
 ## Subscribe to its events
 
