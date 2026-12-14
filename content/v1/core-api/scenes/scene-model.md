@@ -22,7 +22,7 @@ A client never decides. It loads a scene only when asked, releases one only when
 
 - Open instances: `SceneManager.TryAddOpenScene` and `OpenSceneAsync`.
 - Place and remove clients: `TryRequestSceneLoad` and `RequestSceneUnload`.
-- Close instances: `EnsureCloseScene` and `CloseSceneAsync`.
+- Close instances with `CloseSceneAsync`, or forget one without unloading it with `TryForgetScene`.
 
 See [Opening and closing scene instances](./opening-scene-instances.md) and [Placing clients in scenes](./placing-clients-in-scenes.md).
 

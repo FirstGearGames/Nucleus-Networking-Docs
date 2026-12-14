@@ -6,8 +6,8 @@ title: "Scene events and observers"
 
 | Event | Delegate | Raised on | When |
 |---|---|---|---|
-| `SceneLoadRequested` | `SceneLoadRequestedHandler(uint sceneHandle, ushort sceneId, bool isLoadRequested)` | client | The server asks the client to load or release a scene, before the loader is called. |
-| `SceneLoadStateChanged` | `SceneLoadStateChangedHandler(Connection connection, uint sceneHandle, bool isLoaded)` | server | A client's answer changes which scenes it holds. |
+| `SceneRequestReceived` | `SceneRequestReceivedHandler(uint sceneHandle, ushort sceneId, bool isLoadRequested)` | client | The server asks the client to load or release a scene, before the loader is called. |
+| `ConnectionSceneLoadStateChanged` | `ConnectionSceneLoadStateChangedHandler(Connection connection, uint sceneHandle, bool isLoaded)` | server | A client's answer changes which scenes it holds. |
 | `SceneLoaded` | `SceneLoadedHandler(uint sceneHandle, ushort sceneId)` | client | The client's `ISceneLoader` finishes a load the server asked for, after the outcome is reported. Not raised for the server's own copy, a host included: await `OpenSceneAsync` there, which returns the handle, or `NetworkSystem.UnsetSceneHandle` if the scene could not load. |
 | `SceneUnloaded` | `SceneUnloadedHandler(uint sceneHandle, ushort sceneId)` | client | The client's `ISceneLoader` finishes a release the server asked for, after the report is sent. Not raised when the server closes its own copy: await `CloseSceneAsync` there. |
 | `LocalSceneLoadFailed` | `LocalSceneLoadFailedHandler(uint sceneHandle, ushort sceneId)` | local peer | This peer's own load fails, after the failure is reported. Also raised on the server when `OpenSceneAsync` could not load the server's own copy. |
@@ -15,7 +15,7 @@ title: "Scene events and observers"
 | `SceneLoadProgressed` | `SceneLoadProgressedHandler(uint sceneHandle, ushort sceneId, float progress)` | local peer | This peer's own load advances, for a loading screen. Progress is never sent. |
 
 ```csharp
-sceneManager.SceneLoadRequested += (sceneHandle, sceneId, isLoadRequested) =>
+sceneManager.SceneRequestReceived += (sceneHandle, sceneId, isLoadRequested) =>
 {
     // Show a loading screen, then load or release sceneId.
 };
@@ -26,7 +26,7 @@ sceneManager.ConnectionSceneLoadFailed += (connection, sceneHandle) =>
 };
 ```
 
-`SceneLoadStateChanged` fires only when what a client holds actually changes, after interest has been updated.
+`ConnectionSceneLoadStateChanged` fires only when what a client holds actually changes, after interest has been updated.
 
 ## Watch with an ISceneObserver
 
@@ -69,11 +69,11 @@ bool cleared = sceneManager.TryClearSceneLoadFailure(connection, sceneHandle);
 `SceneLoadOutcome` for a scene the client was asked to load or release:
 
 - **Loaded**: the client holds the instance and can be sent its objects.
-- **Released**: the client released the instance.
+- **Unloaded**: the client unloaded the instance.
 - **Failed**: the load did not work. The content would not fetch, the scene would not resolve, or the load threw.
 - **Refused**: the client's loader is already at `ISceneLoader.MaximumConcurrentScenes`. The loader was never called.
 
-`Failed` and `Refused` both raise `ConnectionSceneLoadFailed` and `ISceneObserver.OnConnectionSceneLoadFailed`, and neither raises `SceneLoadStateChanged`. Only `Failed` triggers carry-failure handling for objects being carried into the scene (see [Moving and carrying objects between scenes](./moving-objects-between-scenes.md)). Fix a refusal by moving the client with `SceneReplaceMode.AllScenes` instead of adding the scene.
+`Failed` and `Refused` both raise `ConnectionSceneLoadFailed` and `ISceneObserver.OnConnectionSceneLoadFailed`, and neither raises `ConnectionSceneLoadStateChanged`. Only `Failed` triggers carry-failure handling for objects being carried into the scene (see [Moving and carrying objects between scenes](./moving-objects-between-scenes.md)). Fix a refusal by moving the client with `SceneReplaceMode.AllScenes` instead of adding the scene.
 
 ## Two violations catch a client acting on its own
 

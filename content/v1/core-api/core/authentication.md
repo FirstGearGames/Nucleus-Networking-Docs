@@ -33,10 +33,10 @@ Calls for a connection that is already resolved, or gone, are ignored.
 
 ## The default approves everyone by address
 
-Until you install your own, `ServerManager` uses `AddressClientAuthenticator`:
+Until you install your own, `ServerManager` uses `DefaultClientAuthenticator`:
 
 ```csharp
-public sealed class AddressClientAuthenticator : IClientAuthenticator
+public sealed class DefaultClientAuthenticator : IClientAuthenticator
 {
     public void OnClientConnecting(Connection connection) =>
         connection.CoreManager.ServerManager.ApproveClient(connection, connection.RemoteAddress);
@@ -53,7 +53,7 @@ An address is a location, not a player. Clients behind one NAT (housemates, an o
 void SetAuthenticator(IClientAuthenticator clientAuthenticator);
 ```
 
-Call `ServerManager.SetAuthenticator` before the server starts listening. A client that connects earlier is resolved by whichever authenticator was in force at the time. Passing `null` restores `AddressClientAuthenticator`. In Unity there is no authenticator component; call it from a script once the managers exist.
+Call `ServerManager.SetAuthenticator` before the server starts listening. A client that connects earlier is resolved by whichever authenticator was in force at the time. Passing `null` restores `DefaultClientAuthenticator`. In Unity there is no authenticator component; call it from a script once the managers exist.
 
 ## Timeout
 

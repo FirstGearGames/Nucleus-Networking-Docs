@@ -13,7 +13,7 @@ Every other setting can change at any time. These two cannot:
 - **Tick rate.** `NetworkLoopManager.TickRate` is get-only, fixed by the `tickRate` argument passed when the loop starts. `DefaultTickRate` is 30. A rate below `MinimumTickRate` (5) or above `MaximumTickRate` (128) is clamped into range and logged.
 - **`ServerConfiguration.MaximumConnections`** is read-only to your code. Change it with `transport.SetMaximumConnections(uint)`; Synapse applies the new cap the next time the server starts.
 
-The step provider can change: `NetworkLoopManager.UseNetworkLoopStepProvider(INetworkLoopStepProvider)` swaps it at runtime, stopping and returning the previous one. To use your own provider from the start, pass it to the `CoreManager` constructor instead, because after construction the default provider is already stepping the loop from the thread pool.
+The step provider can change: `NetworkLoopManager.SetNetworkLoopStepProvider(INetworkLoopStepProvider)` swaps it at runtime, stopping and returning the previous one. To use your own provider from the start, pass it to the `CoreManager` constructor instead, because after construction the default provider is already stepping the loop from the thread pool.
 
 ## Only the tick rate must match between peers
 
@@ -41,7 +41,7 @@ Every other setting is local: a server and its clients can run different `StateI
 | Setting | Default | Notes |
 |---|---|---|
 | `EvaluationIntervalTicks` | 5 (`DefaultEvaluationIntervalTicks`) | How often, in ticks, a system's interest is re-evaluated per connection. |
-| `MaximumMeasuredControlledSystems` | 1 (`DefaultMaximumMeasuredControlledSystems`) | `UnlimitedControlledInterestObjects` (0) measures against every controlled object. |
+| `MaximumMeasuredControlledSystems` | 1 (`DefaultMaximumMeasuredControlledSystems`) | `UnsetMaximumMeasuredControlledSystems` (0) measures against every controlled object. |
 
 ## SceneManager
 
@@ -50,7 +50,7 @@ Every other setting is local: a server and its clients can run different `StateI
 | `JoinPlacement` | `JoinScenePlacement.EveryOpenScene` | Where a newly authenticated client is placed. |
 | `LoadRequestTimeoutSeconds` | 180 | 0 or less disables the timeout. |
 | `AutomaticRequestOnBlockedSpawnEnabled` | false | |
-| `SceneCarryFailure` | `SceneCarryFailureAction.SurrenderControl` | The world-wide answer. Override it per object with `NetworkSystem.SceneCarryFailureOverride`, or per case with a registered `ISceneCarryFailureResolver`. |
+| `DefaultSceneCarryFailureAction` | `SceneCarryFailureAction.SurrenderControl` | The world-wide answer. Override it per object with `NetworkSystem.SceneCarryFailureOverride`, or per case with a registered `ISceneCarryFailureResolver`. |
 
 ## RpcManager
 

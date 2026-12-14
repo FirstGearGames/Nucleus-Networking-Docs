@@ -56,7 +56,7 @@ public struct StepDelta
 {
     public long VariableDeltaMilliseconds;
     public long FixedDeltaMilliseconds;
-    public long TimeSinceLastFixedUpdate;
+    public long MillisecondsSinceLastFixedUpdate;
     public double NormalizedDeltaMilliseconds;
 }
 ```
@@ -65,7 +65,7 @@ All four are in milliseconds:
 
 - `VariableDeltaMilliseconds`: the frame delta the provider passed this frame, the same on every step of the frame, so on a tick step it is not the time since the last tick.
 - `FixedDeltaMilliseconds`: the step's fixed delta when one applies, and zero otherwise. Use it for work that needs consistent timing, such as physics or anything keyed to the tick rate.
-- `TimeSinceLastFixedUpdate`: time since the last fixed update completed. It does not change until that fixed update finishes.
+- `MillisecondsSinceLastFixedUpdate`: time since the last fixed update completed. It does not change until that fixed update finishes.
 - `NormalizedDeltaMilliseconds`: the frame's delta adjusted so the frames between two ticks add up to exactly one tick interval. `NetworkLoopStepDriver` sets it, so it is zero when you invoke the steps yourself.
 
 ## Move per-frame work by NormalizedDeltaMilliseconds

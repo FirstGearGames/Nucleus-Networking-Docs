@@ -79,4 +79,4 @@ A load despawns every object, closes every open scene, reopens the saved scenes 
 
 - A scene object is bound to the object already in its reopened scene, matched by `PlatformId`.
 - Any other object is constructed from its saved system type, then looked up in the prefab registry by its `PrefabLocalId` and prefab bundle id. A prefab missing from the collection that shipped that bundle cannot come back.
-- A scene the loader cannot open is the most common failure. The store's `WorldLoadFailureAction` decides whether that scene's objects are dropped or the whole load fails. A failed load leaves an empty world, not the old one.
+- A scene the loader cannot open is the most common failure. The store's `UnavailableSceneAction` decides whether that scene's objects are dropped or the whole load fails. A failed load leaves an empty world, not the old one.

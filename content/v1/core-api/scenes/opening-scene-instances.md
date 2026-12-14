@@ -46,6 +46,8 @@ An explicit close or unload always takes effect, whatever the policy.
 
 ## Close an instance
 
-`EnsureCloseScene(uint sceneHandle)`, or the awaitable `CloseSceneAsync(uint sceneHandle)`, asks the occupants to leave and then closes the instance.
+The awaitable `CloseSceneAsync(uint sceneHandle)` asks the occupants to leave, removes the objects inside, and then unloads the instance.
 
-If an instance was unloaded without going through the manager, call `TryNotifySceneUnloadedUnexpectedly(uint sceneHandle)`. It despawns the instance's systems and removes its occupants, since nothing else will.
+`TryForgetScene(uint sceneHandle)` only forgets the instance and every client's record of it, so no further client is placed into it. It unloads nothing and despawns nothing, and it logs an error if clients were still inside.
+
+If an instance was unloaded without going through the manager, call `TryCloseUnexpectedlyUnloadedScene(uint sceneHandle)`. It despawns the instance's systems and removes its occupants, since nothing else will.

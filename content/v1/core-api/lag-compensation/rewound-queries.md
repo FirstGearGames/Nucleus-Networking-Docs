@@ -110,7 +110,7 @@ The 2D queries take `System.Numerics.Vector2` and run in the plane Z = 0, where 
 | --- | --- |
 | `TryRaycast2D`, `RaycastAll2D` | `TryRaycast`, `RaycastAll` |
 | `TryCircleCast2D`, `CircleCastAll2D` | `TrySphereCast`, `SphereCastAll`, with arguments in `Physics2D.CircleCast`'s order |
-| `OverlapCircle` | `OverlapSphere` |
+| `OverlapCircle2D` | `OverlapSphere` |
 | `OverlapCapsule2D` | `OverlapCapsule` |
 | `OverlapBox2D` | `OverlapBox`, with the rectangle turned by `angleRadians` about Z, counterclockwise |
 

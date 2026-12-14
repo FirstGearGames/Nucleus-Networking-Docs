@@ -61,7 +61,7 @@ Return `RpcRelayAction.Relay` to let the call travel on if it was going to, or `
 | `Channel` | The channel the call travelled on. |
 | `NetworkSystem` | The system the call is addressed to, already resolved. |
 | `SenderConnection` | The peer the call came from. Null only when neither role is running locally. |
-| `TargetConnection` | The connection a routed call is bound for. Null unless `Disposition` is `Routing`. |
+| `RoutingTargetConnection` | The connection a routed call is bound for. Null unless `Disposition` is `Routing`. |
 | `Disposition` | What this peer is to the call: `RpcDisposition.Recipient`, `RpcDisposition.Origin` or `RpcDisposition.Routing`. See [Judging and Refusing a Relayed Call](./rpc-relay-and-moderation.md). |
 | `IsSenderServer` | Whether the server sent this call. |
 

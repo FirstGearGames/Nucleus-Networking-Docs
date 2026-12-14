@@ -84,8 +84,8 @@ sealed class MainThreadStepProvider : INetworkLoopStepProvider
         if (!IsStarted)
             return;
 
-        _driver.AdvanceEarly(frameDeltaMilliseconds, isVariableUpdateAllowed: true);
-        _driver.AdvanceLate(frameDeltaMilliseconds, isVariableUpdateAllowed: true);
+        _driver.AdvanceEarly(frameDeltaMilliseconds, isVariableUpdateFrame: true);
+        _driver.AdvanceLate(frameDeltaMilliseconds, isVariableUpdateFrame: true);
     }
 }
 ```

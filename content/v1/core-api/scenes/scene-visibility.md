@@ -6,7 +6,7 @@ title: "Scene visibility: what a client in a scene can see"
 
 `SceneManager.SpawnGate`, a `SceneInterestCondition`, is one of the engine's default interest conditions (listed in `InterestManager.DefaultConditions`), so it applies to every `NetworkSystem` with no setup. It withholds a system whose `SceneHandle` names a live scene instance from any client that does not hold that instance. A system with `NetworkSystem.UnsetSceneHandle` is seen by everyone, so a world that never opens a scene pays almost nothing for the gate.
 
-To handle scene membership yourself, remove it with `InterestManager.RemoveDefaultConditions`.
+To handle scene membership yourself, remove it with `InterestManager.UnregisterDefaultConditions`.
 
 The gate is also what keeps stacked scenes apart. Copies of one scene share the same coordinates, so without it a distance-based condition would match a player in one copy against objects in every other copy.
 
@@ -34,4 +34,4 @@ With `SceneManager.AutomaticRequestOnBlockedSpawnEnabled` set to `true` (default
 2. Check `Connection.IsSceneLoaded(sceneHandle)` for the client. If it is false, the object is correctly withheld: place the client with `SceneManager.TryRequestSceneLoad`.
 3. If the client was recently asked to leave the scene with `RequestSceneUnload`, everything in it is withheld at once. This is expected.
 4. If it is the client's own controlled object arriving as the client enters the scene, confirm that the object is a spawned object rather than a scene object, that the scene load is outstanding for that client, and that the client controls the object's group.
-5. If none of the above applies, check whether `InterestManager.RemoveDefaultConditions` removed `SpawnGate`.
+5. If none of the above applies, check whether `InterestManager.UnregisterDefaultConditions` removed `SpawnGate`.

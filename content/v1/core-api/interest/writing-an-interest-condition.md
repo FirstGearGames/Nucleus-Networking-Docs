@@ -97,11 +97,11 @@ private sealed class PolicyInterestCondition : IInterestCondition
 }
 
 // Cull one connection from a system while every other connection keeps receiving it:
-networkSystem.AddInterestCondition(new PolicyInterestCondition(
+networkSystem.RegisterInterestCondition(new PolicyInterestCondition(
     (system, connection) => InterestResult.Spawn(connection != culledConnection)));
 ```
 
-Register a condition on one system with `NetworkSystem.AddInterestCondition`, or globally with `InterestManager.AddCondition`. See [Registering interest conditions](./registering-interest-conditions.md).
+Register a condition on one system with `NetworkSystem.RegisterInterestCondition`, or globally with `InterestManager.RegisterCondition`. See [Registering interest conditions](./registering-interest-conditions.md).
 
 ## Unity conditions authored on a prefab derive from AuthoredInterestCondition
 

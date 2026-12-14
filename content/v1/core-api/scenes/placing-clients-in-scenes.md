@@ -14,10 +14,10 @@ A client sees the objects in a scene instance only once it is placed in it. Only
 coreManager.SceneManager.TryRequestSceneLoad(connection, sceneHandle);
 ```
 
-To place several clients, use `TryRequestSceneLoad(IReadOnlyList<Connection> connections, uint sceneHandle, SceneReplaceMode sceneReplaceMode = SceneReplaceMode.None)`. Each client is placed on its own, so one refused by a validator, already in the scene, or holding a recorded failure does not stop the rest. It returns how many requests were sent, which tells you when it did less than you asked.
+To place several clients, use `RequestSceneLoad(IReadOnlyList<Connection> connections, uint sceneHandle, SceneReplaceMode sceneReplaceMode = SceneReplaceMode.None)`. Each client is placed on its own, so one refused by a validator, already in the scene, or holding a recorded failure does not stop the rest. It returns how many requests were sent, which tells you when it did less than you asked.
 
 ```csharp
-uint requestedCount = coreManager.SceneManager.TryRequestSceneLoad(connections, sceneHandle, SceneReplaceMode.None);
+uint requestedCount = coreManager.SceneManager.RequestSceneLoad(connections, sceneHandle, SceneReplaceMode.None);
 ```
 
 ## Remove a client from a scene

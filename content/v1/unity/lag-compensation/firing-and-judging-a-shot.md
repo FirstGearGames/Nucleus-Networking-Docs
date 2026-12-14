@@ -145,6 +145,6 @@ bool isHit = _coreManager.LagCompensationManager.TryRaycast2D(shooterConnection,
 
 - `TryRaycast2D` and `RaycastAll2D` mirror the 3D raycasts.
 - `TryCircleCast2D` and `CircleCastAll2D` mirror the sphere casts, with their arguments in `Physics2D.CircleCast`'s order.
-- `OverlapCircle`, `OverlapCapsule2D` and `OverlapBox2D` mirror the overlaps. `OverlapBox2D` takes its angle in radians, so multiply a Unity angle by `Mathf.Deg2Rad`.
+- `OverlapCircle2D`, `OverlapCapsule2D` and `OverlapBox2D` mirror the overlaps. `OverlapBox2D` takes its angle in radians, so multiply a Unity angle by `Mathf.Deg2Rad`.
 
 A hit on a 2D hitbox has a `Point` and `Normal` with a Z of zero. A 3D query never touches a 2D hitbox, so `TryRaycast` in a 2D game finds nothing. A 2D query touches only 2D hitboxes unless **2D Queries Hit 3D Hitboxes** is ticked.

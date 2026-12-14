@@ -76,7 +76,7 @@ public class ServerSecurity : MonoBehaviour
 
 | Setting | Default | What it guards against | More |
 |---|---|---|---|
-| `ServerManager.SetAuthenticator` | `AddressClientAuthenticator`, which approves everyone | Strangers joining a public server. Install your own before the server starts listening. | [Authenticating clients](../../core-api/core/authentication.md) |
+| `ServerManager.SetAuthenticator` | `DefaultClientAuthenticator`, which approves everyone | Strangers joining a public server. Install your own before the server starts listening. | [Authenticating clients](../../core-api/core/authentication.md) |
 | `ServerManager.AuthenticationTimeoutSeconds` | `30` | A client holding a slot open without ever authenticating. Zero disables it. | [Authenticating clients](../../core-api/core/authentication.md#timeout) |
 | `ServerManager.KickTimeoutMilliseconds` | `500` | A kicked client that never acknowledges, keeping its link open. | [Kicking and disconnecting a client](../../core-api/core/kicking-and-disconnecting.md) |
 | `RpcManager.MaximumInboundRpcsPerConnectionPerTick` | `64` | A client packing many remote calls together to cost the server work. | [Who may send a call, and how many](../../core-api/messaging/rpc-send-access.md#capping-calls-per-tick) |
@@ -151,7 +151,7 @@ public class ScoreBoard : NucleusBehaviour<ScoreComponent>
 - Any transport without its own limits is covered by the Unity Server Manager's client limits, with Maximum Packet Bytes set.
 - Maximum Connections on the transport is set to what your server can carry. On the Steam and QUIC add-ons, zero accepts any number of clients.
 - Traffic that must stay private goes over `QuicTransport` or `SteamTransport`, or through a Pro packet transform that encrypts it, because Synapse does not encrypt.
-- Your own authenticator replaces `AddressClientAuthenticator`, and `AuthenticationTimeoutSeconds` is above zero.
+- Your own authenticator replaces `DefaultClientAuthenticator`, and `AuthenticationTimeoutSeconds` is above zero.
 - Your authenticator refuses banned players by their identity, never by their address. See [Ban players by their identity, not their address](../../core-api/diagnostics/securing-a-server.md#ban-players-by-their-identity-not-their-address).
 - Only the login message sets `IsAuthenticationRequired` to `false`.
 - Every object on `AnyClient` access is there on purpose.

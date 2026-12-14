@@ -2,7 +2,7 @@
 title: "Driving the loop yourself"
 ---
 
-Outside Unity, something has to supply the clock that steps the network loop; the types on this page are in `Nucleus.Managers.NetworkLoop`. If you pass no loop step provider to the `CoreManager` constructor, it uses `SystemNetworkLoopStepProvider`, a timer that steps the loop from a thread pool thread at any tick rate up to `NetworkLoopManager.MaximumTickRate` (128). That needs no code.
+Outside Unity, something has to supply the clock that steps the network loop; the types on this page are in `Nucleus.Managers.NetworkLoop`. If you pass no loop step provider to the `CoreManager` constructor, it uses `DefaultNetworkLoopStepProvider`, a timer that steps the loop from a thread pool thread at any tick rate up to `NetworkLoopManager.MaximumTickRate` (128). That needs no code.
 
 Write your own provider only when you have a clock the default cannot see, such as a dedicated server's own fixed-step loop, or a test that must step deterministically.
 
@@ -62,13 +62,13 @@ public sealed class HostClockStepProvider : INetworkLoopStepProvider
         if (!IsStarted)
             return;
 
-        _driver.AdvanceEarly(frameDeltaMilliseconds, isVariableUpdateAllowed: true);
-        _driver.AdvanceLate(frameDeltaMilliseconds, isVariableUpdateAllowed: true);
+        _driver.AdvanceEarly(frameDeltaMilliseconds, isVariableUpdateFrame: true);
+        _driver.AdvanceLate(frameDeltaMilliseconds, isVariableUpdateFrame: true);
     }
 }
 ```
 
-Call `AdvanceEarly` at the start of each frame and `AdvanceLate` at the end of the same frame, with the same frame delta and the same `isVariableUpdateAllowed`. A host with separate early and late phases calls one from each; a host with one frame callback calls both back to back, as above.
+Call `AdvanceEarly` at the start of each frame and `AdvanceLate` at the end of the same frame, with the same frame delta and the same `isVariableUpdateFrame`. A host with separate early and late phases calls one from each; a host with one frame callback calls both back to back, as above.
 
 ## Pass your provider to the constructor
 
@@ -76,7 +76,7 @@ Call `AdvanceEarly` at the start of each frame and `AdvanceLate` at the end of t
 CoreManager coreManager = new(tickRate: 30, networkLoopStepProvider: new HostClockStepProvider());
 ```
 
-Named in the constructor, your provider replaces the default before it ever starts. `NetworkLoopManager.UseNetworkLoopStepProvider(INetworkLoopStepProvider)` also swaps providers, stopping and returning the one it replaces, but by the time you can call it the default is already stepping the loop from a thread pool thread, racing the rest of your setup.
+Named in the constructor, your provider replaces the default before it ever starts. `NetworkLoopManager.SetNetworkLoopStepProvider(INetworkLoopStepProvider)` also swaps providers, stopping and returning the one it replaces, but by the time you can call it the default is already stepping the loop from a thread pool thread, racing the rest of your setup.
 
 ## Step the loop by hand for tests and deterministic simulation
 

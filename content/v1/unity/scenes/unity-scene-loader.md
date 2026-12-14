@@ -21,7 +21,7 @@ The `Manifest` property returns the manifest in use, resolving the project's man
 `NetworkSceneLoader` is the abstract `MonoBehaviour` base that implements `ISceneLoader`, and `UnitySceneLoader` derives from it. It defines:
 
 - `TryLoadSceneAsync(uint sceneHandle, ushort sceneId)` and `TryUnloadSceneAsync(uint sceneHandle)`: abstract and asynchronous. They may take as long as needed.
-- `MaximumConcurrentScenes`: a `virtual uint` that defaults to `SceneManager.UnlimitedConcurrentScenes`. Override it only if your loader cannot hold every scene the server asks for at once.
+- `MaximumConcurrentScenes`: a `virtual uint` that defaults to `SceneManager.UnsetMaximumConcurrentScenes`. Override it only if your loader cannot hold every scene the server asks for at once.
 - **Auto Register** and `Initialize(CoreManager)`, as above.
 
 To change one part of `UnitySceneLoader`, subclass it and override one of these hooks:

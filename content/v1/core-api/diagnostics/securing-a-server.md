@@ -109,7 +109,7 @@ Synapse does not encrypt its packets, so another device on the same network, or 
 
 ## Authenticate every client before it can do anything
 
-Until a client is approved it observes nothing and may only send messages that opt out of authentication. The shipped `AddressClientAuthenticator` approves everyone at once and identifies them by address, which suits development, not a public server.
+Until a client is approved it observes nothing and may only send messages that opt out of authentication. The shipped `DefaultClientAuthenticator` approves everyone at once and identifies them by address, which suits development, not a public server.
 
 1. Implement `IClientAuthenticator`.
 2. Set it with `ServerManager.SetAuthenticator` before the server starts listening.

@@ -33,13 +33,13 @@ public DistanceInterestLadder(float stopDistance, float despawnDistance)
 
 Distance is measured from each of the connection's controlled objects to the system being evaluated, and the nearest wins. A player driving both a character and a vehicle stays covered near either.
 
-`InterestManager.MaximumMeasuredControlledSystems` caps how many controlled systems are measured. It defaults to `DefaultMaximumMeasuredControlledSystems` (`1`). Set it to `InterestManager.UnlimitedControlledInterestObjects` (`0`) to measure every controlled object.
+`InterestManager.MaximumMeasuredControlledSystems` caps how many controlled systems are measured. It defaults to `DefaultMaximumMeasuredControlledSystems` (`1`). Set it to `InterestManager.UnsetMaximumMeasuredControlledSystems` (`0`) to measure every controlled object.
 
 ```csharp
 public uint MaximumMeasuredControlledSystems = DefaultMaximumMeasuredControlledSystems;
 ```
 
-**A cap below the controlled count measures arbitrary objects, not the nearest.** The cap counts `NetworkSystem`s, not objects, so a controlled prefab made of two systems takes two slots. Set the cap to the total number of systems a player controls, or to `UnlimitedControlledInterestObjects`.
+**A cap below the controlled count measures arbitrary objects, not the nearest.** The cap counts `NetworkSystem`s, not objects, so a controlled prefab made of two systems takes two slots. Set the cap to the total number of systems a player controls, or to `UnsetMaximumMeasuredControlledSystems`.
 
 ## Unmeasurable pairs restrict nothing
 

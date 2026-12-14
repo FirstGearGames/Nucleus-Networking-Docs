@@ -39,10 +39,10 @@ The gate is not registered for you. It is stateless, so add it globally or to an
 
 ```csharp
 // Globally, for a world where most content hotloads:
-coreManager.InterestManager.AddCondition(coreManager.BundleManager.SpawnGate);
+coreManager.InterestManager.RegisterCondition(coreManager.BundleManager.SpawnGate);
 
 // Or only on the prefabs that actually ship in a bundle:
-networkSystem.AddInterestCondition(coreManager.BundleManager.SpawnGate);
+networkSystem.RegisterInterestCondition(coreManager.BundleManager.SpawnGate);
 ```
 
 ## Get the bundle loaded

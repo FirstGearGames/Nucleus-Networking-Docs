@@ -4,7 +4,7 @@ title: "Threading and lifetime"
 
 ## Callbacks run on a thread pool thread by default
 
-With no loop step provider, `CoreManager` uses `SystemNetworkLoopStepProvider`, which runs a `System.Timers.Timer` and so steps the loop on a thread pool thread, not the thread that constructed the `CoreManager`.
+With no loop step provider, `CoreManager` uses `DefaultNetworkLoopStepProvider`, which runs a `System.Timers.Timer` and so steps the loop on a thread pool thread, not the thread that constructed the `CoreManager`.
 
 Every loop step callback (`INetworkLoopStepCallback.OnNetworkLoopStep`), message handler, RPC handler and `NetworkMember<T0>` changed callback runs inside a loop step, so with the default provider all of it runs on a pool thread. Code that touches a UI collection, a non-thread-safe cache or anything else not built for concurrent access must not assume it is on the constructing thread, unless you supplied your own provider.
 

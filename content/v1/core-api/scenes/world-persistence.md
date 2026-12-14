@@ -59,7 +59,7 @@ Only systems whose type is registered with `NetworkTypeRegistry` are saved. A st
 A load does not merge. It:
 
 1. Despawns everything and closes every open scene. Connected clients see the despawns, then the spawns.
-2. Reopens each saved scene. If one cannot be opened, the store's `OnSceneUnavailable` either drops that scene's objects and continues, or fails the whole load. A failed load leaves an empty world, because the old world is already gone.
+2. Reopens each saved scene. If one cannot be opened, the store's `ResolveUnavailableSceneAction` either drops that scene's objects and continues, or fails the whole load. A failed load leaves an empty world, because the old world is already gone.
 3. Rebuilds the saved objects.
 
 If no `ISceneLoader` is registered on `SceneManager`, a load logs a warning and drops every object in every saved scene, because none of those scenes can be opened.

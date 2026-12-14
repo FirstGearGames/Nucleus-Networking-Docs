@@ -36,6 +36,6 @@ Each `SceneManager` has one loader. There is no default and no fallback.
 
 ## Limit how many scenes a peer holds
 
-`MaximumConcurrentScenes` is how many live scene instances this peer can hold at once. A loader that replaces the running world on each load can hold one; one that adds scenes alongside each other can hold any number. `SceneManager.UnlimitedConcurrentScenes` (0) means no limit.
+`MaximumConcurrentScenes` is how many live scene instances this peer can hold at once. A loader that replaces the running world on each load can hold one; one that adds scenes alongside each other can hold any number. `SceneManager.UnsetMaximumConcurrentScenes` (0) means no limit.
 
 A request over the limit never reaches `TryLoadSceneAsync`. It comes back as `SceneLoadOutcome.Refused` at once.

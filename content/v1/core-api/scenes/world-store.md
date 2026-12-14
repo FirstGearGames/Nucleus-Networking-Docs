@@ -4,7 +4,7 @@ title: "Writing a world store"
 
 `IWorldStore` decides where a saved world lives: a file, a database row, a save service or cloud storage. `JsonWorldStore` ships as the default and as a reference to read alongside your own.
 
-Pro only: `IWorldStore`, `IWorldDocument`, `WorldSystemIdentity`, `WorldLoadFailureAction`, `JsonWorldStore` and `WorldDocument`. `IWorldStateWriter` and `IWorldStateReader` ship in both editions.
+Pro only: `IWorldStore`, `IWorldDocument`, `WorldSystemIdentity`, `UnavailableSceneAction`, `JsonWorldStore` and `WorldDocument`. `IWorldStateWriter` and `IWorldStateReader` ship in both editions.
 
 ## Register a store
 
@@ -22,14 +22,14 @@ public interface IWorldStore
     Task<bool> SaveAsync(IWorldDocument worldDocument);
     IWorldDocument StartSave();
     Task<IWorldDocument> LoadAsync();
-    WorldLoadFailureAction OnSceneUnavailable(ushort sceneId, uint sceneHandle);
+    UnavailableSceneAction ResolveUnavailableSceneAction(ushort sceneId, uint sceneHandle);
 }
 ```
 
 - `StartSave`: return an empty document for the engine to write the world into. Nothing is committed until the write completes, so a failed save leaves the previous one intact.
 - `SaveAsync(IWorldDocument)`: keep the finished document. Return `true` once it is safely stored.
 - `LoadAsync`: return the document to read, or `null` when there is nothing to load.
-- `OnSceneUnavailable(ushort sceneId, uint sceneHandle)`: called once for each saved scene instance this build cannot open, before any object from it is built. Return a `WorldLoadFailureAction`.
+- `ResolveUnavailableSceneAction(ushort sceneId, uint sceneHandle)`: called once for each saved scene instance this build cannot open, before any object from it is built. Return a `UnavailableSceneAction`.
 
 The async methods may complete on any thread. The engine does not block on them.
 
@@ -102,14 +102,14 @@ A readonly struct holding what a save needs beyond member values:
 ## Choose what a missing scene does
 
 ```csharp
-public enum WorldLoadFailureAction : byte
+public enum UnavailableSceneAction : byte
 {
     Skip,
     Fail
 }
 ```
 
-Return one from `OnSceneUnavailable` when a saved scene cannot be opened in this build:
+Return one from `ResolveUnavailableSceneAction` when a saved scene cannot be opened in this build:
 
 - `Skip` (default): drop that scene instance and every object saved in it, then load the rest. The safer answer when scenes are independent.
 - `Fail`: abandon the load, and `LoadAsync` returns `false`. The old world does not come back: a load despawns every object and closes every scene before reading saved scenes. No saved object is built until every saved scene has been answered for, so the result is an empty world, not a half-built one. Saved scenes that reopened before the failure stay open and empty.
@@ -122,14 +122,14 @@ Return one from `OnSceneUnavailable` when a saved scene cannot be opened in this
 public sealed class JsonWorldStore : IWorldStore
 {
     public string FilePath { get; }
-    public WorldLoadFailureAction MissingSceneAction { get; set; } = WorldLoadFailureAction.Skip;
+    public UnavailableSceneAction UnavailableSceneAction { get; set; } = UnavailableSceneAction.Skip;
 
     public JsonWorldStore(CoreManager coreManager, string filePath) { ... }
 }
 ```
 
 - `FilePath`: the file saved worlds are written to and read from.
-- `MissingSceneAction` (default `Skip`): what `OnSceneUnavailable` returns, so you can choose `Skip` or `Fail` without writing your own store.
+- `UnavailableSceneAction` (default `Skip`): what `ResolveUnavailableSceneAction` returns, so you can choose `Skip` or `Fail` without writing your own store.
 
 A save writes to a temporary file beside the target and moves it over only when complete, so an interrupted save leaves the previous world in place.
 

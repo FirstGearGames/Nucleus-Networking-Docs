@@ -47,7 +47,7 @@ When the controlling client cannot follow the object, one of two things happened
 
 The action is resolved once per carried object. Each layer below outranks the one before it:
 
-1. `SceneManager.SceneCarryFailure`: the world-wide default, `SceneCarryFailureAction.SurrenderControl`.
+1. `SceneManager.DefaultSceneCarryFailureAction`: the world-wide default, `SceneCarryFailureAction.SurrenderControl`.
 2. `NetworkSystem.SceneCarryFailureOverride`: a per-object override. Null uses the manager's default.
 3. A registered `ISceneCarryFailureResolver`: decides case by case.
 
@@ -64,11 +64,11 @@ public interface ISceneCarryFailureResolver
         Connection connection,
         NetworkSystem networkSystem,
         uint sceneHandle,
-        SceneCarryFailureAction defaultSceneCarryFailureAction);
+        SceneCarryFailureAction sceneCarryFailureAction);
 }
 ```
 
-`defaultSceneCarryFailureAction` is the answer without this resolver: the object's override, or the manager's default. Return it unchanged to leave a case alone. Several resolvers can be registered, and each receives the answer so far.
+`sceneCarryFailureAction` is the answer without this resolver: the object's override, or the manager's default. Return it unchanged to leave a case alone. Several resolvers can be registered, and each receives the answer so far.
 
 ```csharp
 coreManager.SceneManager.RegisterSceneCarryFailureResolver(resolver);
