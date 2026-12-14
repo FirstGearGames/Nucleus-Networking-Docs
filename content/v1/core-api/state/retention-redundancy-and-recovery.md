@@ -2,32 +2,32 @@
 title: "Retention, redundancy and recovery"
 ---
 
-These `SystemManager` settings trade latency and bandwidth for tolerance to packet loss. Set `StateInterpolation`, `GlobalRedundancy`, `ClientRedundancy` and `StateRetentionMilliseconds` the same on both peers: `StateInterpolation` sets how large a buffer the receiver has, so a mismatch leaves one side planning for recovery the other cannot provide. For recommended values by kind of game, see [Choosing tick rate, interpolation and redundancy](./choosing-tick-rate-interpolation-and-redundancy.md).
+These `SystemManager` settings trade latency and bandwidth for tolerance to packet loss. Set `StateInterpolationTicks`, `GlobalRedundancy`, `AdditionalClientRedundancy` and `StateRetentionMilliseconds` the same on both peers: `StateInterpolationTicks` sets how large a buffer the receiver has, so a mismatch leaves one side planning for recovery the other cannot provide. For recommended values by kind of game, see [Choosing tick rate, interpolation and redundancy](./choosing-tick-rate-interpolation-and-redundancy.md).
 
-## Buffer incoming state with StateInterpolation
+## Buffer incoming state with StateInterpolationTicks
 
-`SystemManager.StateInterpolation` is how many ticks a receiver holds a state packet before applying it. `0` applies at once, `1` waits until the next tick, and so on. The default is `SystemManager.DefaultStateInterpolation` (`2`). The maximum is `SystemManager.MaximumStateInterpolation` (`7`); higher values are clamped at runtime.
+`SystemManager.StateInterpolationTicks` is how many ticks a receiver holds a state packet before applying it. `0` applies at once, `1` waits until the next tick, and so on. The default is `SystemManager.DefaultStateInterpolationTicks` (`2`). The maximum is `SystemManager.MaximumStateInterpolationTicks` (`7`); higher values are clamped at runtime.
 
-Each buffered tick adds a tick of delay, and gives late and resent packets more time to arrive. The server's redundant resends and recovery only work within this buffer. A client's upstream resends are the exception (see `ClientRedundancy`).
+Each buffered tick adds a tick of delay, and gives late and resent packets more time to arrive. The server's redundant resends and recovery only work within this buffer. A client's upstream resends are the exception (see `AdditionalClientRedundancy`).
 
 ## Resend state with GlobalRedundancy
 
-`SystemManager.GlobalRedundancy` is how many past ticks of unreliable state every peer resends alongside the current one. At `2`, each tick goes out three times, so a receiver can still apply a tick whose first copies were lost. On the server's sends, values above `StateInterpolation` are clamped, because those copies would arrive too late to apply.
+`SystemManager.GlobalRedundancy` is how many past ticks of unreliable state every peer resends alongside the current one. At `2`, each tick goes out three times, so a receiver can still apply a tick whose first copies were lost. On the server's sends, values above `StateInterpolationTicks` are clamped, because those copies would arrive too late to apply.
 
-Redundancy only helps on an unreliable channel. Call `SystemManager.CanUseRedundancy()` rather than reading `GlobalRedundancy`: it returns true only when the server's effective redundancy is above zero and the transport's default channel is unreliable.
+Redundancy only helps on an unreliable channel. Call `SystemManager.CanUseGlobalRedundancy()` rather than reading `GlobalRedundancy`: it returns true only when the server's effective redundancy is above zero and the transport's default channel is unreliable.
 
 ```csharp
-if (systemManager.CanUseRedundancy())
+if (systemManager.CanUseGlobalRedundancy())
 {
     // Safe to plan around redundant resends on this connection.
 }
 ```
 
-## Resend client writes with ClientRedundancy
+## Resend client writes with AdditionalClientRedundancy
 
-`SystemManager.ClientRedundancy` (default `2`) is how many extra copies a client adds, on top of `GlobalRedundancy`, to its predicted spawns and its own writes. With the defaults, a client sends each upstream tick three times.
+`SystemManager.AdditionalClientRedundancy` (default `2`) is how many extra copies a client adds, on top of `GlobalRedundancy`, to its predicted spawns and its own writes. With the defaults, a client sends each upstream tick three times.
 
-It is not limited by `StateInterpolation`: a copy that arrives too late is discarded and costs only its upstream bytes, while one that arrives during a burst of loss is applied. A host's own client does not use it.
+It is not limited by `StateInterpolationTicks`: a copy that arrives too late is discarded and costs only its upstream bytes, while one that arrives during a burst of loss is applied. A host's own client does not use it.
 
 Redundancy is the first defence, not a guarantee. A predicted spawn whose copies are all lost is despawned locally. A client write that still goes missing is recovered (see below).
 
@@ -46,7 +46,7 @@ coreManager.SystemManager.PartialStateApplyEnabled = false;
 
 ## A client's own writes always reach the server
 
-Writes to a system a client controls, or has been allowed to write, are recovered however much upstream traffic is lost. Messages and remote calls are not: they may drop. Recovery costs nothing on a link that loses nothing, and `ClientRedundancy` keeps it rare on one that does.
+Writes to a system a client controls, or has been allowed to write, are recovered however much upstream traffic is lost. Messages and remote calls are not: they may drop. Recovery costs nothing on a link that loses nothing, and `AdditionalClientRedundancy` keeps it rare on one that does.
 
 Limits:
 
@@ -66,7 +66,7 @@ A longer window gives struggling connections more time to recover, at the cost o
 
 ## Set them in Unity
 
-`UnitySystemManager` has inspector fields for `GlobalRedundancy` (Global Redundancy), `ClientRedundancy` (Client Redundancy), `StateInterpolation` and `PartialStateApplyEnabled` (Partial State Apply). `StateRetentionMilliseconds` has no inspector field; set it in code.
+`UnitySystemManager` has inspector fields for `GlobalRedundancy` (Global Redundancy), `AdditionalClientRedundancy` (Additional Client Redundancy), `StateInterpolationTicks` and `PartialStateApplyEnabled` (Partial State Apply). `StateRetentionMilliseconds` has no inspector field; set it in code.
 
 ## Watch for recovery violations
 

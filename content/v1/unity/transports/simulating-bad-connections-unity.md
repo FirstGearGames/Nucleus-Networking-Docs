@@ -55,7 +55,7 @@ public class ConnectionSimulator : MonoBehaviour
 
 Use `StartServerAsync` or `StartClientAsync` in place of `StartHostAsync` for the other roles.
 
-To read what is set, call `GetNetworkConditions<Synapse>()`, or `GetNetworkConditions()` for a pooled list with one entry per transport, which you return to `ListPool` when done.
+To read what is set, call `GetNetworkConditions<Synapse>()`, or `RentNetworkConditions()` for a pooled list with one entry per transport, which you return to `ListPool` when done.
 
 ## Change the conditions while playing
 

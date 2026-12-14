@@ -45,7 +45,7 @@ Ids and `Connection` instances are reused, so an id kept after its peer left can
 
 ## Read the channel and transmission unit
 
-- `DefaultChannel` is the `Channel` used when nothing more specific is asked for. Default `Channel.Unreliable`.
+- `StatePacketChannel` is the `Channel` used when nothing more specific is asked for. Default `Channel.Unreliable`.
 - `GetMaximumTransmissionUnit(Transport transport)` returns how many bytes of that transport's transmission unit the engine may fill, after any [packet transform](./packet-transforms.md) reservation. Ask here rather than reading the transport's configuration.
 
 ## Leave HostLoopbackDelivery at Immediate

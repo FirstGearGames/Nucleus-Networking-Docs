@@ -54,7 +54,7 @@ Every reason but `Reclaimed` leaves the objects uncontrolled and unrelated to on
 
 ## Limit records by time and by count
 
-- `SystemManager.ControllerRetentionSeconds` (default `DefaultControllerRetentionSeconds`, 120) is how long a record stays redeemable. `SystemManager.UnlimitedControllerRetentionSeconds` (0) disables expiry, leaving the record count as the only limit.
+- `SystemManager.ControllerRetentionSeconds` (default `DefaultControllerRetentionSeconds`, 120) is how long a record stays redeemable. `SystemManager.UnsetControllerRetentionSeconds` (0) disables expiry, leaving the record count as the only limit.
 - `SystemManager.MaximumRetainedControllerRecords` (default `DefaultMaximumRetainedControllerRecords`, 64) is how many records may stand at once. Past that, the oldest is evicted, so the most recent departure stays redeemable.
 
 ## Retention does not migrate a host

@@ -68,13 +68,13 @@ A spawn request is judged by a delegate:
 public delegate PredictedSpawnDecision PredictedSpawnValidatorHandler(in PredictedSpawnRequestContext predictedSpawnRequestContext);
 ```
 
-`PredictedSpawnRequestContext` describes the request without building anything: `Connection`, `SystemType` (resolved against this build's own registry), `Components` (a `PredictedSpawnComponents` view of the declared composition), `SystemId`, `GroupId`, `PlatformId`, `SceneHandle`, `PrefabBundleId`, `SystemBundleId`, `SystemLocalId`, `IsDeclaredComposition` and `HasPrefab`.
+`PredictedSpawnRequestContext` describes the request without building anything: `Connection`, `SystemType` (resolved against this build's own registry), `Components` (a `PredictedSpawnComponents` view of the declared composition), `SystemId`, `GroupId`, `PrefabLocalId`, `SceneHandle`, `PrefabBundleId`, `SystemTypeBundleId`, `SystemTypeLocalId`, `IsDeclaredComposition` and `HasPrefab`.
 
 Return a `PredictedSpawnDecision`:
 
 ```csharp
 public static PredictedSpawnDecision Permit(bool isRequesterController = false);
-public static PredictedSpawnDecision Refuse();
+public static PredictedSpawnDecision Reject();
 ```
 
 `Permit(true)` gives the requesting client control of the object. The default is off, since the common predicted spawn is a projectile nobody controls.
@@ -85,11 +85,11 @@ A despawn request is judged the same way:
 public delegate PredictedDespawnDecision PredictedDespawnValidatorHandler(in PredictedDespawnRequestContext predictedDespawnRequestContext);
 ```
 
-`PredictedDespawnRequestContext` carries `Connection` and `System`, the server's own live object. Return `PredictedDespawnDecision.Permit()` or `Refuse()`.
+`PredictedDespawnRequestContext` carries `Connection` and `System`, the server's own live object. Return `PredictedDespawnDecision.Permit()` or `Reject()`.
 
 ### Inspect opening values before deciding
 
-Turn on `PredictedSpawnStateInspectionEnabled` to have the server build the object with its opening state before the validator runs. `PredictedSpawnRequestContext.PredictedSystem` is then that object, so the validator can check real values such as a projectile's speed or a spawn position. It is off by default. A permitted spawn starts the instance that was inspected, so only a refused request costs an extra build.
+Turn on `PredictedSpawnStateInspectionEnabled` to have the server build the object with its opening state before the validator runs. `PredictedSpawnRequestContext.InspectedNetworkSystem` is then that object, so the validator can check real values such as a projectile's speed or a spawn position. It is off by default. A permitted spawn starts the instance that was inspected, so only a refused request costs an extra build.
 
 ## Size the identifier lease
 
@@ -101,8 +101,8 @@ A client spends identifiers the server leased to it ahead of time. These are on 
 | `PredictedSpawnSystemIdsPerSpawn` | How many `NetworkSystem` identifiers each leased spawn carries, so the most systems one predicted object can have. Default 8. An object needing more is refused as `PredictedSpawnRefusal.LeaseExhausted`. |
 | `PredictedSpawnSystemLeaseSize` | Read-only: `PredictedSpawnLeaseSize * PredictedSpawnSystemIdsPerSpawn`. |
 | `PredictedSpawnsPerSecond` | The sustained rate a client earns replacement spawns, or zero for no limit beyond the top-up cadence. Default 30. |
-| `PredictedSpawnLeaseCount` | On a client, how many more objects it can predict now. Zero on the server. |
-| `PredictedSpawnSystemLeaseCount` | On a client, how many more `NetworkSystem` identifiers it holds. Zero on the server. |
+| `LeasedGroupIdCount` | On a client, how many more objects it can predict now. Zero on the server. |
+| `LeasedSystemIdCount` | On a client, how many more `NetworkSystem` identifiers it holds. Zero on the server. |
 
 - The lease size counts objects: a grouped prefab of five systems draws one, like a single system. Raise it for a weapon that fires in bursts. Raise `PredictedSpawnSystemIdsPerSpawn` for a prefab built from more systems.
 - Spent spawns are replaced at most every 0.3 seconds, or once per round trip on a slower link. That alone allows about 26 spawns a second at the default lease of 8. `PredictedSpawnsPerSecond` holds a larger lease to a sustained rate; at the default of 30 it starts limiting once the lease is above about 9, so raising the lease raises the burst, not the rate. Lower it for objects that are expensive to build.

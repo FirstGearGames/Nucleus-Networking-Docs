@@ -21,7 +21,7 @@ These come from state, recovery, spawning and remote calls. All default to `Igno
 | `StateLossReportFloodViolation` | `AllowedLossRepairCount` | Whether the peer just recovered from a stall, the only time an honest peer asks for several repairs at once. Repairs past the allowance are refused either way. |
 | `UnexpectedStateLossReportViolation` | `Tick` | Whether a handover just changed which peer serves the sender its state. A report in flight across that change raises this honestly. The report is discarded and a warning is logged. |
 | `RecoveryUnconfirmedViolation` | `UnconfirmedServeCount` | Whether the peer's connection is losing the recovery itself before assuming it is stalling on purpose. |
-| `UnauthorizedSpawnViolation` | `SystemId`, `SystemBundleId`, `SystemLocalId` | A client re-sending a system the server just despawned does not raise this, so a raise means the id was never one the server despawned. |
+| `UnauthorizedSpawnViolation` | `SystemId`, `SystemTypeBundleId`, `SystemTypeLocalId` | A client re-sending a system the server just despawned does not raise this, so a raise means the id was never one the server despawned. |
 | `RpcSendPermissionViolation` | `SystemId` | Whether permission was revoked while calls were in flight. An honest client raises this on that race alone. |
 | `RpcFloodViolation` | `ReceivedRpcCount`, `AllowedRpcCount` | `RpcManager.MaximumInboundRpcsPerConnectionPerTick` against what the client honestly sends in one tick. |
 

@@ -26,7 +26,7 @@ A client lists a running server within about a second. Call these on the network
 
 | Member | Default | Description |
 |---|---|---|
-| `Port` | `ServerDiscovery.DefaultPort` (`7790`) | The port discovery uses, separate from the transport's port. Both sides must use the same one. |
+| `ScanPort` | `ServerDiscovery.DefaultScanPort` (`7790`) | The port discovery uses, separate from the transport's port. Both sides must use the same one. |
 | `ApplicationKey` | empty | Only servers with the same key are found. Put a version in it to keep builds that cannot play together apart. It is not a password. |
 | `ServerPort` | `ServerDiscovery.UnsetServerPort` (`0`) | The port clients are told to connect on. `0` tells them the port of your first transport. |
 | `MaximumAnswersPerSecond` | `100` | How many requests the server answers each second. `0` answers all of them. |

@@ -12,7 +12,7 @@ The prediction fields sit under **Prediction** on the Unity system manager. Set 
 
 The default is 0 (`SystemManager.UnsetPredictionHistoryTicks`). Left at 0, every client keeps `SystemManager.DefaultPredictionHistoryTicks` (64 ticks, about a second at 60 ticks per second) for every object it holds, controlled or not, which covers most games. The server keeps two ticks.
 
-Set a value only when the default does not fit. It must cover the worst round trip in ticks plus **State Interpolation**, with headroom: a 250 ms round trip at 60 ticks per second is 15 ticks, so with a State Interpolation of 2 use 24 or more.
+Set a value only when the default does not fit. It must cover the worst round trip in ticks plus **State Interpolation Ticks**, with headroom: a 250 ms round trip at 60 ticks per second is 15 ticks, so with State Interpolation Ticks at 2 use 24 or more.
 
 - A history that falls short logs a warning once per system saying the server's value was older than its history holds, and every outcome on that system then reconciles with `MismatchCause.HistoryMissing`.
 - Members take their history size when they initialize, so changing the value after objects have spawned does not resize existing members.

@@ -10,7 +10,7 @@ It lives in `Nucleus.dll`, in the `Nucleus.Integrations.Newfarm` namespace, and 
 
 ## Have these in place first
 
-- Pro. With a free `Nucleus.dll`, `TryStartHostingAsync` and `TryJoinAsync` refuse: they log an error, raise `Abandoned` and return `false`. `ServerManager.IsHostMigrationAvailable` says which you have.
+- Pro. With a free `Nucleus.dll`, `TryStartHostingAsync` and `TryJoinAsync` refuse: they log an error, raise `Abandoned` and return `false`. `ServerManager.IsHostMigrationAvailableInEdition` says which you have.
 - A newfarm directory server that every player can reach. The public directory at `newfarm.nucleus-networking.com` (UDP port `47778`) is free to use, and it is where Unity's host migration components register by default. You can also run your own.
 - An `ISessionHost` for the service the session runs over.
 - `ClientManager.DisconnectResetMode` set to `DisconnectResetMode.RetainReceivedWorld` on every peer, so a survivor still holds the world when its link drops. Set it before the first link comes up.
@@ -99,4 +99,4 @@ A handover does not undo what already left the session, such as a save, a purcha
 
 1. Keep the real record of currency and inventories outside the session, on a backend or another service you trust. Never rely on a world a player hosts for anything players can trade or sell.
 2. Make each transaction safe to repeat, so one sent again after a handover is applied only once.
-3. After a handover, correct currency and inventories from that record in your `ServerManager.AuthorityAdopted` handler. See [Adopt a retained world before starting the server](../core/retaining-the-world-across-a-disconnect.md#adopt-a-retained-world-before-starting-the-server).
+3. After a handover, correct currency and inventories from that record in your `ServerManager.RetainedWorldAdopted` handler. See [Adopt a retained world before starting the server](../core/retaining-the-world-across-a-disconnect.md#adopt-a-retained-world-before-starting-the-server).

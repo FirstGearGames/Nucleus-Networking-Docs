@@ -50,7 +50,7 @@ Rules for `Validate` members:
 
 ## Set the prediction history depth before systems spawn
 
-`SystemManager.PredictionHistoryTicks` sets how many ticks of history `Predict` and `Validate` members keep, so a reconcile can restore any member to a past tick and a replay can read each past tick's client state. Cover the round trip plus `SystemManager.StateInterpolation`, with headroom: at 60 ticks per second a 250 ms round trip is 15 ticks, so with an interpolation of 2 use 24 or more.
+`SystemManager.PredictionHistoryTicks` sets how many ticks of history `Predict` and `Validate` members keep, so a reconcile can restore any member to a past tick and a replay can read each past tick's client state. Cover the round trip plus `SystemManager.StateInterpolationTicks`, with headroom: at 60 ticks per second a 250 ms round trip is 15 ticks, so with an interpolation of 2 use 24 or more.
 
 - The default, `SystemManager.UnsetPredictionHistoryTicks` (0), gives the predicted members of every system a client holds, controlled or not, `SystemManager.DefaultPredictionHistoryTicks` (64 ticks, about a second at 60 ticks per second).
 - The server never rolls back and keeps the members' own two ticks.

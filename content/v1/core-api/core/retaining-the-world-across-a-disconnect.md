@@ -25,7 +25,7 @@ Honoring `RetainReceivedWorld` is Pro-only. The field exists in every edition, b
 4. If this peer's own player should keep playing, connect its client half afterwards. A pure-server successor holds the world but has no character in it.
 
 ```csharp
-coreManager.ServerManager.AuthorityAdopted += OnAuthorityAdopted;
+coreManager.ServerManager.RetainedWorldAdopted += OnAuthorityAdopted;
 
 if (coreManager.ServerManager.TryAdoptRetainedWorld())
     await transport.ConnectAsync(NetworkRole.Server);
@@ -36,11 +36,11 @@ void OnAuthorityAdopted(uint adoptedSystemCount, uint adoptedSceneCount)
 }
 ```
 
-On success it raises `AuthorityAdopted(uint adoptedSystemCount, uint adoptedSceneCount)`, so the game can re-attach whatever it only does for objects it owns. Adoption keeps every identifier the world already has, so no object despawns and respawns.
+On success it raises `RetainedWorldAdopted(uint adoptedSystemCount, uint adoptedSceneCount)`, so the game can re-attach whatever it only does for objects it owns. Adoption keeps every identifier the world already has, so no object despawns and respawns.
 
 ## An adopted world can be missing the old host's last changes
 
-This peer adopts the world as it last saw it. In `AuthorityAdopted`, correct anything players can trade or sell from a record kept outside the session. [A handover can undo the old host's most recent changes](../transports/newfarm-host-migration.md#a-handover-can-undo-the-old-hosts-most-recent-changes) lists what is lost and how to keep currency and inventories safe.
+This peer adopts the world as it last saw it. In `RetainedWorldAdopted`, correct anything players can trade or sell from a record kept outside the session. [A handover can undo the old host's most recent changes](../transports/newfarm-host-migration.md#a-handover-can-undo-the-old-hosts-most-recent-changes) lists what is lost and how to keep currency and inventories safe.
 
 ## Rebuild instead of reconciling on reconnect
 

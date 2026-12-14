@@ -22,7 +22,7 @@ With the default settings a server answers whenever it is running, and a peer th
 
 | Field | Default | Description |
 |---|---|---|
-| Port | `7790` | The port discovery uses, separate from the transport's port. Every build of your game must use the same one. |
+| Scan Port | `7790` | The port discovery uses, separate from the transport's port. Every build of your game must use the same one. |
 | Application Key | empty | Only servers with the same key are found, which keeps different games, and versions that cannot play together, apart. Empty uses the product name. It is not a password. |
 | Automatic Answering Enabled | on | The server answers while it runs, and tells every client it stopped as soon as it stops. |
 | Automatic Server Port Enabled | on | Clients are told to connect on the port your transport listens on. Turn it off and set **Server Port** only when clients reach the server on another port, such as through a container's port mapping. |

@@ -72,7 +72,7 @@ To read the conditions back, ask for one type or for every transport. The list f
 ```csharp
 NetworkConditions? synapseConditions = coreManager.TransportManager.GetNetworkConditions<Synapse>();
 
-List<NetworkConditions?> everyTransportsConditions = coreManager.TransportManager.GetNetworkConditions();
+List<NetworkConditions?> everyTransportsConditions = coreManager.TransportManager.RentNetworkConditions();
 // Read the entries here.
 ListPool<NetworkConditions?>.Return(everyTransportsConditions);
 ```

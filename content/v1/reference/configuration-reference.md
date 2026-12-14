@@ -17,22 +17,22 @@ The step provider can change: `NetworkLoopManager.SetNetworkLoopStepProvider(INe
 
 ## Only the tick rate must match between peers
 
-Every other setting is local: a server and its clients can run different `StateInterpolation`, `EvaluationIntervalTicks`, timeout or retention values. A server and client with different `TickRate` values break replication and interpolation.
+Every other setting is local: a server and its clients can run different `StateInterpolationTicks`, `EvaluationIntervalTicks`, timeout or retention values. A server and client with different `TickRate` values break replication and interpolation.
 
 ## SystemManager
 
 | Setting | Default | Notes |
 |---|---|---|
-| `StateInterpolation` | `DefaultStateInterpolation` (2) | Capped at `MaximumStateInterpolation` (7) when applied. See [Choosing tick rate, interpolation and redundancy](../core-api/state/choosing-tick-rate-interpolation-and-redundancy.md). |
-| `GlobalRedundancy` | 0 | Only usable when the transport's default channel is unreliable. Capped at `StateInterpolation` on the server's sends. |
-| `ClientRedundancy` | 2 | Extra resends a pure client adds to everything it sends upstream, on top of `GlobalRedundancy`. Not capped. |
+| `StateInterpolationTicks` | `DefaultStateInterpolationTicks` (2) | Capped at `MaximumStateInterpolationTicks` (7) when applied. See [Choosing tick rate, interpolation and redundancy](../core-api/state/choosing-tick-rate-interpolation-and-redundancy.md). |
+| `GlobalRedundancy` | 0 | Only usable when the transport's default channel is unreliable. Capped at `StateInterpolationTicks` on the server's sends. |
+| `AdditionalClientRedundancy` | 2 | Extra resends a pure client adds to everything it sends upstream, on top of `GlobalRedundancy`. Not capped. |
 | `StateRetentionMilliseconds` | 1000 | Capped at `MaximumStateRetentionMilliseconds` (2000). |
 | `PartialStateApplyEnabled` | true | A tick that loses some of its packets applies the ones that arrived. Off, the whole tick is discarded and recovered. The receiver's choice alone. |
 | `PredictionHistoryTicks` | `UnsetPredictionHistoryTicks` (0) | How many ticks of history `Predict` and `Validate` members keep. Unset, every client keeps `DefaultPredictionHistoryTicks` (64) and the server keeps two. |
 | `MaximumReplayTicks` | `UnsetMaximumReplayTicks` (0) | Most ticks a reconcile replays; a longer one lands the server's values at its start tick without replaying. 0 sets no limit. |
 | `ReplayHoldRadius` | `UnsetReplayHoldRadius` (0) | Client: only systems it does not control within this distance of a restored system are held during a replay. 0 holds every one. |
 | `DefaultControllerRetentionPolicy` | `ControllerRetentionPolicy.Release` | A system's own override wins, then its group's, then this. |
-| `ControllerRetentionSeconds` | 120 (`DefaultControllerRetentionSeconds`) | `UnlimitedControllerRetentionSeconds` (0) removes the limit. |
+| `ControllerRetentionSeconds` | 120 (`DefaultControllerRetentionSeconds`) | `UnsetControllerRetentionSeconds` (0) removes the limit. |
 | `MaximumRetainedControllerRecords` | 64 (`DefaultMaximumRetainedControllerRecords`) | |
 | `HostMigrationEnabled` | false | |
 
@@ -83,7 +83,7 @@ Every other setting is local: a server and its clients can run different `StateI
 
 | Setting | Default | Notes |
 |---|---|---|
-| `DefaultChannel` | `Channel.Unreliable` | |
+| `StatePacketChannel` | `Channel.Unreliable` | |
 | `HostLoopbackDelivery` | `HostLoopbackDelivery.Immediate` | Settable only to `Immediate`; any other value is refused and logged. |
 | `RoundTripTimeIntervalMilliseconds` | 1000 (`DefaultRoundTripTimeIntervalMilliseconds`) | 0 disables round-trip time measurement. |
 
