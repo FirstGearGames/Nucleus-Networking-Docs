@@ -24,7 +24,7 @@ bool added = await coreManager.TransportManager.TryAddTransportAsync(transport);
 ## Remove a transport
 
 - `TryRemoveTransport(Transport transport)` removes and shuts down one transport, returning `false` if it was not found.
-- `RemoveTransports<T0>()` removes and shuts down every transport of type `T0`, returning them as a `List<Transport>`.
+- `RemoveTransportsAsync<T0>()` removes and shuts down every transport of type `T0`, returning them as a `List<Transport>`.
 
 `Transports` (`IReadOnlyList<Transport>`) lists everything currently added.
 
@@ -52,4 +52,4 @@ Ids and `Connection` instances are reused, so an id kept after its peer left can
 
 `HostLoopbackDelivery` controls how a host delivers a message or call its server half sends to its own client half, or the reverse. From game code it can only be `HostLoopbackDelivery.Immediate`: handlers run before the send call returns. Setting anything else is refused and logged.
 
-`RentInitializedConnection`, `ChangeLocalConnectionState` and `SetRemoteConnectionStateAsConnected` are for transport implementations; see [The Transport contract](./transport-contract.md).
+`RentInitializedConnection`, `SetLocalConnectionState` and `SetRemoteConnectionStateAsConnected` are for transport implementations; see [The Transport contract](./transport-contract.md).

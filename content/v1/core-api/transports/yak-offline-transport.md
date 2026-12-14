@@ -33,7 +33,7 @@ No Unity component ships for Yak. In Unity, add it to the `CoreManager` from a s
 A `CoreManager` that started offline on Yak can replace it with Synapse:
 
 ```csharp
-await coreManager.TransportManager.RemoveTransports<Yak>();
+await coreManager.TransportManager.RemoveTransportsAsync<Yak>();
 
 Synapse synapse = (Synapse)await coreManager.TransportManager.AddTransportAsync<Synapse>();
 synapse.Configuration.Port = port;
