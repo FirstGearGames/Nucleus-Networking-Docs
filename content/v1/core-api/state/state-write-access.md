@@ -42,7 +42,7 @@ Both editions have `Observers`. They differ in what a client that may write, but
 - **Pro:** the value changes on that client at once, and the server corrects it if it disagrees.
 - **Free:** the write is a request. `Value` keeps its old value and no change callback fires on that client. The server applies the request under the same access check and validator as any write, and the result reaches the client like any other change, a round trip later. A request the server rejects leaves nothing to undo.
 
-`NetworkSystem.IsMemberWriteRequested` is `true` on a client whose writes are requests. The controller sets its own members at once in both editions. The Unity demo WriteRequests shows which way a client's writes land and how long each answer takes.
+`NetworkSystem.IsLocalClientWriteRequester` is `true` on a client whose writes are requests. The controller sets its own members at once in both editions. The Unity demo WriteRequests shows which way a client's writes land and how long each answer takes.
 
 ## A contested write shows locally until the server answers (Pro)
 
