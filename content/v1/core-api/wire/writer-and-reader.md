@@ -83,25 +83,25 @@ void Write<T0>(T0 value, CompressionLevel compressionLevel = CompressionLevel.Lo
 
 ## Write deltas
 
-A delta write writes a value relative to a previous one and returns whether it wrote anything. Under `DeltaCheckMode.Checked`, `false` means the value was unchanged; `DeltaCheckMode.Unchecked` always writes. Delta writes use `Writer.DeltaCompressionLevel` instead of a `CompressionLevel` argument.
+A delta write writes a value relative to a previous one and returns whether it wrote anything. Under `DeltaCheckMode.Checked`, `false` means the value was unchanged; `DeltaCheckMode.Unchecked` always writes. Each delta write takes a `compressionLevel` after `deltaCheckMode` and before any `accuracy`, `CompressionLevel.Tight` by default.
 
 ```csharp
-bool TryWriteDeltaInt8(sbyte previousValue, sbyte nextValue, DeltaCheckMode deltaCheckMode);
-bool TryWriteDeltaUInt8(byte previousValue, byte nextValue, DeltaCheckMode deltaCheckMode);
-bool TryWriteDeltaInt16(short previousValue, short nextValue, DeltaCheckMode deltaCheckMode);
-bool TryWriteDeltaUInt16(ushort previousValue, ushort nextValue, DeltaCheckMode deltaCheckMode);
-bool TryWriteDeltaInt32(int previousValue, int nextValue, DeltaCheckMode deltaCheckMode);
-bool TryWriteDeltaUInt32(uint previousValue, uint nextValue, DeltaCheckMode deltaCheckMode);
-bool TryWriteDeltaInt64(long previousValue, long nextValue, DeltaCheckMode deltaCheckMode);
-bool TryWriteDeltaUInt64(ulong previousValue, ulong nextValue, DeltaCheckMode deltaCheckMode);
-bool TryWriteDeltaSingle(float previousValue, float nextValue, DeltaCheckMode deltaCheckMode, float accuracy = DefaultFloatingAccuracyAsSingle);
-bool TryWriteDeltaDouble(double previousValue, double nextValue, DeltaCheckMode deltaCheckMode, float accuracy = DefaultFloatingAccuracyAsSingle);
-bool TryWriteDeltaDecimal(decimal previousValue, decimal nextValue, DeltaCheckMode deltaCheckMode, float accuracy = DefaultFloatingAccuracyAsSingle);
-bool TryWriteDeltaString(string previousValue, string nextValue, DeltaCheckMode deltaCheckMode);
-bool TryWriteDeltaGuid(Guid previousValue, Guid nextValue, DeltaCheckMode deltaCheckMode);
-bool TryWriteDeltaDateTime(DateTime previousValue, DateTime nextValue, DeltaCheckMode deltaCheckMode);
-bool TryWriteDeltaQuaternion(Quaternion previousValue, Quaternion nextValue, DeltaCheckMode deltaCheckMode, float accuracy = DefaultQuaternionAccuracyAsSingle);
-bool TryWriteDelta<T0>(T0 previousValue, T0 nextValue, DeltaCheckMode deltaCheckMode);
+bool TryWriteDeltaInt8(sbyte previousValue, sbyte nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight);
+bool TryWriteDeltaUInt8(byte previousValue, byte nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight);
+bool TryWriteDeltaInt16(short previousValue, short nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight);
+bool TryWriteDeltaUInt16(ushort previousValue, ushort nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight);
+bool TryWriteDeltaInt32(int previousValue, int nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight);
+bool TryWriteDeltaUInt32(uint previousValue, uint nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight);
+bool TryWriteDeltaInt64(long previousValue, long nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight);
+bool TryWriteDeltaUInt64(ulong previousValue, ulong nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight);
+bool TryWriteDeltaSingle(float previousValue, float nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight, float accuracy = DefaultFloatingAccuracyAsSingle);
+bool TryWriteDeltaDouble(double previousValue, double nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight, float accuracy = DefaultFloatingAccuracyAsSingle);
+bool TryWriteDeltaDecimal(decimal previousValue, decimal nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight, float accuracy = DefaultFloatingAccuracyAsSingle);
+bool TryWriteDeltaString(string previousValue, string nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight);
+bool TryWriteDeltaGuid(Guid previousValue, Guid nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight);
+bool TryWriteDeltaDateTime(DateTime previousValue, DateTime nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight);
+bool TryWriteDeltaQuaternion(Quaternion previousValue, Quaternion nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight, float accuracy = DefaultQuaternionAccuracyAsSingle);
+bool TryWriteDelta<T0>(T0 previousValue, T0 nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight);
 ```
 
 `TryWriteDelta*` behaves the same whether the member uses `TransmissionMode.Divine` or `TransmissionMode.Interval`.
@@ -165,7 +165,7 @@ These send a `Connection` by id, and any sender can write any id. Never authoriz
 `Reader` has a matching read for every write (`ReadInt8`, `ReadSingle`, `ReadString`, `ReadDelta<T0>` and so on).
 
 - A full read takes the `CompressionLevel` the write used. Reads default to the same level as their writes (`Loose`, including `ReadString`), except `ReadQuaternion`, which has no default and must be given the level.
-- A delta read takes the previous value and no `DeltaCheckMode`. It uses `Reader.DeltaCompressionLevel`, which must match the writer's `DeltaCompressionLevel`, or every later read goes wrong.
+- A delta read takes the previous value and no `DeltaCheckMode`, then a `compressionLevel` (`Tight` by default) that must match the level the delta was written at, or every later read goes wrong.
 
 Passing the level explicitly on both sides is the clearest way to keep a pair in step.
 
@@ -174,7 +174,6 @@ CoreManager CoreManager { get; }
 Connection Sender { get; }
 uint BitsRemaining { get; }
 bool HasBitsRemaining { get; }
-CompressionLevel DeltaCompressionLevel { get; set; }
 ```
 
 `Sender` is the connection passed to `ReaderPool.Rent`. `BitsRemaining` and `HasBitsRemaining` say whether there is more to read, and `HasReadSpan` (from `IReadOnlyReader`) says whether at least one read span has been added.

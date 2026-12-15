@@ -18,8 +18,8 @@ Mark static extension methods with these attributes from `Nucleus.Serializers`:
 |---|---|
 | `[DefaultWriter]` | Extends `Writer`; takes the value and a `CompressionLevel`. |
 | `[DefaultReader]` | Extends `Reader`; takes a `CompressionLevel` and returns the value. |
-| `[DefaultDeltaWriter]` | Extends `Writer`; takes a previous value, a next value and a `DeltaCheckMode`, and returns `bool`. |
-| `[DefaultDeltaReader]` | Extends `Reader`; takes a previous value and returns the next value. |
+| `[DefaultDeltaWriter]` | Extends `Writer`; takes a previous value, a next value, a `DeltaCheckMode` and a `CompressionLevel`, and returns `bool`. |
+| `[DefaultDeltaReader]` | Extends `Reader`; takes a previous value and a `CompressionLevel`, and returns the next value. |
 
 ```csharp
 [DefaultWriter]
@@ -35,19 +35,19 @@ public static MyType ReadMyType(this Reader reader, CompressionLevel compression
 }
 
 [DefaultDeltaWriter]
-public static bool TryWriteDeltaMyType(this Writer writer, MyType previousValue, MyType nextValue, DeltaCheckMode deltaCheckMode)
+public static bool TryWriteDeltaMyType(this Writer writer, MyType previousValue, MyType nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight)
 {
-    // return true only if something was written
+    // return true only if something was written, at compressionLevel
 }
 
 [DefaultDeltaReader]
-public static MyType ReadDeltaMyType(this Reader reader, MyType previousValue)
+public static MyType ReadDeltaMyType(this Reader reader, MyType previousValue, CompressionLevel compressionLevel = CompressionLevel.Tight)
 {
-    // mirror exactly what the delta writer chose to write
+    // mirror exactly what the delta writer chose to write, at compressionLevel
 }
 ```
 
-The generator checks each method's signature and registers it for you.
+The generator checks each method's signature and registers it for you. A delta pair without the `CompressionLevel` parameter fails the build with an error naming the parameter to add.
 
 ## Register at runtime
 
@@ -70,12 +70,12 @@ public delegate T0 ReadHandler(Reader reader, CompressionLevel compressionLevel)
 public delegate T0 ReadWithAccuracyHandler(Reader reader, CompressionLevel compressionLevel, float accuracy);
 
 // Nucleus.Serializers.GenericDeltaWriter<T0>
-public delegate bool WriteHandler(Writer writer, T0? previousValue, T0? nextValue, DeltaCheckMode deltaCheckMode);
-public delegate bool WriteWithAccuracyHandler(Writer writer, T0? previousValue, T0? nextValue, DeltaCheckMode deltaCheckMode, float accuracy);
+public delegate bool WriteHandler(Writer writer, T0? previousValue, T0? nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel);
+public delegate bool WriteWithAccuracyHandler(Writer writer, T0? previousValue, T0? nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel, float accuracy);
 
 // Nucleus.Serializers.GenericDeltaReader<T0>
-public delegate T0 ReadHandler(Reader reader, T0 previousValue);
-public delegate T0 ReadWithAccuracyHandler(Reader reader, T0 previousValue, float accuracy);
+public delegate T0 ReadHandler(Reader reader, T0 previousValue, CompressionLevel compressionLevel);
+public delegate T0 ReadWithAccuracyHandler(Reader reader, T0 previousValue, CompressionLevel compressionLevel, float accuracy);
 ```
 
 Pass `isSerializerCustom: true`. Once registered, the handler is never replaced, neither by a generated serializer nor by a later registration of your own, so register each handler once.

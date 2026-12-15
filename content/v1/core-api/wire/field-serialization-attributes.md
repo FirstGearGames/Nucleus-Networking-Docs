@@ -121,7 +121,7 @@ public uint TemplateHash;
 public float Stamina;
 ```
 
-- `[Compression]` replaces the compression level for this member only. Use `CompressionLevel.Uncompressed` for a value spread over its whole range, such as a hash or a random identifier.
+- `[Compression]` replaces the compression level for this member only, in its full and delta writes. Use `CompressionLevel.Uncompressed` for a value spread over its whole range, such as a hash or a random identifier.
 - `[Accuracy]` replaces the accuracy for this member only. The value keeps its full precision where you set it, peers receive it at the accuracy given, and a prediction is compared within that accuracy.
 
 For what accuracy and compression level mean, see [Compression, Accuracy and Per-Type Registrations](./compression-accuracy-and-registrations.md).

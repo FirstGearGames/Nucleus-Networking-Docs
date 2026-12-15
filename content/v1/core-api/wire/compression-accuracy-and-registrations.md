@@ -19,7 +19,7 @@ The defaults differ by place:
 |---|---|
 | `NetworkMember<T0>` constructor, `deltaCompressionLevel` | `CompressionLevel.Tight` |
 | Every `Writer.Write*` method, `compressionLevel` | `CompressionLevel.Loose`, so `writer.WriteInt32(value)` is Loose unless you pass a level |
-| `Writer.DeltaCompressionLevel`, the writer's fallback | `CompressionLevel.Tight` |
+| Every `Writer.TryWriteDelta*` and `Reader.ReadDelta*` method, `compressionLevel` | `CompressionLevel.Tight` |
 
 ## Set accuracy per member
 
