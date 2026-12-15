@@ -12,7 +12,7 @@ A `UnityPhysicsManager` is always present, so a missing manager is never the cau
 
 ## A body jitters or trails
 
-- **Visual Smoothing is set but no Smoothed Visual is assigned.** Visual Smoothing has nothing to act on. Assign a child of the body that holds its renderer, such as a child named `Visual`, and let no other script or animation write that child's transform.
+- **Visual Smoothing is set but no Child Graphic is assigned.** Visual Smoothing has nothing to act on. Assign a child of the body that holds its renderer, such as a child named `Visual`, and let no other script or animation write that child's transform.
 - **Blend Mode is Position on a body in contact.** On a body resting in a stack or on the ground, `ConvergenceBlendMode.Position` fights the contacts and shows as jitter. Set **Blend Mode** to `ConvergenceBlendMode.Velocity`, which corrects through the body's own motion.
 - **Residual Close Maximum Speed is too low.** A moving body stays above it, so its small error is never closed and shows as a small, persistent trail. Raise it above the body's ordinary travel speed.
 

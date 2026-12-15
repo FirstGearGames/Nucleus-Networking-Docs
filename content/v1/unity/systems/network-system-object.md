@@ -36,7 +36,7 @@ A duplicated prefab carries the same **Prefab Id** as its source. Rebuilding the
 | `IsSceneObject` | `bool` | True when `SceneObjectId` is not zero. |
 | `PredictedSpawnPolicy` | `Nucleus.Systems.PredictedSpawnPolicy` | The policy authored on the prefab. |
 
-`NetworkSystemObject.TryGetLinked(NetworkSystem, out NetworkSystemObject)` goes the other way: it finds the marker linked to a system, or returns false when none is.
+`NetworkSystemObject.TryGetLinkedObject(NetworkSystem, out NetworkSystemObject)` goes the other way: it finds the marker linked to a system, or returns false when none is.
 
 Remote-call handlers belong on a `NetworkSystem`, which implements `IRpcScope`, never on the marker. Resolve the system through `FirstSystem`, `Systems` or `TryGetFirstSystem`.
 

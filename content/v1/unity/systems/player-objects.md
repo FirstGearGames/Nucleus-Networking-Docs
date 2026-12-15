@@ -14,9 +14,9 @@ Only the server spawns. The spawner also gives an object to every client that au
 - **Spawn Points** (`Transform[]`): the poses new objects are placed on, taken in turn and wrapping round. Leave it empty to spawn every player on the spawner's own transform.
 - **Disconnect Mode** (`NetworkPlayerDisconnectMode`, default `Despawn`): what happens to a player's object when that player leaves.
   - `Despawn`: the object leaves with the player, and a returning player always gets a new one.
-  - `RetainForReturn`: the object stays in the world, uncontrolled, and is handed back to the same player if they return before the retention record lapses. The spawner marks every system on the object `ControllerRetentionPolicy.Retain`. An object whose record expires, is evicted or empties is despawned then.
+  - `Retain`: the object stays in the world, uncontrolled, and is handed back to the same player if they return before the retention record lapses. The spawner marks every system on the object `ControllerRetentionPolicy.Retain`. An object whose record expires, is evicted or empties is despawned then.
 
-`RetainForReturn` matches a returning player by `Connection.Identity`, so it is only as trustworthy as that identity. The default `DefaultClientAuthenticator` identifies a client by its address, which two players behind one NAT can share, so the second player could be handed the first player's object. Use an `IClientAuthenticator` that issues a real per-player identity with this mode.
+`Retain` matches a returning player by `Connection.Identity`, so it is only as trustworthy as that identity. The default `AddressClientAuthenticator` identifies a client by its address, which two players behind one NAT can share, so the second player could be handed the first player's object. Use an `IClientAuthenticator` that issues a real per-player identity with this mode.
 
 ## Find a player's object from code
 

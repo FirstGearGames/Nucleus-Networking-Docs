@@ -54,7 +54,7 @@ A reused instance does not run `Awake` again. Put per-life setup in the marker's
 
 ### NetworkSceneManifest
 
-A `ScriptableObject` (**Create > Nucleus > Network Scene Manifest**) mapping the scene ids the server names to the scene assets a peer loads, and the content bundle each scene ships in. A project has one, loaded from `Resources/NetworkSceneManifest` by `NetworkSceneManifest.LoadProjectManifest()`, so nothing needs assigning in an inspector.
+A `ScriptableObject` (**Create > Nucleus > Network Scene Manifest**) mapping the scene ids the server names to the scene assets a peer loads, and the content bundle each scene ships in. A project has one, loaded from `Resources/NetworkSceneManifest` by `NetworkSceneManifest.Load()`, so nothing needs assigning in an inspector.
 
 `_sceneEntries`, exposed as `Entries`, holds one `SceneEntry` per scene:
 

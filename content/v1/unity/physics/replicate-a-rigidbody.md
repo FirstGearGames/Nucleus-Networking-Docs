@@ -7,7 +7,7 @@ title: "Replicate a rigidbody"
 ## Add NetworkRigidbody
 
 1. Add `NetworkRigidbody` to the GameObject. Unity also adds a `Rigidbody` and a `NetworkSystemObject` if the object lacks them.
-2. Optional: put the renderer on a child, such as one named `Visual`, and assign it to **Smoothed Visual** so the body draws smoothly between physics steps. Set **Visual Smoothing** if corrections show; leave it at `0` on a body that must not trail, such as a fast-falling object. See [NetworkRigidbody](./network-rigidbody.md).
+2. Optional: put the renderer on a child, such as one named `Visual`, and assign it to **Child Graphic** so the body draws smoothly between physics steps. Set **Visual Smoothing** if corrections show; leave it at `0` on a body that must not trail, such as a fast-falling object. See [NetworkRigidbody](./network-rigidbody.md).
 3. Do not add a `NetworkTransform` to the same object. See [NetworkTransform or NetworkRigidbody](./transform-or-rigidbody.md).
 
 Under the default execution mode, `PhysicsExecutionMode.NucleusStepped`, you never rent a system or add a physics driver yourself. Under `PhysicsExecutionMode.UnityStepped` the default world is left to Unity and projected physics is unavailable there; see [Physics execution modes](./physics-execution-modes.md).

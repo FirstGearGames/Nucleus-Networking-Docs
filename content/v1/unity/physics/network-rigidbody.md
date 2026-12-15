@@ -11,7 +11,7 @@ title: "NetworkRigidbody"
 | Member | Type | Notes |
 |---|---|---|
 | `Convergence` | `PhysicsConvergence` (read-only) | The follower that steers the body. The inspector fields below write into `Convergence.Settings`. |
-| `SmoothedVisual` | `Transform` | Optional child that holds the body's renderer, drawn smoothly between physics steps. `NetworkRigidbody` writes its world pose every frame, so no other script or animation may write that transform. |
+| `ChildGraphic` | `Transform` | Optional child that holds the body's renderer, drawn smoothly between physics steps. `NetworkRigidbody` writes its world pose every frame, so no other script or animation may write that transform. |
 | `RemoteExtrapolationEnabled` | `bool` (default `true`) | On, a remote-controlled proxy extrapolates forward from its last received state: more current, but it overshoots on sudden client state changes. Off, it interpolates between received states: smooth, never overshoots, always a step behind. |
 | `Body` | `UnityPhysicsBody` (read-only) | The adapter around the attached `Rigidbody`. |
 | `PhysicsComponent` | `NetworkPhysicsComponent` (read-only) | The replicated component this body sends from or follows. |
@@ -30,10 +30,10 @@ A proxy is a body this peer only follows. A predicted body is one whose `Converg
 | **Blend Mode** | `ConvergenceBlendMode.Position` moves the body straight toward where it should be, so a correction into geometry can briefly push it in before it is pushed back out. `ConvergenceBlendMode.Velocity` corrects through the body's own motion, so contacts, stacks and other bodies are never disrupted. The two look the same in open space. |
 | **Residual Close Per Second** | How quickly an error below Position Threshold is closed. Higher closes a slow body's drift faster, lower is gentler at first contact, and `0` leaves the offset in place. |
 | **Residual Close Maximum Speed** | The body speed above which a small error is left alone, so the close never fights a fresh contact. |
-| **Teleport Distance** (metres) | Proxies only. The error past which the whole pose snaps onto the target instead of gliding; the smoothed visual jumps too. `0` disables it. A predicted body never teleports. |
+| **Teleport Distance** (metres) | Proxies only. The error past which the whole pose snaps onto the target instead of gliding; the child graphic jumps too. `0` disables it. A predicted body never teleports. |
 | **Maximum Projection Time** (seconds) | Proxies only. How far a proxy may lead its last received state. |
 | **Gravity Enabled** (default on) | On, a falling body is carried down under gravity while resting or supported bodies are left alone. Off, gravity is ignored. |
-| **Visual Smoothing** (seconds, default `0`) | Smooths how `SmoothedVisual` moves, hiding the small jumps corrections cause. It needs a **Smoothed Visual** and changes only what is drawn, never the body or what it sends. Larger values smooth more but trail further; `0` turns it off. |
+| **Visual Smoothing** (seconds, default `0`) | Smooths how `ChildGraphic` moves, hiding the small jumps corrections cause. It needs a **Child Graphic** and changes only what is drawn, never the body or what it sends. Larger values smooth more but trail further; `0` turns it off. |
 
 A predicted body's counterpart to Maximum Projection Time is `Convergence.PredictionMaximumProjectionSeconds`, which has no inspector field. The [PhysicsConvergence](../../core-api/physics/physics-convergence.md) page covers every setting in full.
 

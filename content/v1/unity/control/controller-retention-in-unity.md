@@ -29,9 +29,9 @@ Turn on **Override On Disconnect** on a prefab's `NetworkSystemObject`, then set
 **Disconnect Mode** (`NetworkPlayerDisconnectMode`) on `NetworkPlayerSpawner` decides what happens to the player objects it spawns, overriding the manager's default:
 
 - **`Despawn`** (default): the object leaves with its player, and a returning player gets a new one.
-- **`RetainForReturn`**: the object stays, uncontrolled, and is handed back through the spawner when the same `Connection.Identity` reconnects before the record lapses.
+- **`Retain`**: the object stays, uncontrolled, and is handed back through the spawner when the same `Connection.Identity` reconnects before the record lapses.
 
-Use `RetainForReturn` only with an `IClientAuthenticator` that gives each player a real identity. The default `DefaultClientAuthenticator` identifies a client by its address, and two players behind one NAT share an address, so the second can be handed the first player's object.
+Use `Retain` only with an `IClientAuthenticator` that gives each player a real identity. The default `AddressClientAuthenticator` identifies a client by its address, and two players behind one NAT share an address, so the second can be handed the first player's object.
 
 ## Read further
 

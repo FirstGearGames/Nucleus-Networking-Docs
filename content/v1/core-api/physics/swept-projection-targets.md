@@ -14,7 +14,7 @@ public interface IProjectionTargetProvider
 }
 ```
 
-`TargetProvider` is `null` by default in the core API. In Unity, `NetworkRigidbody` always installs `SweptTargetProvider(UnitySweepProvider.Shared)` on every body it binds.
+`TargetProvider` is `null` by default in the core API. In Unity, `NetworkRigidbody` always installs `SweptTargetProvider(UnitySweepProvider.Instance)` on every body it binds.
 
 ## Stop a projected body at geometry with SweptTargetProvider
 

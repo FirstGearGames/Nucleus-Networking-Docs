@@ -66,7 +66,7 @@ Many violation payloads carry a `SystemId` (for example `UnauthorizedMemberChang
 ```csharp
 if (_coreManager.SystemManager.TryGetSystemReference(violationContext.Violation.SystemId, out NetworkSystem networkSystem)
     && networkSystem is not null
-    && NetworkSystemObject.TryGetLinked(networkSystem, out NetworkSystemObject networkSystemObject))
+    && NetworkSystemObject.TryGetLinkedObject(networkSystem, out NetworkSystemObject networkSystemObject))
 {
     GameObject offendingGameObject = networkSystemObject.gameObject;
 }

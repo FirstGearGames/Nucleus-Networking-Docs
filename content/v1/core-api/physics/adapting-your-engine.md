@@ -46,4 +46,4 @@ Without an `ISweepProvider`, [swept projection targets](./swept-projection-targe
 
 ## Use Unity's adapters as a reference
 
-`UnityPhysicsBody` wraps a `Rigidbody`: `Gravity` returns `Vector3.Zero` when `Rigidbody.useGravity` is off, `Drag` maps to `Rigidbody.linearDamping`, and velocity writes are skipped on a kinematic body. Unity's sweep adapter is `UnitySweepProvider.Shared`, a static instance you can reference directly.
+`UnityPhysicsBody` wraps a `Rigidbody`: `Gravity` returns `Vector3.Zero` when `Rigidbody.useGravity` is off, `Drag` maps to `Rigidbody.linearDamping`, and velocity writes are skipped on a kinematic body. Unity's sweep adapter is `UnitySweepProvider.Instance`, a static instance you can reference directly.

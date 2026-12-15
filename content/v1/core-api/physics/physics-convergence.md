@@ -52,7 +52,7 @@ Both close the gap at the same rate in free space.
 ## Read the last step and reset
 
 - `TargetError`: the positional error from the most recent step (target position minus body position).
-- `HasTeleportedThisStep`: true when the most recent step snapped the pose. Use it to collapse a smoothed visual's interpolation so the jump renders instantly.
+- `HasTeleportedThisStep`: true when the most recent step snapped the pose. Use it to collapse a child graphic's interpolation so the jump renders instantly.
 - `Reset()`: clears `TargetError`, `HasTeleportedThisStep` and `IsLocallyPredicted`, for pool reuse or respawn.
 
 ## Replace the projection with TargetProvider
