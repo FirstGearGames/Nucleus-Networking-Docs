@@ -24,7 +24,7 @@ The source generator reports in the Unity console alongside ordinary compile err
 
 `SERIALIZERS001` is by far the most common, with a message like:
 
-> `[Type.Member] Type [SomeType] for [Write/Read] SerializeMethod could not be found; this value will not be networked.`
+> `[Type.Member] Type [SomeType] has no serializer; this value will not be networked.`
 
 The generator found no serializer for that member's type. Fix it one of two ways:
 

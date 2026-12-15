@@ -26,8 +26,8 @@ Transforms and Transform Space cannot change during play.
 
 The space is fixed for the object's life.
 
-- **`TransformSpace.Local`** (default) uses a `UnityLocalTransformComponent`, which replicates `Transform.localPosition` and `Transform.localRotation`. An object that stays put inside a moving parent sends nothing. The parent must be replicated too, so both peers measure the offset from the same frame. On a reparent the object keeps its local offset inside the new parent (`IsWorldPoseKeptOnReparent` is `false`).
-- **`TransformSpace.World`** uses a `UnityWorldTransformComponent`, which replicates `Transform.position` and `Transform.rotation`. Use it when the object can hang from something that is not replicated, such as a client-local rig. A reparent moves nothing (`IsWorldPoseKeptOnReparent` is `true`), but a carried object sends its pose every tick it rides, even while still relative to its carrier.
+- **`TransformSpace.Local`** (default) uses a `UnityLocalTransformComponent`, which replicates `Transform.localPosition` and `Transform.localRotation`. An object that stays put inside a moving parent sends nothing. The parent must be replicated too, so both peers measure the offset from the same frame. On a reparent the object keeps its local offset inside the new parent (`IsWorldPoseKeptOnParentChange` is `false`).
+- **`TransformSpace.World`** uses a `UnityWorldTransformComponent`, which replicates `Transform.position` and `Transform.rotation`. Use it when the object can hang from something that is not replicated, such as a client-local rig. A reparent moves nothing (`IsWorldPoseKeptOnParentChange` is `true`), but a carried object sends its pose every tick it rides, even while still relative to its carrier.
 
 ## Replicate several parts with one NetworkTransform
 

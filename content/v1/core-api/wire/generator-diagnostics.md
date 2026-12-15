@@ -28,7 +28,7 @@ An early error stops later stages for that type, so one `NETWORKTYPEFINDER01` er
 
 This is the most common diagnostic. Its message looks like:
 
-> `[Type.Member] Type [SomeType] for [Write/Read] SerializeMethod could not be found; this value will not be networked.`
+> `[Type.Member] Type [SomeType] has no serializer; this value will not be networked.`
 
 Fix it one of two ways:
 

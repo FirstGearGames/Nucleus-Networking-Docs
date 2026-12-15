@@ -46,7 +46,7 @@ The two rebuild steps are public static methods in the `Nucleus.Integrations.Uni
 | Method | Same as |
 |---|---|
 | `NetworkPrefabCollectionBuilder.Rebuild()` | **Rebuild Network Prefab Collection** |
-| `NetworkSceneManifestBuilder.RebuildSceneManifest()` | **Rebuild Network Scene Manifest** |
+| `NetworkSceneManifestBuilder.Rebuild()` | **Rebuild Network Scene Manifest** |
 | `NetworkSceneManifestBuilder.RebuildWithPrefabCollection()` | Both, prefab collection first, the order **Build Content Bundles** uses |
 
 To run it from the command line, pass the method to Unity with `-executeMethod`:
