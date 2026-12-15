@@ -31,7 +31,7 @@ coreManager.BundleManager.SetBundleLoader(myLoader);
 
 ## Gate spawns on content
 
-`NetworkSystem.RequiredBundleId` is the bundle a spawn needs. It defaults to the bundle the prefab was built into (`PrefabBundleId`). Override it with `SetRequiredBundleId(ushort bundleId)`, and clear the override with `UnsetRequiredBundleId` (`ushort.MaxValue`).
+`NetworkSystem.RequiredBundleId` is the bundle a spawn needs. It defaults to the bundle the prefab was built into (`PrefabBundleId`). Override it with `SetRequiredBundleId(ushort bundleId)`, and clear the override with `UnsetRequiredBundleIdOverride` (`ushort.MaxValue`).
 
 `BundleManager.SpawnGate`, a `BundleInterestCondition`, withholds a spawn from a client that does not yet hold `RequiredBundleId`. The object spawns normally once the client confirms the bundle. Without the gate, a spawn for content a client lacks arrives anyway and fails at instantiation.
 

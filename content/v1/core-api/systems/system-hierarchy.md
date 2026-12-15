@@ -41,10 +41,10 @@ On a receiver, `ParentId` can name a system that has not arrived yet:
 ```csharp
 public uint ParentId { get; }
 public bool IsParentResolved { get; }
-public event ParentChangedHandler ParentChanged;
+public event ParentIdChangedHandler ParentIdChanged;
 ```
 
-`IsParentResolved` is true once the system holds a live reference to the parent `ParentId` names. It is false for an unparented system and for one whose parent has not arrived. `ParentChanged` fires on the server as it reparents and on a client as it applies the change, and carries the Ids:
+`IsParentResolved` is true once the system holds a live reference to the parent `ParentId` names. It is false for an unparented system and for one whose parent has not arrived. `ParentIdChanged` fires on the server as it reparents and on a client as it applies the change, and carries the Ids:
 
 ```csharp
 void OnParentChanged(uint previousParentId, uint currentParentId)

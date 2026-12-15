@@ -45,7 +45,7 @@ On a client, `EnsureStopSystem` is the only way to remove a networked object. De
 
 The call parks the object rather than removing it:
 
-- `NetworkSystem.IsPredictedDespawnPending` becomes true and `PredictedDespawnPending` fires.
+- `NetworkSystem.IsPredictedDespawnPending` becomes true and `PredictedDespawnRequested` fires.
 - `INetworkSystemSpawnHandler.OnPredictedDespawnPendingChanged(networkSystem, isPredictedDespawnPending)` is called with `true`, and with `false` if the server refuses. Its default body is empty; the Unity integration deactivates the GameObject.
 - The system stays started and the server's state still applies, but the client cannot change it: member writes are ignored, `TrySendRpc` returns false, no client state is sent, and it is not simulated.
 
@@ -114,7 +114,7 @@ A client spends identifiers the server leased to it ahead of time. These are on 
 
 - `PredictedSpawnConfirmed`: the server agrees the object exists. Raised before the server's state is applied.
 - `PredictedSpawnRejected(PredictedSpawnRejectReason)`: the server refused the object. Raised just before the local copy is torn down.
-- `PredictedDespawnPending`: the client asked to remove this object and is waiting.
+- `PredictedDespawnRequested`: the client asked to remove this object and is waiting.
 - `PredictedDespawnRejected(PredictedDespawnRejectReason)`: the server refused the removal; the object comes back where the server has it.
 
 | Enum | Values |

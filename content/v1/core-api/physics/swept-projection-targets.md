@@ -9,7 +9,7 @@ By default `PhysicsConvergence.Step` projects the latest server snapshot forward
 ```csharp
 public interface IProjectionTargetProvider
 {
-    void ComputeTarget(IPhysicsBody physicsBody, in PhysicsSnapshot remotePhysicsSnapshot, float tickDelta,
+    void ComputeTarget(IPhysicsBody physicsBody, in PhysicsSnapshot remotePhysicsSnapshot, float tickIntervalSeconds,
         float ticksToProject, GravityProjection gravityProjection, out PhysicsSnapshot targetPhysicsSnapshot);
 }
 ```

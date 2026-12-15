@@ -16,11 +16,11 @@ A distance condition reads positions through its own `TryReadSourcePosition` (th
 
 ## An object disappears at range when it should only freeze, or the reverse
 
-Past the despawn cutoff, `DistanceInterestLadder.Resolve` returns an unmet spawn. Past only the stop cutoff, it returns an unmet stop. Despawn always outranks stop. Whether an unmet stop removes the object depends on `NetworkSystem.DespawnWhenStoppedEnabled`: off, the object freezes and keeps its last state; on, it is treated as culled once stopped.
+Past the despawn cutoff, `DistanceInterestLadder.Resolve` returns an unmet spawn. Past only the stop cutoff, it returns an unmet stop. Despawn always outranks stop. Whether an unmet stop removes the object depends on `NetworkSystem.DespawnOnInterestStopEnabled`: off, the object freezes and keeps its last state; on, it is treated as culled once stopped.
 
-On a grouped object (several systems sharing one `NetworkSystemGroup`), the object leaves only once every member's stop is unmet and has `DespawnWhenStoppedEnabled` set. One member with the flag off keeps the whole object in place. An ungrouped system with the flag on despawns as soon as its stop is unmet.
+On a grouped object (several systems sharing one `NetworkSystemGroup`), the object leaves only once every member's stop is unmet and has `DespawnOnInterestStopEnabled` set. One member with the flag off keeps the whole object in place. An ungrouped system with the flag on despawns as soon as its stop is unmet.
 
-**Fix:** check `DespawnWhenStoppedEnabled` on every system in the group, not just one.
+**Fix:** check `DespawnOnInterestStopEnabled` on every system in the group, not just one.
 
 ## Objects flicker in and out at a cull boundary
 

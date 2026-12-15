@@ -6,11 +6,11 @@ title: "Frozen or gone: what a stop does to the object"
 
 When a `NetworkSystem` stops for a player, its object either stays on that player's client, frozen where it was, or is despawned there like an ordinary despawn. A frozen object is cheap to bring back, because only its updates resume.
 
-`NetworkSystem.DespawnWhenStoppedEnabled` chooses which. Rules and `InterestStopResolving` decide whether a system stops; this setting decides what the stop does.
+`NetworkSystem.DespawnOnInterestStopEnabled` chooses which. Rules and `InterestStopResolving` decide whether a system stops; this setting decides what the stop does.
 
 ## Choose frozen or gone with Despawn When All Stopped
 
-On `NetworkInterestObject`, the **Despawn When All Stopped** checkbox sets `DespawnWhenStoppedEnabled` on every `NetworkSystem` on the object. It is on by default.
+On `NetworkInterestObject`, the **Despawn When All Stopped** checkbox sets `DespawnOnInterestStopEnabled` on every `NetworkSystem` on the object. It is on by default.
 
 On an object with several systems, the object is despawned for a player only once every system has stopped for that player. One system still replicating, because its rules have not stopped it or a handler waived the stop, keeps the whole object with that player.
 

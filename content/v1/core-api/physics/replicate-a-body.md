@@ -43,7 +43,7 @@ This reads `Position`, `Rotation` and the sleeping and kinematic flags off `phys
 PhysicsSnapshot snapshot = physicsComponent.BuildSnapshot();
 float ticksToProject = GetTicksToProject(physicsComponent);
 
-convergence.Step(physicsBody, in snapshot, tickDelta, ticksToProject);
+convergence.Step(physicsBody, in snapshot, tickIntervalSeconds, ticksToProject);
 ```
 
 `ticksToProject` is the snapshot's age in ticks. Peers do not share a tick counter, so do not subtract `CaptureTick` from this peer's tick. Measure the age in the server's numbering with `Connection.TryGetRemoteTickEstimate` on the connection to the server:
@@ -90,7 +90,7 @@ public class PhysicsDriver : INetworkLoopStepCallback
             {
                 PhysicsSnapshot snapshot = physicsComponent.BuildSnapshot();
                 float ticksToProject = GetTicksToProject(physicsComponent);
-                convergence.Step(physicsBody, in snapshot, tickDelta, ticksToProject);
+                convergence.Step(physicsBody, in snapshot, tickIntervalSeconds, ticksToProject);
             }
 
             WorldStep(); // your simulation

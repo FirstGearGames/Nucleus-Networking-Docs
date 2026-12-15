@@ -11,7 +11,7 @@ title: "NetworkSystem reference"
 | `PrefabBundleId` | `ushort` | The content bundle owning this system's prefab. Meaningful only for a dynamically spawned prefab; zero is the base build. |
 | `RequiredBundleId` | `ushort` | The bundle a client must hold before this system may spawn for it. Falls back to `PrefabBundleId` when no override is set. Server-side only; clients never receive it. |
 | `SetRequiredBundleId(ushort)` | method | Overrides `RequiredBundleId` without changing `PrefabBundleId`. |
-| `UnsetRequiredBundleId` | `const ushort` | `ushort.MaxValue`, **not** `0` like the other Unset constants, because zero is a valid requirement naming the base build. |
+| `UnsetRequiredBundleIdOverride` | `const ushort` | `ushort.MaxValue`, **not** `0` like the other Unset constants, because zero is a valid requirement naming the base build. |
 | `IsSceneObject` | `bool` | True when `PlatformId` names a scene object that already exists on every peer, rather than a prefab a receiver must instantiate. |
 | `SceneHandle` | `uint` | The live scene instance this system belongs to. `UnsetSceneHandle` (`0`) when it belongs to the scene the peer booted into rather than one the server opened. |
 | `GroupId` | `uint` | The `NetworkSystemGroup` this system belongs to. `UnsetGroupId` (`0`) when ungrouped. |
@@ -52,7 +52,7 @@ These answer "is the server, client or host running here", not "do I control thi
 | `TryGetComponent<T0>(out T0 component)` | The first attached component of type `T0`. Returns false when none is attached. |
 | `TryGetComponent<T0>(byte componentId, out T0 component)` | The component at a component Id, when it is of type `T0`. The Id is the order the component was added in, the same on every peer. |
 | `MaximumComponentCount` | The most components one system can hold: 31. |
-| `GroupMemberCount` | The number of members in this system's group, or zero when ungrouped. On a client it is the count received when the group arrived. |
+| `GroupSystemCount` | The number of members in this system's group, or zero when ungrouped. On a client it is the count received when the group arrived. |
 
 [What a system is](./what-is-a-system.md) shows how to walk every component of a repeated type.
 

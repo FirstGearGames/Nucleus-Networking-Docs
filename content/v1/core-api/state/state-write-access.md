@@ -10,12 +10,12 @@ Every `NetworkSystem` has a `MemberWriteAccess`:
 public enum MemberWriteAccess : byte
 {
     Controller = 0,
-    AnyClient = 2,
+    Observers = 2,
 }
 ```
 
 - `Controller` (default): the server, or the single controlling client.
-- `AnyClient`: the server, and any client that currently observes the system.
+- `Observers`: the server, and any client that currently observes the system.
 
 Write access adds writers; it does not change control. `ControllerConnectionId` stays exclusive and server-assigned, and client state, prediction and reconcile stay controller-only.
 
@@ -37,7 +37,7 @@ Every writer, the controller included, must observe the system. Losing interest 
 
 ## How a client's write lands depends on the edition
 
-Both editions have `AnyClient`. They differ in what a client that may write, but does not control the system, sees when it sets a member:
+Both editions have `Observers`. They differ in what a client that may write, but does not control the system, sees when it sets a member:
 
 - **Pro:** the value changes on that client at once, and the server corrects it if it disagrees.
 - **Free:** the write is a request. `Value` keeps its old value and no change callback fires on that client. The server applies the request under the same access check and validator as any write, and the result reaches the client like any other change, a round trip later. A request the server rejects leaves nothing to undo.

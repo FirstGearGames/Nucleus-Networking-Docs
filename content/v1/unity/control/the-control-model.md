@@ -22,7 +22,7 @@ These are controller-only, whatever the write-access setting:
 
 - **Client state.** Only the controller's client state is accepted.
 - **Prediction.** The controlling client predicts the object from its own client state, compares each value the server sends with its prediction, and replays when they differ. Other clients receive the server's state and hold the object still during a replay, unless **Predicted By Observers** (`NetworkSystem.ObserverPredictionEnabled`) is ticked on its `NetworkSystemObject`.
-- **Setting members.** The default access, `MemberWriteAccess.Controller`, allows the server or the controlling client. `MemberWriteAccess.AnyClient` widens this to other observers (in Free their writes are requests the server answers); see [Letting clients set members](../../core-api/state/state-write-access.md).
+- **Setting members.** The default access, `MemberWriteAccess.Controller`, allows the server or the controlling client. `MemberWriteAccess.Observers` widens this to other observers (in Free their writes are requests the server answers); see [Letting clients set members](../../core-api/state/state-write-access.md).
 
 Remote calls work the same way: `RpcSendAccess.Controller` is the default.
 
@@ -32,7 +32,7 @@ When a client sets a member or makes a remote call, the server checks, in order:
 
 1. Does the connection observe the object? If not, it is refused.
 2. Is it the object's controller? If so, it is admitted.
-3. Otherwise it is admitted only when the access is `MemberWriteAccess.AnyClient` or `RpcSendAccess.AnyClient`.
+3. Otherwise it is admitted only when the access is `MemberWriteAccess.Observers` or `RpcSendAccess.Observers`.
 
 ## Test control on a second machine, not only on a host
 

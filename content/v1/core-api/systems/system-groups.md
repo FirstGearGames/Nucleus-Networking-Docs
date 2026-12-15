@@ -60,10 +60,10 @@ group.Despawn();
 
 ## Read the member count
 
-`NetworkSystem.GroupMemberCount` is the number of systems in the group, or zero when ungrouped. On the server it is the live count. On a receiver it is the count received with the first member, which tells it how many systems to expect for that `GroupId`.
+`NetworkSystem.GroupSystemCount` is the number of systems in the group, or zero when ungrouped. On the server it is the live count. On a receiver it is the count received with the first member, which tells it how many systems to expect for that `GroupId`.
 
 ```csharp
-uint expected = someSystem.GroupMemberCount;
+uint expected = someSystem.GroupSystemCount;
 ```
 
 ## Set controller retention for the whole group

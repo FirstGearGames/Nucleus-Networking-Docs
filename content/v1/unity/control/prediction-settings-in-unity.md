@@ -14,7 +14,7 @@ The default is 0 (`SystemManager.UnsetPredictionHistoryTicks`). Left at 0, every
 
 Set a value only when the default does not fit. It must cover the worst round trip in ticks plus **State Interpolation Ticks**, with headroom: a 250 ms round trip at 60 ticks per second is 15 ticks, so with State Interpolation Ticks at 2 use 24 or more.
 
-- A history that falls short logs a warning once per system saying the server's value was older than its history holds, and every outcome on that system then reconciles with `MismatchCause.HistoryMissing`.
+- A history that falls short logs a warning once per system saying the server's value was older than its history holds, and every outcome on that system then reconciles with `MismatchReason.HistoryMissing`.
 - Members take their history size when they initialize, so changing the value after objects have spawned does not resize existing members.
 
 ## Cap replay length from code

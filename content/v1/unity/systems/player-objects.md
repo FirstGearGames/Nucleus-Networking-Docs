@@ -56,7 +56,7 @@ Your own spawner needs two things:
 private void OnClientAuthenticated(Connection connection)
 {
     // spawn your prefab, get its NetworkSystemObject, then:
-    playerNetworkSystem.SetController(connection);
+    playerNetworkSystem.TrySetController(connection);
 }
 ```
 

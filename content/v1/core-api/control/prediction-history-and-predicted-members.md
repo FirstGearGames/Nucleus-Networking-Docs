@@ -34,9 +34,9 @@ What a predicted role does depends on the peer:
 Every client that predicts a system, its controller and an observer with `ObserverPredictionEnabled` set, compares each value the server sends for a `Validate` member with its own prediction for that tick:
 
 - **A match** is discarded. The prediction stands and the server's value is not applied.
-- **A value outside the member's tolerance** is recorded with the tick and a `MismatchCause`, and the system keeps predicting until the `Reconcile` step, where the engine restores and replays from that tick (see [Reconciliation and replay](./reconciliation.md)).
-- **A history too shallow** to reach the tick is recorded as `MismatchCause.HistoryMissing`, and the system logs a warning once naming `SystemManager.PredictionHistoryTicks`.
-- **A value the server sent to resynchronize this client** (the first values received, or a resend after loss) is compared like any other, and is recorded as `MismatchCause.Resync` only when it differs.
+- **A value outside the member's tolerance** is recorded with the tick and a `MismatchReason`, and the system keeps predicting until the `Reconcile` step, where the engine restores and replays from that tick (see [Reconciliation and replay](./reconciliation.md)).
+- **A history too shallow** to reach the tick is recorded as `MismatchReason.HistoryMissing`, and the system logs a warning once naming `SystemManager.PredictionHistoryTicks`.
+- **A value the server sent to resynchronize this client** (the first values received, or a resend after loss) is compared like any other, and is recorded as `MismatchReason.Resync` only when it differs.
 
 A difference means the result depended on something the client could not see in time, such as a jump the server refuses because of health only the server drains.
 

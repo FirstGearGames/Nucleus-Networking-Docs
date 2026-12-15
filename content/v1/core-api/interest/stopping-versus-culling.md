@@ -18,7 +18,7 @@ Interest can end replication to a connection in two ways:
 
 ## Choose whether a stopped object is reclaimed
 
-`NetworkSystem.DespawnWhenStoppedEnabled` decides what a stop costs the receiver:
+`NetworkSystem.DespawnOnInterestStopEnabled` decides what a stop costs the receiver:
 
 - `false`: the stopped object stays on the receiver. Use this for something a player is looking at.
 - `true`: the stopped object is reclaimed rather than left frozen. Use this for something a player has left behind.
@@ -45,7 +45,7 @@ public struct InterestStopContext
 
 - The context is seeded with what the conditions resolved and passed by reference through every subscriber in subscription order. The last subscriber to write settles the answer.
 - A subscriber speaking for one system tests `NetworkSystem` first and otherwise leaves `IsStopped` alone.
-- Where `DespawnWhenStoppedEnabled` is set, declining a stop keeps the whole object with that connection.
+- Where `DespawnOnInterestStopEnabled` is set, declining a stop keeps the whole object with that connection.
 - It is raised once per pair on the interest cadence, on the network loop thread. Subscribers must be pure, cheap reads that neither start nor stop systems, change observers, nor block.
 - It is never raised for an emulated connection or one on an in-memory transport. It is raised for a host's own client while `InterestManager.HostInterestEnabled` is set, but a stop settled there is only reported through `HostInterestMembership`, not acted on.
 - Subscribing makes the interest pass evaluate the system even when it has no interest condition. Removing the last subscriber undoes that.

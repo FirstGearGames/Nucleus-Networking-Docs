@@ -48,7 +48,7 @@ When detaching, read the world pose before the call and write it back afterwards
 - `HasParent`: true whenever `ParentId` is set, even if the parent has not arrived on this peer yet.
 - `Parent`: the parent's `NetworkSystem`, or `null` when unparented or not yet arrived.
 - `IsParentResolved`: true once `Parent` is not null.
-- `ParentChanged`: a `NetworkSystem.ParentChangedHandler(uint previousParentId, uint currentParentId)` event, raised on the server as it makes the change and on each client as it applies it.
+- `ParentIdChanged`: a `NetworkSystem.ParentIdChangedHandler(uint previousParentId, uint currentParentId)` event, raised on the server as it makes the change and on each client as it applies it.
 
 `Parent` may still be null inside the callback, so read `ParentId` or `HasParent` there:
 
@@ -56,7 +56,7 @@ When detaching, read the world pose before the call and write it back afterwards
 private void OnSystemLinked(NetworkSystem system)
 {
     _crateSystem = system;
-    _crateSystem.ParentChanged += OnParentChanged;
+    _crateSystem.ParentIdChanged += OnParentChanged;
 }
 
 private void OnParentChanged(uint previousParentId, uint currentParentId)

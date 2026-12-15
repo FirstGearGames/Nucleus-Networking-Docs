@@ -16,10 +16,10 @@ Only spawns with a `PlatformId` reach the handler. A code-only system (`NetworkS
 
 `INetworkSystemSpawnHandler` has one member for each kind of networked object, and they differ in who builds the `NetworkSystem`.
 
-**Scene objects** already exist locally. Return the system you built for the object from `TryBindSceneObject`:
+**Scene objects** already exist locally. Return the system you built for the object from `TryRemovePendingSceneObject`:
 
 ```csharp
-bool TryBindSceneObject(in SceneObjectKey sceneObjectKey, out NetworkSystem networkSystem);
+bool TryRemovePendingSceneObject(in SceneObjectKey sceneObjectKey, out NetworkSystem networkSystem);
 ```
 
 Return a system that is rented and initialized but not started; the framework assigns its identifiers and applies the incoming state. Returning `false` is an error: the scene was not loaded, or the scenes differ.
@@ -42,11 +42,11 @@ public readonly struct SceneObjectKey : IEquatable<SceneObjectKey>
 {
     public readonly uint SceneHandle;
     public readonly uint SceneObjectId;
-    public readonly uint GroupMemberKey;
+    public readonly uint GroupSystemKey;
 }
 ```
 
-`SceneHandle` is the live scene instance, or `NetworkSystem.UnsetSceneHandle` for the scene the peer booted into rather than one the server opened. `SceneObjectId` is the id stamped on the object. `GroupMemberKey` says which of the object's systems the spawn is for; it is the `NetworkSystem.GroupMemberKey` the server grouped that system under, or `NetworkSystem.UnsetGroupMemberKey` for an ungrouped system.
+`SceneHandle` is the live scene instance, or `NetworkSystem.UnsetSceneHandle` for the scene the peer booted into rather than one the server opened. `SceneObjectId` is the id stamped on the object. `GroupSystemKey` says which of the object's systems the spawn is for; it is the `NetworkSystem.GroupSystemKey` the server grouped that system under, or `NetworkSystem.UnsetGroupSystemKey` for an ungrouped system.
 
 ## Link a group's members to one instance
 
@@ -59,7 +59,7 @@ Systems that share a `groupId` other than `NetworkSystem.UnsetGroupId` link onto
 - `OnSystemDespawned(NetworkSystem networkSystem, bool isObjectKept)`: the system stopped, on the server once its despawn was sent, or on a receiver when the despawn applies.
   - `isObjectKept` true: an interest condition stopped the system for this peer alone and the server wants the object kept. Release the link, keep the object, and register it against `networkSystem`'s `Id` so a later re-entry spawn links onto it instead of building a second one.
   - `isObjectKept` false: release every link and destroy the object, unless the object's own destruction started the stop.
-- `OnRetainedObjectReleased(uint systemId)`: the server has now culled or despawned a system whose object you kept. Reclaim the object kept under `systemId` as an ordinary despawn would. It is called for any despawn of an id this peer no longer routes, so it must do nothing when no object is kept under that id.
+- `OnKeptObjectReleased(uint systemId)`: the server has now culled or despawned a system whose object you kept. Reclaim the object kept under `systemId` as an ordinary despawn would. It is called for any despawn of an id this peer no longer routes, so it must do nothing when no object is kept under that id.
 
 ## Handle the failures the framework cannot catch
 

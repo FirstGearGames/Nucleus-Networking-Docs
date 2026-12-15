@@ -77,7 +77,7 @@ If no answer arrives, the client despawns its copy and raises `PredictedSpawnRej
 
 With the `Despawn` flag, call `networkSystemObject.Despawn()` on the client, the same call the server uses. It asks the server through `SystemManager.EnsureStopSystem`.
 
-- `PredictedDespawnPending` is raised when the request goes out. The object is parked, not despawned: the GameObject is deactivated, so its renderers and colliders leave the world and its behaviours stop. Member writes from any script are ignored, and it sends no client state or remote calls. It keeps receiving the server's state.
+- `PredictedDespawnRequested` is raised when the request goes out. The object is parked, not despawned: the GameObject is deactivated, so its renderers and colliders leave the world and its behaviours stop. Member writes from any script are ignored, and it sends no client state or remote calls. It keeps receiving the server's state.
 - `IsPredictedDespawnPending` is true until the server answers.
 - If the server agrees, it removes the object on the tick the request rode with, and the GameObject returns to the prefab pool like any despawned object.
 - `PredictedDespawnRejected(PredictedDespawnRejectReason reason)` is raised when the server refuses, after the same GameObject is reactivated where the server has it.

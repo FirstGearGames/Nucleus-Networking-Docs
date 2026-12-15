@@ -7,7 +7,7 @@ title: "Who May Send a Call, and How Many"
 Every `NetworkSystem` has an `RpcSendAccess`:
 
 - `RpcSendAccess.Controller` (default): only the server, or the controlling client, may send the system a call.
-- `RpcSendAccess.AnyClient`: the server and any client that currently observes the system may send. A client that stops observing the system loses the right with it.
+- `RpcSendAccess.Observers`: the server and any client that currently observes the system may send. A client that stops observing the system loses the right with it.
 
 Only the server can change it:
 

@@ -22,11 +22,11 @@ Fix: make sure each player controls the object it plays through. In a condition 
 
 ## An object disappears at range when it should only freeze, or the reverse
 
-Past the despawn distance the object is despawned. Past only the stop distance it stops, and despawn wins when both apply. Whether a stop removes the object is `NetworkSystem.DespawnWhenStoppedEnabled`: off, the object freezes with its last state; on, it is removed once stopped.
+Past the despawn distance the object is despawned. Past only the stop distance it stops, and despawn wins when both apply. Whether a stop removes the object is `NetworkSystem.DespawnOnInterestStopEnabled`: off, the object freezes with its last state; on, it is removed once stopped.
 
-On an object with several systems sharing one `NetworkSystemGroup`, the object leaves only once every member has stopped with `DespawnWhenStoppedEnabled` set. One member with it off keeps the object in place. A system with no group despawns on its own stop.
+On an object with several systems sharing one `NetworkSystemGroup`, the object leaves only once every member has stopped with `DespawnOnInterestStopEnabled` set. One member with it off keeps the object in place. A system with no group despawns on its own stop.
 
-Fix: check `DespawnWhenStoppedEnabled` on every system in the group, not just one.
+Fix: check `DespawnOnInterestStopEnabled` on every system in the group, not just one.
 
 ## A distance rule only stops, and never despawns
 

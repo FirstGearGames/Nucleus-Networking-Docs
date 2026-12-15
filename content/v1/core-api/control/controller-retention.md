@@ -23,7 +23,7 @@ Systems and groups leave their override unset by default.
 
 When a connection is first given control of something retained, the server delivers it a token once, reliably, over `ControllerRetentionTokenNotice`. On the client, `SystemManager.LocalControllerRetentionToken` holds it and `SystemManager.LocalControllerRetentionTokenReceived` fires when it arrives. Persist it then, somewhere that outlives the session.
 
-`ControllerRetentionToken` is a readonly struct with `Id`, `Generation` and `IsValid` (true when `Id` is not the unset value). It is meaningful only to the peer that issued it and is safe to store beside an account record. A stale token fails to resolve instead of naming somebody else's record.
+`ControllerRetentionToken` is a readonly struct with `Id`, `Generation` and `IsSet` (true when `Id` is not the unset value). It is meaningful only to the peer that issued it and is safe to store beside an account record. A stale token fails to resolve instead of naming somebody else's record.
 
 ## Reclaim the objects with the token
 

@@ -58,7 +58,7 @@ Do not call either on a started system. Stop it with `SystemManager.EnsureStopSy
 
 ## Watch for a composition to find it on other peers
 
-A rented system has `NetworkSystem.UnsetPlatformId`, so `INetworkSystemSpawnHandler` never sees it: there is no `TryBindSceneObject` or `OnDynamicSystemSpawned` call. Other peers have no identifier to look it up by.
+A rented system has `NetworkSystem.UnsetPlatformId`, so `INetworkSystemSpawnHandler` never sees it: there is no `TryRemovePendingSceneObject` or `OnDynamicSystemSpawned` call. Other peers have no identifier to look it up by.
 
 Register a watch instead. `NetworkSystemPool.Watch<TSystem, TComponent0...>(coreManager, acquired, released)` subscribes to every system of that type and component composition on the peer that registers it, whether the system started there or arrived from the network. It returns a `NetworkSystemWatch`; pass it to `NetworkSystemPool.Unwatch(watch)` when you are done.
 

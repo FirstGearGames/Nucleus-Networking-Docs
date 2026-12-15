@@ -9,25 +9,25 @@ title: "Trajectory projection"
 `TrajectoryProjector` does not cap `ticksAhead`. `PhysicsConvergence.Step` clamps its own `ticksToProject` to `Settings.MaximumProjectionSeconds`, or `PredictionMaximumProjectionSeconds` for a locally predicted body, before projecting. Call `TrajectoryProjector` directly with any `ticksAhead` you need, for example to lead a freshly spawned body or to show where a body will be.
 
 ```csharp
-public static Vector3 ProjectPosition(float tickDelta, float ticksAhead, Vector3 position, Vector3 velocity, Vector3 gravity, float drag)
+public static Vector3 ProjectPosition(float tickIntervalSeconds, float ticksAhead, Vector3 position, Vector3 velocity, Vector3 gravity, float drag)
 ```
 
 Projects a position. `ticksAhead` can be fractional. A `drag` of zero or below projects without drag. Throws `ArgumentOutOfRangeException` if `ticksAhead` is negative.
 
 ```csharp
-public static Vector3 ProjectVelocity(float tickDelta, float ticksAhead, Vector3 velocity, Vector3 gravity, float drag)
+public static Vector3 ProjectVelocity(float tickIntervalSeconds, float ticksAhead, Vector3 velocity, Vector3 gravity, float drag)
 ```
 
 Projects a linear velocity under the same gravity and drag, with the same negative-`ticksAhead` check.
 
 ```csharp
-public static Quaternion ProjectRotation(float tickDelta, float ticksAhead, Quaternion rotation, Vector3 angularVelocity)
+public static Quaternion ProjectRotation(float tickIntervalSeconds, float ticksAhead, Quaternion rotation, Vector3 angularVelocity)
 ```
 
 Projects a rotation along a constant angular velocity, given as an axis scaled by radians per second. A zero angular velocity returns the input unchanged.
 
 ```csharp
-public static PhysicsSnapshot ProjectSnapshot(in PhysicsSnapshot physicsSnapshot, float tickDelta, float ticksAhead, Vector3 gravity, float drag, GravityProjection gravityProjection)
+public static PhysicsSnapshot ProjectSnapshot(in PhysicsSnapshot physicsSnapshot, float tickIntervalSeconds, float ticksAhead, Vector3 gravity, float drag, GravityProjection gravityProjection)
 ```
 
 Projects a whole `PhysicsSnapshot`, the same as the three methods above with gravity resolved through `gravityProjection`. A sleeping snapshot is returned untouched.

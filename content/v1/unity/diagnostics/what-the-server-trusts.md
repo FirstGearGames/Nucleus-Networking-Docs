@@ -8,7 +8,7 @@ Every check on this page runs on the server's copy of the system. A client can r
 
 Before any access check, the server asks whether the sending connection observes the system being addressed. A connection that does not is rejected, whatever the `MemberWriteAccess` or `RpcSendAccess`. A client therefore cannot reach a system by guessing its id: an id it was never told about, or has lost interest in, resolves to nothing.
 
-Next, the system's controller may always set its members and call it, under any access. Any other observer is admitted only when the access is `AnyClient`.
+Next, the system's controller may always set its members and call it, under any access. Any other observer is admitted only when the access is `Observers`.
 
 ## Nothing travels as a grant
 
@@ -28,7 +28,7 @@ A call the server relays to other observers still carries the original sender's 
 
 ## Arbitration is not a security boundary
 
-`MemberWriteAccess.AnyClient` lets every observer set a system's members. In Free each such write is a request, so the client only ever sees the result the server sends back.
+`MemberWriteAccess.Observers` lets every observer set a system's members. In Free each such write is a request, so the client only ever sees the result the server sends back.
 
 When several observers write to a system at once, in either edition, arbitration picks a winner that is arbitrary but stable. A client that keeps reconnecting to change its connection id can farm a favorable outcome. Arbitration only chooses between equally legitimate writes; it does not decide whether a write should be allowed. Where winning matters, put your own arbiter in game code on top of the access check.
 

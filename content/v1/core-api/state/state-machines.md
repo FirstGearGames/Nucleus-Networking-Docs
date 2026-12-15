@@ -40,8 +40,8 @@ stateMachine.TrySetStates(new IMachineState[] { new Idle(), new Stunned(), new D
 
 A state has two kinds of callback:
 
-- **Logic**: `OnEnter`, `OnExit`, `OnEarlyFixedUpdate`, `OnLateFixedUpdate`, `TrySelectTransition`, `CanEnter` and `CanExit`. They run inside the tick on every peer that runs the machine, again on a replayed tick for a predicted machine. Change networked members here and nothing else.
-- **Render**: `OnEnterRender`, `OnExitRender` and `OnRender`. They run from `StateMachine.Render(deltaTime)`, once a frame on every peer, and never during a replay. Play effects here. A predicted change the server takes back shows as entered and then left.
+- **Logic**: `OnEnter`, `OnExit`, `OnEarlyFixedUpdate`, `OnLateFixedUpdate`, `TryGetStateRequest`, `CanEnter` and `CanExit`. They run inside the tick on every peer that runs the machine, again on a replayed tick for a predicted machine. Change networked members here and nothing else.
+- **Render**: `OnEnterRender`, `OnExitRender` and `OnRender`. They run from `StateMachine.Render(deltaSeconds)`, once a frame on every peer, and never during a replay. Play effects here. A predicted change the server takes back shows as entered and then left.
 
 The default state's `OnEnter` does not run when the machine starts; its `OnEnterRender` does, on the first frame.
 
@@ -61,14 +61,14 @@ A request does not change the state at once. The machine changes state once per 
 - A request made in a late fixed update takes effect the next tick.
 - On the server, a request made outside a fixed update takes effect at the next one.
 
-When several requests take effect on the same tick, a forced request wins over an ordinary one, and a higher priority over a lower one. The active state's `TrySelectTransition` takes part as a request. Unless the request is forced, the active state's `CanExit` and the new state's `CanEnter` must both allow it.
+When several requests take effect on the same tick, a forced request wins over an ordinary one, and a higher priority over a lower one. The active state's `TryGetStateRequest` takes part as a request. Unless the request is forced, the active state's `CanExit` and the new state's `CanEnter` must both allow it.
 
 On a client, a predicted machine takes requests only from a fixed update the client simulates. Anywhere else the request is refused and a warning is logged once.
 
 ## Read the state
 
 - `ActiveStateIndex` and `ActiveState`: the active state. Read them in an early fixed update, where they hold still for the whole tick.
-- `TicksInState`: ticks since the active state was entered. The server and the predicting client count to the same tick. Every other peer counts from its estimate of the server's tick, close enough to display a countdown. It reads 0 until the machine first changes state.
+- `TicksSinceChange`: ticks since the active state was entered. The server and the predicting client count to the same tick. Every other peer counts from its estimate of the server's tick, close enough to display a countdown. It reads 0 until the machine first changes state.
 - `TryGetStateIndex(state, out index)`: the index of a state the machine holds.
 
 ## Let clients ask a replicated machine
@@ -79,7 +79,7 @@ Set `RequestAccess` on the server:
 |---|---|
 | `Server` (default) | Nobody. |
 | `Controller` | The client controlling the system. |
-| `AnyClient` | Any client observing the system. Also call `TrySetRpcAccess(RpcSendAccess.AnyClient)` on the system, which lets observers send every remote call on it. |
+| `Observers` | Any client observing the system. Also call `TrySetRpcAccess(RpcSendAccess.Observers)` on the system, which lets observers send every remote call on it. |
 
 A client's request goes to the server and is settled there with the same guards as the server's own. Nothing changes on the client until the server's state arrives. A request from a client the access does not admit is dropped. `ClientForceEnabled` lets a client's `TryForceState` skip the guards; off, a client's forced request arrives as an ordinary one.
 

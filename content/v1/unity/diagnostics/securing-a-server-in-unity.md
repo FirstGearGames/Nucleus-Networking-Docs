@@ -93,7 +93,7 @@ if (IsStarted(NetworkRole.Server))
     NetworkSystem.TrySetRpcAccess(RpcSendAccess.AnyClient);
 ```
 
-**Widen access only where every nearby player needs it,** such as a door anyone may open. In Free, a write under `MemberWriteAccess.AnyClient` is a request the server answers a round trip later. See [Letting clients set members](../../core-api/state/state-write-access.md) and [Who may send a call, and how many](../../core-api/messaging/rpc-send-access.md).
+**Widen access only where every nearby player needs it,** such as a door anyone may open. In Free, a write under `MemberWriteAccess.Observers` is a request the server answers a round trip later. See [Letting clients set members](../../core-api/state/state-write-access.md) and [Who may send a call, and how many](../../core-api/messaging/rpc-send-access.md).
 
 ### Validate every value a client is allowed to write
 
@@ -154,7 +154,7 @@ public class ScoreBoard : NucleusBehaviour<ScoreComponent>
 - Your own authenticator replaces `DefaultClientAuthenticator`, and `AuthenticationTimeoutSeconds` is above zero.
 - Your authenticator refuses banned players by their identity, never by their address. See [Ban players by their identity, not their address](../../core-api/diagnostics/securing-a-server.md#ban-players-by-their-identity-not-their-address).
 - Only the login message sets `IsAuthenticationRequired` to `false`.
-- Every object on `AnyClient` access is there on purpose.
+- Every object on `Observers` access is there on purpose.
 - Every member a client can write, input included, is judged: its component implements `IMemberWriteValidator<T0>`, or your code assigns a validator to its `WriteValidator` field.
 - Every object a client moves with `NetworkTransform` or `NetworkRigidbody` is one where a cheated position does no harm, and movement that must be fair uses a validated behaviour or a validator on the `NetworkTransform`'s position.
 - Every server call handler that relays between clients returns `Cancel` for anything you would not show other players.

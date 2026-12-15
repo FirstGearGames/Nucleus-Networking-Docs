@@ -8,7 +8,7 @@ A client that predicts a system reconciles when a value the server sends differs
 
 ## What happens in one reconcile
 
-1. **Detect, on `LateStateUpdate`.** A client predicting a system records its own [compare](./prediction-history-and-predicted-members.md#a-client-that-predicts-compares-the-servers-values-itself) of the server's values. A reconcile the server ordered is recorded against the echoed client state tick as `MismatchCause.ServerOrdered`. From then on, the server values to restore are fixed, so remote calls and `LateStateUpdate` callbacks that run before the `Reconcile` step cannot move them.
+1. **Detect, on `LateStateUpdate`.** A client predicting a system records its own [compare](./prediction-history-and-predicted-members.md#a-client-that-predicts-compares-the-servers-values-itself) of the server's values. A reconcile the server ordered is recorded against the echoed client state tick as `MismatchReason.ReconcileSent`. From then on, the server values to restore are fixed, so remote calls and `LateStateUpdate` callbacks that run before the `Reconcile` step cannot move them.
 2. **Restore, at the head of the `Reconcile` step,** before its callbacks. The start tick, the earliest tick any member recorded, is one tick for the whole world. Every predicted member of every system this client predicts takes its server value, its later history is cleared, and its value before the restore is kept as its pre-rewind value. A member the server has sent nothing for yet keeps its own history, rewound to the same tick. Systems this client does not control are held at their server values. `ReplayReport` lists the members whose restored value differs from what this client held for the start tick.
 3. **`ReconcileApplied`** is raised with the start tick on each restored system, in system Id order.
 4. **Replay.** `ReplayStarting` is raised on every system the replay covers. Then, for each tick from the start tick plus one to the live tick minus one, every restored system runs its early fixed update and then its late one as `SimulationType.Replayed`, in system Id order.
@@ -158,10 +158,10 @@ public ReplayReport ReplayReport { get; }
 | `StartTick` | The tick the world was restored to. The replay re-runs the ticks after it. |
 | `EndTick` | The last tick the replay re-runs: the live tick less one. |
 | `IsReplaySkipped` | True when the replay would have run longer than `SystemManager.MaximumReplayTicks`, so the server's values stand at `StartTick` without one. |
-| `Mismatches` | The cause: each `PredictionMismatch` (`Member`, `MemberName`, `Cause`) whose value at `StartTick` differed from this client's. Empty on a system restored only because another one diverged. |
+| `Mismatches` | The cause: each `PredictionMismatch` (`Member`, `MemberName`, `Reason`) whose value at `StartTick` differed from this client's. Empty on a system restored only because another one diverged. |
 | `Corrections` | The effect: each `MemberCorrection` (`Member`, `MemberName`) whose present the replay moved. Filled before `ReplayCompleted`. |
 
-`MismatchCause` is `ValueDiffered` (the server's value differed), `HistoryMissing` (the history no longer reached the tick), `Resync` (the first values received, or a resend after loss, that differed) or `ServerOrdered` (a reconcile the server sent). A held system's report names the start tick and lists no mismatches.
+`MismatchReason` is `ValueDiffered` (the server's value differed), `HistoryMissing` (the history no longer reached the tick), `Resync` (the first values received, or a resend after loss, that differed) or `ReconcileSent` (a reconcile the server sent). A held system's report names the start tick and lists no mismatches.
 
 Inside a handler, `NetworkMember<T0>.TryGetMismatchValues(out predictedValue, out serverValue)` gives both values at the start tick and `TryGetPreRewindValue(out value)` gives the value that was on screen, both until the next tick advance. A correction reaches components through `OnMembersChanged`, so a replay that took back a jump can cancel its effects:
 
@@ -176,7 +176,7 @@ public override void OnMembersChanged(ulong memberFlags, MemberChangeDirection m
 }
 ```
 
-On the controlling client each system also counts `ReconcileCount`, `ReplayedTickCount` and `LastReplayTickCount` since it was rented, and `GetMismatchCount(MismatchCause)` per cause. All of them stay at zero while predictions agree.
+On the controlling client each system also counts `ReconcileCount`, `ReplayedTickCount` and `LastReplayTickCount` since it was rented, and `GetMismatchCount(MismatchReason)` per cause. All of them stay at zero while predictions agree.
 
 ## Smooth a correction
 
@@ -257,4 +257,4 @@ Only the server can call it. A client that tries is refused with a logged error,
 
 Use it when a gameplay event invalidates the controller's prediction in a way its `Validate` members would not show: a teleport, a respawn, or a member change the client could not have predicted from its own client state. The engine also sends one itself when it re-anchors a stalled client.
 
-On arrival it is recorded as `MismatchCause.ServerOrdered` and restores and replays like any other reconcile. The controller's `Predict` values for the start tick are replaced with the ones the server applied after validation, raising `OnMembersChanged` with `MemberChangeDirection.Correction` when they differ from its own.
+On arrival it is recorded as `MismatchReason.ReconcileSent` and restores and replays like any other reconcile. The controller's `Predict` values for the start tick are replaced with the ones the server applied after validation, raising `OnMembersChanged` with `MemberChangeDirection.Correction` when they differ from its own.

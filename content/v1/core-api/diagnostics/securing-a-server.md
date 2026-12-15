@@ -126,13 +126,13 @@ Every `NetworkSystem` has two access values. Both default to the safest setting.
 
 ### Leave write access on the controller unless you need more
 
-`MemberWriteAccess.Controller` is the default: only the server and the controlling client may set a system's members. `MemberWriteAccess.AnyClient` lets any observer set them; in Free each such write is a request the server answers. Only the server can change it, through `NetworkSystem.TrySetWriteAccess`. See [Letting clients set members](../state/state-write-access.md).
+`MemberWriteAccess.Controller` is the default: only the server and the controlling client may set a system's members. `MemberWriteAccess.Observers` lets any observer set them; in Free each such write is a request the server answers. Only the server can change it, through `NetworkSystem.TrySetWriteAccess`. See [Letting clients set members](../state/state-write-access.md).
 
-Open `AnyClient` only where every observer genuinely needs to write, and give each such system a validator.
+Open `Observers` only where every observer genuinely needs to write, and give each such system a validator.
 
 ### Leave send access on the controller unless you need more
 
-`RpcSendAccess.Controller` is the default: only the server and the controlling client may send a system a remote call. `RpcSendAccess.AnyClient` lets any observer send one. Only the server can change it, through `NetworkSystem.TrySetRpcAccess`. See [Who may send a call, and how many](../messaging/rpc-send-access.md).
+`RpcSendAccess.Controller` is the default: only the server and the controlling client may send a system a remote call. `RpcSendAccess.Observers` lets any observer send one. Only the server can change it, through `NetworkSystem.TrySetRpcAccess`. See [Who may send a call, and how many](../messaging/rpc-send-access.md).
 
 Open send access only for calls any nearby player should make, such as using a door or a shop, and treat every argument as hostile.
 

@@ -26,12 +26,12 @@ Combine flags to test either case at once, as `AnyController` does.
 
 ## Read who the controller is
 
-- `ControllingClient` is the controlling client's `Connection`, or `null` when the server controls the system. On a client it can briefly be `null` while `ControllerConnectionId` names someone, because a controller change can arrive before the client is told about that peer. It fills in once the peer is reported.
+- `ControllerConnection` is the controlling client's `Connection`, or `null` when the server controls the system. On a client it can briefly be `null` while `ControllerConnectionId` names someone, because a controller change can arrive before the client is told about that peer. It fills in once the peer is reported.
 - `ControllerConnectionId` is the controlling client's connection Id, or `NetworkSystem.UnsetId` when the server controls it. This is the identity that replicates to clients.
 
 ## Compare controllers by Id, never by reference
 
-A `Connection` is pooled and reused once its link ends, so a reference kept from an earlier lookup can later name a different peer. To ask whether the local peer controls a system, use `IsController` or `ControllingClient`. To compare against a known peer, compare Ids:
+A `Connection` is pooled and reused once its link ends, so a reference kept from an earlier lookup can later name a different peer. To ask whether the local peer controls a system, use `IsController` or `ControllerConnection`. To compare against a known peer, compare Ids:
 
 ```csharp
 bool controls = networkSystem.ControllerConnectionId == someConnection.Id;

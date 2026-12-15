@@ -9,13 +9,13 @@ title: "PhysicsConvergence"
 ## Call Step before each physics step
 
 ```csharp
-public void Step(IPhysicsBody physicsBody, in PhysicsSnapshot remotePhysicsSnapshot, float tickDelta, float ticksToProject)
+public void Step(IPhysicsBody physicsBody, in PhysicsSnapshot remotePhysicsSnapshot, float tickIntervalSeconds, float ticksToProject)
 ```
 
 Call `Step` once per physics step for each proxy body, before your engine simulates.
 
 - `remotePhysicsSnapshot`: the last snapshot received from the server.
-- `tickDelta`: the duration of one tick.
+- `tickIntervalSeconds`: the duration of one tick, in seconds.
 - `ticksToProject`: how many ticks that snapshot lags local time.
 
 `Step` writes the body's `LinearVelocity` and `AngularVelocity`, and on a blend or teleport its `Position` and `Rotation`. If `physicsBody.IsKinematic`, it returns without touching the body.

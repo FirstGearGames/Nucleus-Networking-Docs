@@ -82,11 +82,11 @@ public class CpuBenchMover : MonoBehaviour
     /// <summary>
     /// Advances the object by one tick.
     /// </summary>
-    /// <param name="tickDelta">The engine's tick interval in seconds.</param>
-    public void Tick(float tickDelta)
+    /// <param name="tickIntervalSeconds">The engine's tick interval in seconds.</param>
+    public void Tick(float tickIntervalSeconds)
     {
         if (_rampTicksLeft < 0)
-            StartRamp(tickDelta);
+            StartRamp(tickIntervalSeconds);
         if (_rampTicksLeft > 0)
         {
             _speed += _speedStep;
@@ -96,7 +96,7 @@ public class CpuBenchMover : MonoBehaviour
             {
                 _speed = Speeds[_speedIndex];
                 _spin = Spins[_speedIndex];
-                _tickRotation = Quaternion.AngleAxis(_spin * tickDelta, _spinAxis);
+                _tickRotation = Quaternion.AngleAxis(_spin * tickIntervalSeconds, _spinAxis);
             }
             else
             {
@@ -104,7 +104,7 @@ public class CpuBenchMover : MonoBehaviour
             }
         }
 
-        Vector3 position = transform.position + _direction * (_speed * tickDelta);
+        Vector3 position = transform.position + _direction * (_speed * tickIntervalSeconds);
         if (position.sqrMagnitude > Radius * Radius)
         {
             _direction = Vector3.Reflect(_direction, position.normalized);
@@ -112,22 +112,22 @@ public class CpuBenchMover : MonoBehaviour
             // The next drift and spin speeds in the tables, reached over RampSeconds from wherever the current ramp has got to.
             _speedIndex = (_speedIndex + 1) % SpeedCount;
             _spinAxis = SpinAxes[_speedIndex];
-            StartRamp(tickDelta);
+            StartRamp(tickIntervalSeconds);
         }
         transform.SetPositionAndRotation(position, _tickRotation * transform.rotation);
     }
 
     // Eases from the current drift and spin to the entry at _speedIndex over RampSeconds, counted in ticks.
-    private void StartRamp(float tickDelta)
+    private void StartRamp(float tickIntervalSeconds)
     {
         if (_rampTicks == 0)
-            _rampTicks = Mathf.Max(1, Mathf.RoundToInt(RampSeconds / tickDelta));
+            _rampTicks = Mathf.Max(1, Mathf.RoundToInt(RampSeconds / tickIntervalSeconds));
         _speedStep = (Speeds[_speedIndex] - _speed) / _rampTicks;
         _spinStep = (Spins[_speedIndex] - _spin) / _rampTicks;
         _rampTicksLeft = _rampTicks;
         // The rotation is from the current spin, about the axis just switched to; the step adds one tick's worth of spin change per tick.
-        _tickRotation = Quaternion.AngleAxis(_spin * tickDelta, _spinAxis);
-        _tickRotationStep = Quaternion.AngleAxis(_spinStep * tickDelta, _spinAxis);
+        _tickRotation = Quaternion.AngleAxis(_spin * tickIntervalSeconds, _spinAxis);
+        _tickRotationStep = Quaternion.AngleAxis(_spinStep * tickIntervalSeconds, _spinAxis);
     }
 
     // Each entry drawn between minimum and maximum from a fixed seed; every odd entry is multiplied by oddMultiplier.

@@ -274,7 +274,7 @@ public override void OnMembersChanged(ulong memberFlags, MemberChangeDirection m
 
 `JumperComponentFlags` is generated for you from the component's members.
 
-For a report of the whole correction, override `OnReplayCompleted` on the behaviour. `replayReport.StartTick` is the tick the replay started from, `replayReport.Mismatches` lists the members that were wrong there with a `MismatchCause`, and `replayReport.Corrections` lists the members whose present value the replay moved. See [Replaying a correction in Unity](./reconcile-in-unity.md).
+For a report of the whole correction, override `OnReplayCompleted` on the behaviour. `replayReport.StartTick` is the tick the replay started from, `replayReport.Mismatches` lists the members that were wrong there with a `MismatchReason`, and `replayReport.Corrections` lists the members whose present value the replay moved. See [Replaying a correction in Unity](./reconcile-in-unity.md).
 
 ## Step 8: Make the scene ready for prediction
 
@@ -295,7 +295,7 @@ With no packet loss and no server-only changes, the count should stay at zero wh
 2. **Client state is rounded on the wire.** A float input with no fixed step, so the server reads a slightly different value from the one the client wrote.
 3. **A result has no accuracy, or one too fine for the step.** Give each float `Validate` member an accuracy.
 4. **Client state is written on a replayed tick.** Only the `Forward` tick of the controller may write it.
-5. **The prediction history is too short.** The log warns once per object that the server's value was older than the history holds, and the mismatch cause reads `MismatchCause.HistoryMissing`.
+5. **The prediction history is too short.** The log warns once per object that the server's value was older than the history holds, and the mismatch cause reads `MismatchReason.HistoryMissing`.
 
 For a wider checklist, see [Diagnosing desync](../diagnostics/diagnosing-desync.md).
 

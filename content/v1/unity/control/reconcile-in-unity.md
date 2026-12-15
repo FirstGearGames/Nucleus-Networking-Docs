@@ -139,7 +139,7 @@ They are called on a client for every object the replay covers: each one it cont
 
 ## Read what was corrected
 
-`replayReport.Mismatches` lists the predicted members that were wrong at the start tick, each with its `MemberName` and `Cause`, and `replayReport.Corrections` lists the members whose present the replay moved. `NetworkMember<T0>.TryGetMismatchValues` gives both values at the start tick, and `TryGetPreRewindValue` gives the value that was on screen, until the next tick advance:
+`replayReport.Mismatches` lists the predicted members that were wrong at the start tick, each with its `MemberName` and `Reason`, and `replayReport.Corrections` lists the members whose present the replay moved. `NetworkMember<T0>.TryGetMismatchValues` gives both values at the start tick, and `TryGetPreRewindValue` gives the value that was on screen, until the next tick advance:
 
 ```csharp
 protected override void OnReplayCompleted(ReplayReport replayReport)

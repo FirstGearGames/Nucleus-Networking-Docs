@@ -27,7 +27,7 @@ public class Player : NucleusBehaviour<NetworkSystem, PlayerInputComponent, Pred
 }
 ```
 
-A predicted machine belongs in the system that carries the input driving it. **Own System** adds a system for the machine alone; for a predicted machine that system costs bandwidth every tick, so prefer **Object System**. A replicated machine with **Own System** and **Any Client** access opens its system to observers' calls itself; with **Object System**, the system's owner must call `TrySetRpcAccess(RpcSendAccess.AnyClient)`.
+A predicted machine belongs in the system that carries the input driving it. **Own System** adds a system for the machine alone; for a predicted machine that system costs bandwidth every tick, so prefer **Object System**. A replicated machine with **Own System** and **Any Client** access opens its system to observers' calls itself; with **Object System**, the system's owner must call `TrySetRpcAccess(RpcSendAccess.Observers)`.
 
 ## Write a state
 
