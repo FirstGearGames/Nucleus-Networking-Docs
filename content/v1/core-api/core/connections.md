@@ -62,7 +62,7 @@ public enum LocalConnectionState : byte
 
 `Disconnected` is the zero value, so an unwritten state reads as down.
 
-`ConnectionStateExtensions` adds two helpers on `LocalConnectionState`:
+`LocalConnectionStateExtensions` adds two helpers on `LocalConnectionState`:
 
 ```csharp
 public static bool IsConnectedOrDisconnected(this LocalConnectionState localConnectionState);

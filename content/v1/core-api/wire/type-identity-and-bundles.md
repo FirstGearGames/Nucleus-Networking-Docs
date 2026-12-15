@@ -26,8 +26,8 @@ Use bundle zero for the main game, then one, two, three for its content assembli
 
 Resolve a type to its identity and back:
 
-- `TryGetSystemId(Type type, out ushort bundleId, out byte localId)`
-- `TryGetComponentId(Type type, out ushort bundleId, out ushort localId)`
+- `TryGetSystemTypeId(Type type, out ushort bundleId, out byte localId)`
+- `TryGetComponentTypeId(Type type, out ushort bundleId, out ushort localId)`
 - `TryRentSystem(ushort bundleId, byte localId, out NetworkSystem networkSystem)`
 - `TryRentComponent(ushort bundleId, ushort localId, out NetworkComponent networkComponent)`
 - `TryGetSystemType(ushort bundleId, byte localId, out Type systemType)`
@@ -35,16 +35,16 @@ Resolve a type to its identity and back:
 
 An identity can name a different type in a different build, so use the by-name forms for anything that must name a type across builds:
 
-- `TryGetSystemIdByName(string systemTypeName, out ushort bundleId, out byte localId)`
-- `TryRentSystemByName(string systemTypeName, out NetworkSystem networkSystem)`
-- `TryGetSystemName(Type systemType, out string systemTypeName)`
-- `TryGetComponentName(Type componentType, out string componentTypeName)`
-- `TryRentComponentByName(string componentTypeName, out NetworkComponent networkComponent)`
+- `TryGetSystemTypeIdByTypeName(string systemTypeName, out ushort bundleId, out byte localId)`
+- `TryRentSystemByTypeName(string systemTypeName, out NetworkSystem networkSystem)`
+- `TryGetSystemTypeName(Type systemType, out string systemTypeName)`
+- `TryGetComponentTypeName(Type componentType, out string componentTypeName)`
+- `TryRentComponentByTypeName(string componentTypeName, out NetworkComponent networkComponent)`
 
 `TryReturnSystem(NetworkSystem networkSystem)` returns a system to the pool its factory rented it from, found by its runtime type. Use it when you hold a system by its base type, for example one rented ahead of a spawn that never used it.
 
 ```csharp
-if (NetworkTypeRegistry.TryGetSystemId(typeof(MySystem), out ushort bundleId, out byte localId))
+if (NetworkTypeRegistry.TryGetSystemTypeId(typeof(MySystem), out ushort bundleId, out byte localId))
 {
     // bundleId/localId are the identity of MySystem.
 }

@@ -47,15 +47,15 @@ It does not check that the returning peer is the same player. Prove that first, 
 
 - `Reclaimed` (0): a returning connection redeemed the token and was handed the objects.
 - `Expired` (1): the record outlived `SystemManager.ControllerRetentionSeconds`.
-- `Evicted` (2): the record was the oldest standing when a new one needed room under `SystemManager.MaximumRetainedControllerRecords`.
+- `Evicted` (2): the record was the oldest standing when a new one needed room under `SystemManager.MaximumControllerRetentionRecords`.
 - `Emptied` (3): every object in the record left the world or was handed to another controller.
 
 Every reason but `Reclaimed` leaves the objects uncontrolled and unrelated to one another. To act on a record's objects as a set, such as despawning a player's belongings when they don't return, do it in `ControllerRetentionStopped`, before the reason takes effect.
 
 ## Limit records by time and by count
 
-- `SystemManager.ControllerRetentionSeconds` (default `DefaultControllerRetentionSeconds`, 120) is how long a record stays redeemable. `SystemManager.UnsetControllerRetentionSeconds` (0) disables expiry, leaving the record count as the only limit.
-- `SystemManager.MaximumRetainedControllerRecords` (default `DefaultMaximumRetainedControllerRecords`, 64) is how many records may stand at once. Past that, the oldest is evicted, so the most recent departure stays redeemable.
+- `SystemManager.ControllerRetentionSeconds` (default `DefaultControllerRetentionSeconds`, 120) is how long a record stays redeemable. `SystemManager.UnlimitedControllerRetentionSeconds` (0) disables expiry, leaving the record count as the only limit.
+- `SystemManager.MaximumControllerRetentionRecords` (default `DefaultMaximumControllerRetentionRecords`, 64) is how many records may stand at once. Past that, the oldest is evicted, so the most recent departure stays redeemable.
 
 ## Retention does not migrate a host
 

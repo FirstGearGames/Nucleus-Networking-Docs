@@ -37,7 +37,7 @@ transportManager.TryGetServerConnection(out Connection localServer);
 
 `Connection.IsHostLoopback` marks a real, live link whose two ends are this same process. It is neither `IsEmulated` (no socket at all) nor `IsPeerStandIn` (a peer this client cannot reach directly). State sent across a loopback link is discarded on arrival, because the receiving process wrote it.
 
-A custom `Transport` must implement `Transport.IsOwnClientConnection(Connection serverSideClientConnection)`, which answers whether a server-side client connection is this process's own client. A transport that cannot tell must answer false. A false answer only costs the host in-process delivery of its own traffic, but a wrong true answer would hand a stranger connecting over loopback this peer's own server half.
+A custom `Transport` must implement `Transport.IsLocalClientConnection(Connection serverSideClientConnection)`, which answers whether a server-side client connection is this process's own client. A transport that cannot tell must answer false. A false answer only costs the host in-process delivery of its own traffic, but a wrong true answer would hand a stranger connecting over loopback this peer's own server half.
 
 ## Loopback delivery is always Immediate
 

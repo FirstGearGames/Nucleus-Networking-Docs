@@ -52,7 +52,7 @@ The action is resolved once per carried object. Each layer below outranks the on
 3. A registered `ISceneCarryFailureResolver`: decides case by case.
 
 ```csharp
-public SceneCarryFailureAction? SceneCarryFailureOverride { get; set; }
+public SceneCarryFailureAction? SceneCarryFailureActionOverride { get; set; }
 ```
 
 ### Resolve case by case

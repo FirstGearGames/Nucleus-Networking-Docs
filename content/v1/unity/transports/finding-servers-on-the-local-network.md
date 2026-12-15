@@ -53,17 +53,17 @@ public class ServerList : MonoBehaviour
     private void Start()
     {
         _networkServerDiscovery.Discovery.ServerDiscovered += server => Debug.Log($"Found {server.Address}:{server.Port}");
-        _networkServerDiscovery.Discovery.ServerLost += (server, serverLossReason) => Debug.Log($"{server.Address} left: {serverLossReason}");
+        _networkServerDiscovery.Discovery.ServerRemoved += (server, serverLossReason) => Debug.Log($"{server.Address} left: {serverLossReason}");
     }
 
     public async void Join(DiscoveredServer server) => await _unityTransportManager.StartClientAsync(server.Address.ToString(), server.Port);
 }
 ```
 
-- `ServerDiscovered` is raised when a server is found, and `ServerLost` when it leaves the list.
-- `ServerLossReason.Departed` means the server stopped normally, `Expired` means it went silent for **Server Timeout Milliseconds**, and `ScanningStopped` means this peer stopped looking.
+- `ServerDiscovered` is raised when a server is found, and `ServerRemoved` when it leaves the list.
+- `ServerRemoveReason.AnsweringStopped` means the server stopped normally, `Expired` means it went silent for **Server Timeout Milliseconds**, and `ScanningStopped` means this peer stopped looking.
 - Joining stops the search and empties the list, so read `Address` and `Port` before you start the client, as `Join` does.
-- Copy what you need from a `DiscoveredServer` instead of keeping it, because it is reused once `ServerLost` has been raised.
+- Copy what you need from a `DiscoveredServer` instead of keeping it, because it is reused once `ServerRemoved` has been raised.
 - Call `Discovery.ScanNow()` to look again at once, for a refresh button.
 
 ## Show a name, map or player count

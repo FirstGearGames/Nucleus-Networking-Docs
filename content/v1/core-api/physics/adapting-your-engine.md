@@ -15,14 +15,14 @@ title: "Adapting your engine"
 | `IsSleeping` | `bool` (get/set) | Whether the body is sleeping; setting `true` puts it to sleep, `false` wakes it. |
 | `IsKinematic` | `bool` (get) | True when the body is kinematic and does not respond to forces. `PhysicsConvergence.Step` skips a kinematic body. |
 | `Gravity` | `Vector3` (get) | The gravitational acceleration actually acting on this body. |
-| `Drag` | `float` (get) | The body's linear drag factor. |
+| `LinearDrag` | `float` (get) | The body's linear drag factor. |
 | `Mass` | `float` (get) | The body's mass. |
 | `AddForce(Vector3 force)` | method | Applies a continuous force to the body's center of mass for the current physics step. |
 
 Two getters cause real bugs if they are wrong:
 
 - **`Gravity`** must return `Vector3.Zero` when the body has gravity disabled, not the world's gravity. Projection uses exactly this value, so returning world gravity makes a gravity-disabled body fall under projection while the engine holds it still.
-- **`Drag`** must be your engine's own linear damping value, unconverted.
+- **`LinearDrag`** must be your engine's own linear damping value, unconverted.
 
 `CaptureSnapshot` and `ApplySnapshot` have default implementations built from the properties above. Override `ApplySnapshot` only if your engine needs extra bookkeeping when `Position`, `Rotation`, `LinearVelocity` and `AngularVelocity` are written.
 
@@ -40,10 +40,10 @@ Return `true` when the sweep hit blocking geometry, and fill `sweepHit` with:
 
 - `Position`: the body-center position at which the sweep was blocked.
 - `Normal`: the surface normal at the contact.
-- `Fraction`: how far along the sweep the contact occurred, from zero to one.
+- `Percentage`: how far along the sweep the contact occurred, from zero to one.
 
 Without an `ISweepProvider`, [swept projection targets](./swept-projection-targets.md) are unavailable and only the plain projection is used.
 
 ## Use Unity's adapters as a reference
 
-`UnityPhysicsBody` wraps a `Rigidbody`: `Gravity` returns `Vector3.Zero` when `Rigidbody.useGravity` is off, `Drag` maps to `Rigidbody.linearDamping`, and velocity writes are skipped on a kinematic body. Unity's sweep adapter is `UnitySweepProvider.Instance`, a static instance you can reference directly.
+`UnityPhysicsBody` wraps a `Rigidbody`: `Gravity` returns `Vector3.Zero` when `Rigidbody.useGravity` is off, `LinearDrag` maps to `Rigidbody.linearDamping`, and velocity writes are skipped on a kinematic body. Unity's sweep adapter is `UnitySweepProvider.Instance`, a static instance you can reference directly.

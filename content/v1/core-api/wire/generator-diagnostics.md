@@ -10,7 +10,7 @@ Each diagnostic has an id, a severity and a message. The id tells you the stage;
 
 | Id | Severity | Stage |
 |---|---|---|
-| `NETWORKTYPEFINDER01` | Error | Type discovery (walking your networked types and members) |
+| `NETWORKTYPE000` | Error | Type discovery (walking your networked types and members) |
 | `GENERATION000` | Error | Generation, invalid type |
 | `GENERATION001` | Error | Generation, invalid Roslyn type |
 | `GENERATION002` | Error | Generation, comparer or operation stage |
@@ -22,7 +22,7 @@ Each diagnostic has an id, a severity and a message. The id tells you the stage;
 
 ## Fix the first diagnostic first
 
-An early error stops later stages for that type, so one `NETWORKTYPEFINDER01` error often brings a long list of `SERIALIZERS001` warnings with it. Fix the top diagnostic for a type and rebuild before working through the rest.
+An early error stops later stages for that type, so one `NETWORKTYPE000` error often brings a long list of `SERIALIZERS001` warnings with it. Fix the top diagnostic for a type and rebuild before working through the rest.
 
 ## SERIALIZERS001: a member has no serializer
 
@@ -39,7 +39,7 @@ Fix it one of two ways:
 
 `SERIALIZERS000` is the error form: a required serializer is missing or malformed, for example `A [Write/Read] serializer could not be found for [Type].`, or a type exceeds the maximum networked member count. Fix it the same way.
 
-## NETWORKTYPEFINDER01: the type is declared in a way the generator cannot use
+## NETWORKTYPE000: the type is declared in a way the generator cannot use
 
 This covers unsupported type arguments and member types discovery does not recognize.
 

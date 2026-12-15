@@ -37,4 +37,4 @@ Local means this peer, and on a host that is both halves: a host's client half a
 
 ## Tell your own copy apart
 
-When `RpcContext.Disposition` is `RpcDisposition.Origin`, this peer sent the call and is seeing its own copy, either a local invoke on the server or the echo a client asked for with `OnDelivery`. Check it in any effect that must not fire for its own author. The other values are described in [Judging and Refusing a Relayed Call](./rpc-relay-and-moderation.md).
+When `RpcContext.Disposition` is `RpcDisposition.Sender`, this peer sent the call and is seeing its own copy, either a local invoke on the server or the echo a client asked for with `OnDelivery`. Check it in any effect that must not fire for its own author. The other values are described in [Judging and Refusing a Relayed Call](./rpc-relay-and-moderation.md).

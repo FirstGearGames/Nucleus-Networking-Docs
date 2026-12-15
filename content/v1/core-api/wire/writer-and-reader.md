@@ -176,4 +176,4 @@ uint BitsRemaining { get; }
 bool HasBitsRemaining { get; }
 ```
 
-`Sender` is the connection passed to `ReaderPool.Rent`. `BitsRemaining` and `HasBitsRemaining` say whether there is more to read, and `HasReadSpan` (from `IReadOnlyReader`) says whether at least one read span has been added.
+`Sender` is the connection passed to `ReaderPool.Rent`. `BitsRemaining` and `HasBitsRemaining` say whether there is more to read, and `HasPackedBytes` (from `IReadOnlyReader`) says whether at least one read span has been added.

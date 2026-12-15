@@ -12,33 +12,33 @@ World persistence is a Pro feature. `CoreManager.WorldPersistenceManager` saves 
 coreManager.WorldPersistenceManager.SetWorldStore(myWorldStore);
 ```
 
-`SetWorldStore` replaces any store already registered, and `null` unregisters it. `SaveAsync` and `LoadAsync` fail at once when no store is registered. See [Writing a world store](./world-store.md).
+`SetWorldStore` replaces any store already registered, and `null` unregisters it. `TrySaveAsync` and `TryLoadAsync` fail at once when no store is registered. See [Writing a world store](./world-store.md).
 
 ## Save and load only on the server
 
-`SaveAsync` and `LoadAsync` are refused unless this peer's server is started. A client holds a copy of the server's world, not its own.
+`TrySaveAsync` and `TryLoadAsync` are refused unless this peer's server is started. A client holds a copy of the server's world, not its own.
 
-`IsBusy` is true while either runs. A second `SaveAsync` or `LoadAsync` called during one is refused.
+`IsBusy` is true while either runs. A second `TrySaveAsync` or `TryLoadAsync` called during one is refused.
 
 ## Save the world
 
 ```csharp
-bool saved = await coreManager.WorldPersistenceManager.SaveAsync();
+bool saved = await coreManager.WorldPersistenceManager.TrySaveAsync();
 ```
 
-`SaveAsync` writes every open scene and every started system, then awaits the store's own save, which can take any number of ticks. A save always captures the whole world. There is no partial or incremental save.
+`TrySaveAsync` writes every open scene and every started system, then awaits the store's own save, which can take any number of ticks. A save always captures the whole world. There is no partial or incremental save.
 
 With host migration on, a handover can undo the old host's most recent changes, and a save made afterwards records the world without them; see [A handover can undo the old host's most recent changes](../transports/newfarm-host-migration.md#a-handover-can-undo-the-old-hosts-most-recent-changes).
 
 ## Load without blocking the loop thread
 
 ```csharp
-Task<bool> loadTask = coreManager.WorldPersistenceManager.LoadAsync();
+Task<bool> loadTask = coreManager.WorldPersistenceManager.TryLoadAsync();
 
 bool loaded = await loadTask;
 ```
 
-`LoadAsync` finishes its work on the network loop thread. You can await it from any thread, the loop thread included, but:
+`TryLoadAsync` finishes its work on the network loop thread. You can await it from any thread, the loop thread included, but:
 
 - Never block the thread that drives the loop on the task (`.Result`, `.Wait()`).
 - Never await it inside the code that would go on to drive the next tick.

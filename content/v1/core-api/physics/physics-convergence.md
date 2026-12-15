@@ -33,7 +33,7 @@ Call `Step` once per physics step for each proxy body, before your engine simula
 | `ResidualCloseMaximumSpeed` | `0.5` | Body speed in metres per second above which an offset under threshold is left alone, so a bumped or moving body is not pulled against its motion. |
 | `TeleportDistance` | `4` | Positional divergence in metres past which the whole pose snaps onto the target. Zero disables the teleport. |
 | `MaximumProjectionSeconds` | `0.2` | Cap, in seconds, on how far a stale snapshot is projected before the blend takes over. |
-| `GravityProjection` | `GravityProjection.Auto` | Whether gravity participates in the projection. See [Trajectory projection](./trajectory-projection.md). |
+| `GravityProjection` | `GravityProjection.Automatic` | Whether gravity participates in the projection. See [Trajectory projection](./trajectory-projection.md). |
 | `BlendMode` | `ConvergenceBlendMode.Position` | How an over-threshold divergence is closed. |
 
 Each step, `Step` measures the divergence and responds in one of three ways:
@@ -53,7 +53,7 @@ Both close the gap at the same rate in free space.
 
 - `TargetError`: the positional error from the most recent step (target position minus body position).
 - `HasTeleportedThisStep`: true when the most recent step snapped the pose. Use it to collapse a child graphic's interpolation so the jump renders instantly.
-- `Reset()`: clears `TargetError`, `HasTeleportedThisStep` and `IsLocallyPredicted`, for pool reuse or respawn.
+- `Reset()`: clears `TargetError`, `HasTeleportedThisStep` and `PredictionEnabled`, for pool reuse or respawn.
 
 ## Replace the projection with TargetProvider
 

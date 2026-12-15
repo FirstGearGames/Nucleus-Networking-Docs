@@ -16,7 +16,7 @@ Under **Controller Retention** on the **Unity System Manager**:
 |---|---|---|
 | **On Controller Disconnect** | `ControllerRetentionPolicy.Release` | `SystemManager.DefaultControllerRetentionPolicy`: the policy for every controlled object that does not override it. |
 | **Retention Seconds** | 120 | `SystemManager.ControllerRetentionSeconds`: how long a retained set stays redeemable. Zero never expires. |
-| **Maximum Retained Sets** | 64 | `SystemManager.MaximumRetainedControllerRecords`: how many retained sets may stand at once before the oldest is evicted. |
+| **Maximum Retained Sets** | 64 | `SystemManager.MaximumControllerRetentionRecords`: how many retained sets may stand at once before the oldest is evicted. |
 
 The last two are shown only while **On Controller Disconnect** is `Retain`.
 

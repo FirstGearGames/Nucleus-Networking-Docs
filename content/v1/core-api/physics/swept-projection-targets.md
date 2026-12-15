@@ -25,15 +25,15 @@ public sealed class SweptTargetProvider : IProjectionTargetProvider
 {
     public float MinimumSweepDistance = 0.05f;
     public bool ReflectEnabled;
-    public float Restitution = 0.6f;
+    public float ReflectScale = 0.6f;
 
     public SweptTargetProvider(ISweepProvider sweepProvider) { ... }
 }
 ```
 
 - **MinimumSweepDistance** (`0.05f`): projections shorter than this skip the sweep.
-- **ReflectEnabled** (off): reflects the velocity at a stopped target about the contact normal, scaled by `Restitution`. Accurate only for simple bouncy shapes.
-- **Restitution** (`0.6f`): the bounciness used when `ReflectEnabled` is on.
+- **ReflectEnabled** (off): reflects the velocity at a stopped target about the contact normal, scaled by `ReflectScale`. Accurate only for simple bouncy shapes.
+- **ReflectScale** (`0.6f`): the bounciness used when `ReflectEnabled` is on.
 
 Install it on the follower:
 

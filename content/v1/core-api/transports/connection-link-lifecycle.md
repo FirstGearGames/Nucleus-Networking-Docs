@@ -40,7 +40,7 @@ public enum RemoteConnectionState : byte
 }
 ```
 
-`ConnectionStateExtensions` adds two checks on `LocalConnectionState`:
+`LocalConnectionStateExtensions` adds two checks on `LocalConnectionState`:
 
 ```csharp
 public static bool IsConnectedOrDisconnected(this LocalConnectionState localConnectionState);

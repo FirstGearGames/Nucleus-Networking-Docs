@@ -19,7 +19,7 @@ title: "NetworkRigidbody"
 
 ## Set when a body corrects
 
-A proxy is a body this peer only follows. A predicted body is one whose `Convergence.IsLocallyPredicted` is set; see [Driving a predicted body](./driving-a-predicted-body.md).
+A proxy is a body this peer only follows. A predicted body is one whose `Convergence.PredictionEnabled` is set; see [Driving a predicted body](./driving-a-predicted-body.md).
 
 | Field | What it does |
 |---|---|

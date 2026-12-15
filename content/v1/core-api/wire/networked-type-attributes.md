@@ -21,7 +21,7 @@ On a `NetworkMemberBase` field, or on a whole `NetworkComponent` class to cover 
 
 ## Field attributes choose what a type sends
 
-`[WriteIf]`, `[SkipIfDefault]`, `[OptionalGroup]`, `[Accuracy]`, `[Compression]`, `[RelativeTo]` and `[WholeDelta]` change what is sent for the fields of a type. See [Choosing What a Type Sends](./field-serialization-attributes.md).
+`[WriteIf]`, `[SkipIfDefault]`, `[SkipGroupIfDefault]`, `[Accuracy]`, `[Compression]`, `[RelativeTo]` and `[FullDelta]` change what is sent for the fields of a type. See [Choosing What a Type Sends](./field-serialization-attributes.md).
 
 ## [NetworkBundle(ushort)] sets an assembly's bundle id
 

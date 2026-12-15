@@ -4,7 +4,7 @@ title: "Writing a world store"
 
 `IWorldStore` decides where a saved world lives: a file, a database row, a save service or cloud storage. `JsonWorldStore` ships as the default and as a reference to read alongside your own.
 
-Pro only: `IWorldStore`, `IWorldDocument`, `WorldSystemIdentity`, `UnavailableSceneAction`, `JsonWorldStore` and `WorldDocument`. `IWorldStateWriter` and `IWorldStateReader` ship in both editions.
+Pro only: `IWorldStore`, `IWorldDocument`, `WorldSystemHeader`, `UnavailableSceneAction`, `JsonWorldStore` and `WorldDocument`. `IWorldStateWriter` and `IWorldStateReader` ship in both editions.
 
 ## Register a store
 
@@ -19,17 +19,17 @@ CoreManager.WorldPersistenceManager.SetWorldStore(new JsonWorldStore(CoreManager
 ```csharp
 public interface IWorldStore
 {
-    Task<bool> SaveAsync(IWorldDocument worldDocument);
-    IWorldDocument StartSave();
+    Task<bool> TrySaveAsync(IWorldDocument worldDocument);
+    IWorldDocument CreateSaveDocument();
     Task<IWorldDocument> LoadAsync();
-    UnavailableSceneAction ResolveUnavailableSceneAction(ushort sceneId, uint sceneHandle);
+    UnavailableSceneAction ResolveUnavailableSceneAction(uint sceneHandle, ushort sceneId);
 }
 ```
 
-- `StartSave`: return an empty document for the engine to write the world into. Nothing is committed until the write completes, so a failed save leaves the previous one intact.
-- `SaveAsync(IWorldDocument)`: keep the finished document. Return `true` once it is safely stored.
+- `CreateSaveDocument`: return an empty document for the engine to write the world into. Nothing is committed until the write completes, so a failed save leaves the previous one intact.
+- `TrySaveAsync(IWorldDocument)`: keep the finished document. Return `true` once it is safely stored.
 - `LoadAsync`: return the document to read, or `null` when there is nothing to load.
-- `ResolveUnavailableSceneAction(ushort sceneId, uint sceneHandle)`: called once for each saved scene instance this build cannot open, before any object from it is built. Return a `UnavailableSceneAction`.
+- `ResolveUnavailableSceneAction(uint sceneHandle, ushort sceneId)`: called once for each saved scene instance this build cannot open, before any object from it is built. Return a `UnavailableSceneAction`.
 
 The async methods may complete on any thread. The engine does not block on them.
 
@@ -41,10 +41,10 @@ A document is streamed, so neither saving nor loading holds a second copy of the
 public interface IWorldDocument
 {
     void WriteScene(uint sceneHandle, ushort sceneId, SceneScope sceneScope);
-    IWorldStateWriter OpenSystem(uint systemId, in WorldSystemIdentity worldSystemIdentity);
+    IWorldStateWriter OpenSystem(uint systemId, in WorldSystemHeader worldSystemHeader);
     void CloseSystem();
     bool TryReadScene(out uint sceneHandle, out ushort sceneId, out SceneScope sceneScope);
-    bool TryReadSystem(out uint systemId, out WorldSystemIdentity worldSystemIdentity, out IWorldStateReader worldStateReader);
+    bool TryReadSystem(out uint systemId, out WorldSystemHeader worldSystemHeader, out IWorldStateReader worldStateReader);
 }
 ```
 
@@ -57,7 +57,7 @@ Writing:
 Reading:
 
 - `TryReadScene` returns the next saved scene, or `false` when there are no more.
-- `TryReadSystem` returns the next saved object, its `WorldSystemIdentity`, and the `IWorldStateReader` for its components. The reader only needs to stay valid until the next `TryReadSystem` call.
+- `TryReadSystem` returns the next saved object, its `WorldSystemHeader`, and the `IWorldStateReader` for its components. The reader only needs to stay valid until the next `TryReadSystem` call.
 
 ## Store members by name
 
@@ -83,7 +83,7 @@ Nucleus calls these, not your game code. Each `NetworkComponent` names its type,
 
 On load, a member the save does not contain keeps its constructed default, and a saved name the component no longer has is skipped. There is no version or schema check. A member whose type changed but whose name stayed the same reads back silently wrong, so rename a member when its meaning changes.
 
-## WorldSystemIdentity describes each saved object
+## WorldSystemHeader describes each saved object
 
 A readonly struct holding what a save needs beyond member values:
 
@@ -112,7 +112,7 @@ public enum UnavailableSceneAction : byte
 Return one from `ResolveUnavailableSceneAction` when a saved scene cannot be opened in this build:
 
 - `Skip` (default): drop that scene instance and every object saved in it, then load the rest. The safer answer when scenes are independent.
-- `Fail`: abandon the load, and `LoadAsync` returns `false`. The old world does not come back: a load despawns every object and closes every scene before reading saved scenes. No saved object is built until every saved scene has been answered for, so the result is an empty world, not a half-built one. Saved scenes that reopened before the failure stay open and empty.
+- `Fail`: abandon the load, and `TryLoadAsync` returns `false`. The old world does not come back: a load despawns every object and closes every scene before reading saved scenes. No saved object is built until every saved scene has been answered for, so the result is an empty world, not a half-built one. Saved scenes that reopened before the failure stay open and empty.
 
 ## Start from JsonWorldStore
 
@@ -133,4 +133,4 @@ public sealed class JsonWorldStore : IWorldStore
 
 A save writes to a temporary file beside the target and moves it over only when complete, so an interrupted save leaves the previous world in place.
 
-If your store needs an in-memory document to write into before sending it to your target, use `WorldDocument`, the `IWorldDocument`, `IWorldStateWriter` and `IWorldStateReader` implementation that `JsonWorldStore` returns from `StartSave`.
+If your store needs an in-memory document to write into before sending it to your target, use `WorldDocument`, the `IWorldDocument`, `IWorldStateWriter` and `IWorldStateReader` implementation that `JsonWorldStore` returns from `CreateSaveDocument`.

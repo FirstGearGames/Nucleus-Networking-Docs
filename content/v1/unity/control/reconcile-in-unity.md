@@ -144,7 +144,7 @@ They are called on a client for every object the replay covers: each one it cont
 ```csharp
 protected override void OnReplayCompleted(ReplayReport replayReport)
 {
-    foreach (MemberCorrection memberCorrection in replayReport.Corrections)
+    foreach (PredictionCorrection memberCorrection in replayReport.Corrections)
         Debug.Log($"[{memberCorrection.MemberName}] corrected from tick {replayReport.RewoundTick}.");
 }
 ```

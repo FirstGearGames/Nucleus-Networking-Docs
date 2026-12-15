@@ -4,7 +4,7 @@ title: "Saving and loading a world from Unity"
 
 > **Driving the core API directly?** See [Saving and loading a world](../../core-api/scenes/world-persistence.md).
 
-There is no Unity persistence component. Call `CoreManager.WorldPersistenceManager` from a `MonoBehaviour` you write. World persistence needs Pro, and it runs only on the server: `SaveAsync` and `LoadAsync` are refused unless `TransportManager.IsServerStarted` is true.
+There is no Unity persistence component. Call `CoreManager.WorldPersistenceManager` from a `MonoBehaviour` you write. World persistence needs Pro, and it runs only on the server: `TrySaveAsync` and `TryLoadAsync` are refused unless `TransportManager.IsServerStarted` is true.
 
 ## Register a store
 
@@ -26,7 +26,7 @@ worldPersistenceManager.SetWorldStore(jsonWorldStore);
 ## Save the world
 
 ```csharp
-bool saved = await worldPersistenceManager.SaveAsync();
+bool saved = await worldPersistenceManager.TrySaveAsync();
 ```
 
 With host migration on, a handover can undo the old host's most recent changes, and a save made afterwards records the world without them; see [A handover can undo the old host's most recent changes](../../core-api/transports/newfarm-host-migration.md#a-handover-can-undo-the-old-hosts-most-recent-changes).
@@ -43,7 +43,7 @@ public class WorldLoader : MonoBehaviour
     private async Task LoadWorldAsync()
     {
         bool loaded = await GetComponent<UnityCoreManager>().CoreManager
-            .WorldPersistenceManager.LoadAsync();
+            .WorldPersistenceManager.TryLoadAsync();
 
         // handle the result
     }
@@ -58,7 +58,7 @@ public class WorldLoader : MonoBehaviour
     public void BeginLoad()
     {
         _loadTask = GetComponent<UnityCoreManager>().CoreManager
-            .WorldPersistenceManager.LoadAsync();
+            .WorldPersistenceManager.TryLoadAsync();
     }
 
     private void Update()

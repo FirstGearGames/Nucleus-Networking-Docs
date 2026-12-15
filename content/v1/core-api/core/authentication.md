@@ -59,10 +59,10 @@ Call `ServerManager.SetAuthenticator` before the server starts listening. A clie
 
 ```csharp
 public ushort AuthenticationTimeoutSeconds = 30;
-public const ushort UnsetAuthenticationTimeout = 0;
+public const ushort UnsetAuthenticationTimeoutSeconds = 0;
 ```
 
-`ServerManager.AuthenticationTimeoutSeconds` (default 30) is how long a connecting client can stay unresolved, from when its remote connection is established, before the server disconnects it. Without it, a silent client or an authenticator that never reports would hold a connection slot open forever. It is checked once per tick, on `TickAdvance`. Set it to `UnsetAuthenticationTimeout` (0) to disable it.
+`ServerManager.AuthenticationTimeoutSeconds` (default 30) is how long a connecting client can stay unresolved, from when its remote connection is established, before the server disconnects it. Without it, a silent client or an authenticator that never reports would hold a connection slot open forever. It is checked once per tick, on `TickAdvance`. Set it to `UnsetAuthenticationTimeoutSeconds` (0) to disable it.
 
 ## The server and client raise authentication events
 

@@ -32,8 +32,8 @@ Every other setting is local: a server and its clients can run different `StateI
 | `MaximumReplayTicks` | `UnsetMaximumReplayTicks` (0) | Most ticks a reconcile replays; a longer one lands the server's values at its start tick without replaying. 0 sets no limit. |
 | `ReplayHoldRadius` | `UnsetReplayHoldRadius` (0) | Client: only systems it does not control within this distance of a restored system are held during a replay. 0 holds every one. |
 | `DefaultControllerRetentionPolicy` | `ControllerRetentionPolicy.Release` | A system's own override wins, then its group's, then this. |
-| `ControllerRetentionSeconds` | 120 (`DefaultControllerRetentionSeconds`) | `UnsetControllerRetentionSeconds` (0) removes the limit. |
-| `MaximumRetainedControllerRecords` | 64 (`DefaultMaximumRetainedControllerRecords`) | |
+| `ControllerRetentionSeconds` | 120 (`DefaultControllerRetentionSeconds`) | `UnlimitedControllerRetentionSeconds` (0) removes the limit. |
+| `MaximumControllerRetentionRecords` | 64 (`DefaultMaximumControllerRetentionRecords`) | |
 | `HostMigrationEnabled` | false | |
 
 ## InterestManager
@@ -62,7 +62,7 @@ Every other setting is local: a server and its clients can run different `StateI
 
 | Setting | Default | Notes |
 |---|---|---|
-| `AuthenticationTimeoutSeconds` | 30 | A connecting client that never authenticates is disconnected after this. `UnsetAuthenticationTimeout` (0) disables the timeout. |
+| `AuthenticationTimeoutSeconds` | 30 | A connecting client that never authenticates is disconnected after this. `UnsetAuthenticationTimeoutSeconds` (0) disables the timeout. |
 | `KickTimeoutMilliseconds` | 500 | How long a kicked or refused client's link may stay open after the kick before it is closed. Overloads taking `timeoutMilliseconds` override it for one kick. |
 | `ObjectPacingEnabled` | `true` | Pro only. Off, every whole object is sent on the tick it is owed. |
 | `MaximumObjectKilobytesPerTick` | 50 (`DefaultMaximumObjectKilobytesPerTick`) | Pro only. The most kilobytes (1 kB is 1,024 bytes) of whole objects one client is sent per tick: new objects, and objects sent again whole after packet loss. The rest follow on later ticks. Ordinary updates to objects a client already holds are not paced. A value below 1 (`MinimumObjectKilobytesPerTick`) is read as 1, so this setting cannot switch pacing off. |

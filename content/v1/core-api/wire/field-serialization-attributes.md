@@ -8,11 +8,11 @@ Attributes on the fields and properties of a networked type change what is sent 
 |---|---|---|
 | `[WriteIf]` | A field or property | Sends the member only while a bool, whole number, enum or collection member holds the values given. |
 | `[SkipIfDefault]` | A field or property | Sends the member only when it differs from its default, or from the value given. |
-| `[OptionalGroup]` | A field or property | Sends the members that share a group name together, or none of them. |
+| `[SkipGroupIfDefault]` | A field or property | Sends the members that share a group name together, or none of them. |
 | `[Accuracy]` | A float field or property | Sets the accuracy the member is sent at. |
 | `[Compression]` | A field or property | Sets the compression level the member is sent at. |
 | `[RelativeTo]` | A whole-number field or property | Sends the member as its difference from an earlier member. |
-| `[WholeDelta]` | A class or struct | Sends the whole value whenever any of its members changes. |
+| `[FullDelta]` | A class or struct | Sends the whole value whenever any of its members changes. |
 
 All of them are in the `Nucleus.Serializers` namespace.
 
@@ -65,15 +65,15 @@ public float BeamWidth;
 
 ## Compare a number or a collection's count
 
-`WriteIfMatch.GreaterThan`, `GreaterOrEqual`, `LessThan` and `LessOrEqual` compare a whole number or an enum with one value. A collection, such as a list or an array, is compared by how many items it holds, and a null collection counts as empty.
+`WriteIfMatch.GreaterThan`, `GreaterThanOrEqual`, `LessThan` and `LessThanOrEqual` compare a whole number or an enum with one value. A collection, such as a list or an array, is compared by how many items it holds, and a null collection counts as empty.
 
 ```csharp
 public byte Level;
 public List<uint> ItemIds;
 
 // Sent from level 10 to level 20.
-[WriteIf(nameof(Level), 10, Match = WriteIfMatch.GreaterOrEqual)]
-[WriteIf(nameof(Level), 20, Match = WriteIfMatch.LessOrEqual)]
+[WriteIf(nameof(Level), 10, Match = WriteIfMatch.GreaterThanOrEqual)]
+[WriteIf(nameof(Level), 20, Match = WriteIfMatch.LessThanOrEqual)]
 public float PrestigeBonus;
 
 // Sent while the list holds at least one item.
@@ -102,10 +102,10 @@ While the member holds that value it is not sent, and peers receive the value it
 ## Group members that are set together
 
 ```csharp
-[OptionalGroup("Aim")]
+[SkipGroupIfDefault("Aim")]
 public float AimRight;
 
-[OptionalGroup("Aim")]
+[SkipGroupIfDefault("Aim")]
 public float AimUp;
 ```
 
@@ -148,7 +148,7 @@ These attributes choose what is sent; they do not judge it. To check a value a c
 
 ```csharp
 [NetworkType]
-[WholeDelta]
+[FullDelta]
 public struct TimerState
 {
     public uint EndTick;

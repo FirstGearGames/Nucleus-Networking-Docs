@@ -8,10 +8,10 @@ This page covers a body the server controls and simulates while one client steer
 
 ## Turn prediction on
 
-On the peer steering the body, set `Convergence.IsLocallyPredicted` to `true`, and set it back to `false` the moment this peer stops driving the body:
+On the peer steering the body, set `Convergence.PredictionEnabled` to `true`, and set it back to `false` the moment this peer stops driving the body:
 
 ```csharp
-networkRigidbody.Convergence.IsLocallyPredicted = true;
+networkRigidbody.Convergence.PredictionEnabled = true;
 ```
 
 - The flag only has an effect on a peer that is not the body's controller. On the controller the body simulates freely and its result is sent.

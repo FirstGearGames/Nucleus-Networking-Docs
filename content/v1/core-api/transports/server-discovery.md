@@ -52,12 +52,12 @@ Leave the automatic options off and call these instead:
 ```csharp
 discovery.ServerDiscovered += server => Console.WriteLine($"Found {server.Address}:{server.Port}");
 discovery.ServerDetailsChanged += server => Console.WriteLine($"{server.Address} changed its details");
-discovery.ServerLost += (server, serverLossReason) => Console.WriteLine($"{server.Address} left: {serverLossReason}");
+discovery.ServerRemoved += (server, serverLossReason) => Console.WriteLine($"{server.Address} left: {serverLossReason}");
 ```
 
 - `Address` and `Port` on a `DiscoveredServer` are what to connect to.
-- `ServerLossReason.Departed` means the server stopped normally, `Expired` means it was silent for `ServerTimeoutMilliseconds`, and `ScanningStopped` means this peer stopped looking.
-- Copy what you need from a `DiscoveredServer` instead of keeping it, because it is reused once `ServerLost` has been raised.
+- `ServerRemoveReason.AnsweringStopped` means the server stopped normally, `Expired` means it was silent for `ServerTimeoutMilliseconds`, and `ScanningStopped` means this peer stopped looking.
+- Copy what you need from a `DiscoveredServer` instead of keeping it, because it is reused once `ServerRemoved` has been raised.
 
 ## Send a name, map or player count
 

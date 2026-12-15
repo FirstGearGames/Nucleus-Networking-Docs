@@ -43,14 +43,14 @@ The inverse of `ProjectRotation`: the shortest-arc rotation between two orientat
 ```csharp
 public enum GravityProjection : byte
 {
-    Apply = 0,
+    Always = 0,
     None = 1,
-    Auto = 2,
+    Automatic = 2,
 }
 ```
 
-- **Apply**: gravity is always applied.
+- **Always**: gravity is always applied.
 - **None**: gravity is never applied.
-- **Auto**: gravity is applied only when the snapshot is already descending fast enough to be a real fall. A slow or rising snapshot projects without gravity, so a resting body is not projected into the ground. It looks only at the snapshot's descent speed, not at any grounded flag or collision state.
+- **Automatic**: gravity is applied only when the snapshot is already descending fast enough to be a real fall. A slow or rising snapshot projects without gravity, so a resting body is not projected into the ground. It looks only at the snapshot's descent speed, not at any grounded flag or collision state.
 
-On Unity's `NetworkRigidbody`, **Gravity Enabled** maps to `Auto` when checked and `None` when unchecked, and **Maximum Projection Time** sets `Settings.MaximumProjectionSeconds`.
+On Unity's `NetworkRigidbody`, **Gravity Enabled** maps to `Automatic` when checked and `None` when unchecked, and **Maximum Projection Time** sets `Settings.MaximumProjectionSeconds`.

@@ -2,7 +2,7 @@
 title: "How transports work"
 ---
 
-A `Transport` only moves bytes between peers: it connects, disconnects, sends and receives datagrams, and reports whether a connection is its own client talking to its own server (`IsOwnClientConnection`). Replication, spawning and reconciliation work the same on every transport, so you can swap one for another without changing game code.
+A `Transport` only moves bytes between peers: it connects, disconnects, sends and receives datagrams, and reports whether a connection is its own client talking to its own server (`IsLocalClientConnection`). Replication, spawning and reconciliation work the same on every transport, so you can swap one for another without changing game code.
 
 ## Pick a transport
 

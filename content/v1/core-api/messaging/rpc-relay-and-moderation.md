@@ -26,10 +26,10 @@ A handler that throws counts as `Cancel`. The handlers after it still receive th
 The handler's `RpcContext` (see [System RPCs](./system-rpcs.md)) carries an `RpcDisposition`, set locally on each peer:
 
 - **`Recipient`**: the call was addressed to this peer, which acts on it. A server admitting a client's fan-out is a `Recipient` too, even though its verdict also decides whether the call travels on.
-- **`Origin`**: this peer sent the call and is seeing its own copy, either as the server's local invoke or as an echo a client asked for.
-- **`Routing`**: server only. The call is passing through on its way to the client it names, and was never addressed here. `RpcContext.RoutingTargetConnection` names that client; it is null for every other disposition.
+- **`Sender`**: this peer sent the call and is seeing its own copy, either as the server's local invoke or as an echo a client asked for.
+- **`Router`**: server only. The call is passing through on its way to the client it names, and was never addressed here. `RpcContext.TargetConnection` names that client; it is null for every other disposition.
 
-On `Routing`, judge the call and return a verdict without applying its effect.
+On `Router`, judge the call and return a verdict without applying its effect.
 
 ## Cancel does not undo what handlers already did
 

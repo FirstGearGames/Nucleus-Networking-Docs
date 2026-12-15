@@ -4,9 +4,9 @@ title: "Locally predicted bodies"
 
 > **Using Unity?** See [Driving a predicted body](../../unity/physics/driving-a-predicted-body.md).
 
-Set `IsLocallyPredicted` on the `PhysicsConvergence` of a body this peer drives. The body then responds to local client state instantly and only trims the gap that opens against the server's snapshot, instead of trailing the server like a proxy.
+Set `PredictionEnabled` on the `PhysicsConvergence` of a body this peer drives. The body then responds to local client state instantly and only trims the gap that opens against the server's snapshot, instead of trailing the server like a proxy.
 
-## What IsLocallyPredicted changes
+## What PredictionEnabled changes
 
 `PhysicsConvergence.Step` still sets `physicsBody.LinearVelocity` from the projected snapshot every step, as for a proxy, so a velocity your code set before `Step` does not survive it. Three things differ:
 
@@ -34,8 +34,8 @@ For a predicted body, compute the `ticksToProject` argument of `Step` from `Conn
 public uint RoundTripTimeMilliseconds { get; private set; }
 ```
 
-## Clear IsLocallyPredicted when control leaves
+## Clear PredictionEnabled when control leaves
 
-Set `IsLocallyPredicted` back to `false` as soon as control leaves the body. Otherwise it keeps skipping the teleport and proxy blend it needs once it follows the server again. `PhysicsConvergence.Reset()` also clears it.
+Set `PredictionEnabled` back to `false` as soon as control leaves the body. Otherwise it keeps skipping the teleport and proxy blend it needs once it follows the server again. `PhysicsConvergence.Reset()` also clears it.
 
 Client state, reconciling against confirmed server state and the replay window are covered on the control and prediction pages.

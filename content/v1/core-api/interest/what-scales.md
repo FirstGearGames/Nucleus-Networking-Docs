@@ -21,7 +21,7 @@ From largest saving to smallest:
 
 ## Read the counters before pulling a lever
 
-The bandwidth counters (`TotalBytesSent`, `TotalBytesReceived`, `TotalStatePacketPayloadBitsSent`, `TotalStatePacketPayloadBitsReceived`) and the per-object and state-only stat provider rows show what a world costs. Every figure covers the whole peer, so a per-object number is an average: divide by object count, or use the per-object stat provider row, which does it for you. See [Network statistics](../diagnostics/network-statistics.md).
+The bandwidth counters (`TotalBytesSent`, `TotalBytesReceived`, `TotalStatePacketPayloadBitsSerialized`, `TotalStatePacketPayloadBitsReceived`) and the per-object and state-only stat provider rows show what a world costs. Every figure covers the whole peer, so a per-object number is an average: divide by object count, or use the per-object stat provider row, which does it for you. See [Network statistics](../diagnostics/network-statistics.md).
 
 ## These scaling features do not exist
 

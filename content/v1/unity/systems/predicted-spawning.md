@@ -14,7 +14,7 @@ Set **Predicted Spawn Policy** on the prefab's `NetworkSystemObject`. The values
 - `Spawn`: a client may create the object at once and ask the server afterwards.
 - `Despawn`: a client may remove the object at once and ask the server afterwards, even an object the server created.
 - `SpawnAndDespawn`: both of the above.
-- `AllowUndeclaredComposition`: permits a predicted spawn whose component composition no call site in this build declares. Without it, such a spawn is refused.
+- `PermitUndeclaredComposition`: permits a predicted spawn whose component composition no call site in this build declares. Without it, such a spawn is refused.
 
 Every peer reads the policy from its own copy of the prefab; it is never sent. The server judges a request against its own copy, never against what the client claims.
 

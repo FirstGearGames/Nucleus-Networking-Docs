@@ -11,7 +11,7 @@ The `BallRacer` demo under `Demos/Tutorials` is the worked example: a ball a cli
 ## Choose a validated behaviour when the client controls the body
 
 - **A validated behaviour** suits a body the client controls outright, such as a player's own ball or vehicle. The server never takes the client's result, so it resists cheating with no extra code. Each correction costs a replay of the physics world, and physics is not exactly the same on every machine, so a rare correction is normal.
-- **`NetworkRigidbody` with `Convergence.IsLocallyPredicted`** suits a body the server controls and simulates while one client steers it. The client never replays; its body eases toward the server's state over a few ticks. See [Driving a predicted body](./driving-a-predicted-body.md).
+- **`NetworkRigidbody` with `Convergence.PredictionEnabled`** suits a body the server controls and simulates while one client steers it. The client never replays; its body eases toward the server's state over a few ticks. See [Driving a predicted body](./driving-a-predicted-body.md).
 
 Choose a validated behaviour for competitive play where the player's own body must match the server's. Choose convergence when you would rather never pay for a replay and a softer correction is fine.
 

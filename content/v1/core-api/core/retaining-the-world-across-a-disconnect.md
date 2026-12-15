@@ -44,8 +44,8 @@ This peer adopts the world as it last saw it. In `RetainedWorldAdopted`, correct
 
 ## Rebuild instead of reconciling on reconnect
 
-A retained world normally reconciles against the new server: identifiers this peer already holds apply in place, and objects never blink. Set `SystemManager.RespawnWorldOnReconnectEnabled` to drop the world and rebuild it from the server's account instead, at the cost of a spawn per object, without carrying anything over that the server never heard of. With it set, `RetainReceivedWorld` no longer changes how reconnecting behaves.
+A retained world normally reconciles against the new server: identifiers this peer already holds apply in place, and objects never blink. Set `SystemManager.RespawnRetainedWorldEnabled` to drop the world and rebuild it from the server's account instead, at the cost of a spawn per object, without carrying anything over that the server never heard of. With it set, `RetainReceivedWorld` no longer changes how reconnecting behaves.
 
 ## NewfarmHostMigration tells survivors where to regroup
 
-Once the old host drops, nothing is left to tell the other peers where the promoted host is. [`NewfarmHostMigration`](../transports/newfarm-host-migration.md) tells every client which session it is in while the host is still there, so the survivors can find the promoted host. A game never sends or reads `SessionDirectoryMessage`.
+Once the old host drops, nothing is left to tell the other peers where the promoted host is. [`NewfarmHostMigration`](../transports/newfarm-host-migration.md) tells every client which session it is in while the host is still there, so the survivors can find the promoted host. A game never sends or reads `HostMigrationSessionNotice`.

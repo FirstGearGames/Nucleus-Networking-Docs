@@ -28,10 +28,10 @@ Under **Timeouts**:
 
 Under **Hosting**, **Maximum Connections** (`uint`, default `0`) is the most clients the server accepts at once. It can only lower Synapse's own maximum of 4,096: zero uses 4,096, and a higher number is lowered to 4,096 with a warning.
 
-**Host Pairing** (default `HostPairing.Local`) sets how the host's server reaches its own client half:
+**Host Pairing** (default `HostPairing.InProcess`) sets how the host's server reaches its own client half:
 
-- `HostPairing.Local`: the two halves are paired in process and never exchange a datagram, so the host's own client is connected at once. The host's own half then tests nothing about the socket; a remote client of the same host still uses it.
-- `HostPairing.Endpoint`: the two halves talk over the socket like any other client. This is the default of the core `Synapse` transport.
+- `HostPairing.InProcess`: the two halves are paired in process and never exchange a datagram, so the host's own client is connected at once. The host's own half then tests nothing about the socket; a remote client of the same host still uses it.
+- `HostPairing.EndPoint`: the two halves talk over the socket like any other client. This is the default of the core `Synapse` transport.
 
 Pairing only engages for a loopback address. With **Remote Host** pointing at another machine, it changes nothing.
 

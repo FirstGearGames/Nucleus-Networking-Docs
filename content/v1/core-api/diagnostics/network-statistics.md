@@ -10,13 +10,13 @@ title: "Network statistics"
 |---|---|
 | `TotalBytesSent` | Packet bytes sent. Every redundant resend counts again. |
 | `TotalBytesReceived` | Packet bytes received. Every redundant arrival counts again. |
-| `TotalStatePacketPayloadBitsSent` | State payload bits sent, excluding headers and padding. Each serialized state payload counts once, however many peers it reached. |
+| `TotalStatePacketPayloadBitsSerialized` | State payload bits sent, excluding headers and padding. Each serialized state payload counts once, however many peers it reached. |
 | `TotalStatePacketPayloadBitsReceived` | State payload bits received, excluding headers and padding. Every redundant arrival counts again. |
 
 ```csharp
 long bytesSent = coreManager.TransportManager.TotalBytesSent;
 long bytesReceived = coreManager.TransportManager.TotalBytesReceived;
-long stateBitsSent = coreManager.TransportManager.TotalStatePacketPayloadBitsSent;
+long stateBitsSent = coreManager.TransportManager.TotalStatePacketPayloadBitsSerialized;
 long stateBitsReceived = coreManager.TransportManager.TotalStatePacketPayloadBitsReceived;
 ```
 
@@ -78,4 +78,4 @@ trafficStatistics.StartRecording();
 
 ## Compare two runs to measure one feature
 
-To measure one feature, read the counters with it on, then off, and compare. A test can assert on `TotalStatePacketPayloadBitsSent` and `TotalStatePacketPayloadBitsReceived` to catch a bandwidth regression.
+To measure one feature, read the counters with it on, then off, and compare. A test can assert on `TotalStatePacketPayloadBitsSerialized` and `TotalStatePacketPayloadBitsReceived` to catch a bandwidth regression.

@@ -10,12 +10,12 @@ Predicted spawning lets a client create or remove an object at once, without wai
 
 Nothing is predictable until both of these are true:
 
-1. The object's `NetworkSystem.PredictedSpawnPolicy` is not `None` (the default). Use `Spawn`, `Despawn` or `SpawnAndDespawn`, optionally combined with `AllowUndeclaredComposition`.
+1. The object's `NetworkSystem.PredictedSpawnPolicy` is not `None` (the default). Use `Spawn`, `Despawn` or `SpawnAndDespawn`, optionally combined with `PermitUndeclaredComposition`.
 2. The server has set `SystemManager.PredictedSpawnValidator` (for spawns) or `SystemManager.PredictedDespawnValidator` (for despawns). While either is `null`, every request of that kind is refused. Setting `PredictedSpawnValidator` also starts serving identifier leases to every authenticated client, now and later.
 
 `PredictedSpawnPolicy` is not replicated; each peer reads its own copy. A prefab's policy is authored on the prefab, so it is the same everywhere. For a code-only object it is whatever that peer's code set. The server judges a despawn by its own copy, not the client's.
 
-`AllowUndeclaredComposition` lets a client describe an object whose component composition no call site in this build declares. Without it, such a request is refused, because that is what a client fabricating its own systems looks like.
+`PermitUndeclaredComposition` lets a client describe an object whose component composition no call site in this build declares. Without it, such a request is refused, because that is what a client fabricating its own systems looks like.
 
 ## Ask from the client
 
@@ -119,7 +119,7 @@ A client spends identifiers the server leased to it ahead of time. These are on 
 
 | Enum | Values |
 |---|---|
-| `PredictedSpawnRejectReason` | `NotPermitted` (the validator refused), `UnleasedId`, `UnknownType`, `SceneNotEntered`, `GroupMismatch`, `Malformed`, `NotPermittedByPolicy`, `UndeclaredComposition` |
+| `PredictedSpawnRejectReason` | `NotPermitted` (the validator refused), `UnleasedSystemId`, `UnknownType`, `SceneNotLoaded`, `GroupMismatch`, `Malformed`, `NotPermittedByPolicy`, `UndeclaredComposition` |
 | `PredictedDespawnRejectReason` | `NotPermitted`, `NotPermittedByPolicy`, `UnknownSystem`, `NotObserved` |
 
 A predicted prefab can only carry the systems the server's own copy of that prefab carries. Those are the systems its scripts ask for when they wake. A prefab whose scripts ask for none can carry one system, rented on its `NetworkSystemObject` by the code that created it. If a client sends any other system as part of the object, the server refuses the whole object with `GroupMismatch`.

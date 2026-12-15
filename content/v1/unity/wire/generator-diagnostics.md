@@ -8,7 +8,7 @@ The source generator reports in the Unity console alongside ordinary compile err
 
 | Id | Severity | Stage |
 |---|---|---|
-| `NETWORKTYPEFINDER01` | Error | Type discovery |
+| `NETWORKTYPE000` | Error | Type discovery |
 | `GENERATION000` | Error | Generation: invalid type |
 | `GENERATION001` | Error | Generation: invalid Roslyn type |
 | `GENERATION002` | Error | Generation: comparer or operation stage |
@@ -37,13 +37,13 @@ A `UnityEngine` type such as `Vector3` or `Quaternion` does not raise this warni
 
 ## The next most common is a badly declared type
 
-`NETWORKTYPEFINDER01` covers structural problems in how a networked type is declared, such as unsupported type arguments or a member type discovery does not recognize.
+`NETWORKTYPE000` covers structural problems in how a networked type is declared, such as unsupported type arguments or a member type discovery does not recognize.
 
 A networked component or system that is not `partial`, or is nested in a way the generator cannot reach, fails with an ordinary C# compiler error about a generated file instead of a Nucleus id. Check that the type and every type containing it is `partial`, and check its nesting.
 
 ## Read the top diagnostic, not the longest list
 
-An early error stops later stages for that type, so one `NETWORKTYPEFINDER01` error often brings a long tail of `SERIALIZERS001` warnings. Fix the first diagnostic for a type and rebuild before working through the rest.
+An early error stops later stages for that type, so one `NETWORKTYPE000` error often brings a long tail of `SERIALIZERS001` warnings. Fix the first diagnostic for a type and rebuild before working through the rest.
 
 ## A generator diagnostic is a compile-time problem, never a runtime one
 

@@ -23,7 +23,7 @@ If the deciding handler throws, the violation falls back to its default action a
 
 ## Decide the action with a handler
 
-Register one deciding handler per type with `ViolationManager.RegisterViolationHandler<T0>(ViolationHandler<T0> violationHandler)`. Registering a second handler for the same type replaces the first. `TryUnregisterViolationHandler<T0>()` removes it.
+Register one deciding handler per type with `ViolationManager.RegisterViolationHandler<T0>(ViolationHandler<T0> violationHandler)`. Registering a second handler for the same type replaces the first. `TryClearViolationHandler<T0>()` removes it.
 
 ```csharp
 coreManager.ViolationManager.RegisterViolationHandler<UnauthorizedMemberChangeViolation>((ref ViolationContext<UnauthorizedMemberChangeViolation> context) =>
@@ -65,7 +65,7 @@ To audit every violation type without deciding any of them, implement `IViolatio
 ```csharp
 public sealed class ViolationAuditSink : IViolationObserver
 {
-    public void OnViolation<T0>(in ViolationContext<T0> violationContext) where T0 : struct, IViolation
+    public void OnViolationDetected<T0>(in ViolationContext<T0> violationContext) where T0 : struct, IViolation
     {
         // Log, count or alert. Cannot change violationContext.Action.
     }

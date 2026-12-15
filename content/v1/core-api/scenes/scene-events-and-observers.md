@@ -50,7 +50,7 @@ A registered `ISceneLoader` reports for you. If your game loads scenes itself, c
 - `NotifySceneLoaded(uint sceneHandle, uint systemId = NetworkSystem.UnsetId)`: the client now holds the instance.
 - `NotifySceneUnloaded(uint sceneHandle)`: the client released the instance.
 - `NotifySceneLoadFailed(uint sceneHandle, uint systemId = NetworkSystem.UnsetId)`: the client could not load the instance.
-- `NotifySceneLoadProgress(uint sceneHandle, ushort sceneId, float progress)`: local progress only. Nothing is sent.
+- `NotifySceneLoadProgressed(uint sceneHandle, ushort sceneId, float progress)`: local progress only. Nothing is sent.
 
 The three report methods are safe to call from any thread. Each is sent only in answer to a request the server made, so a load the server never asked for stays local.
 

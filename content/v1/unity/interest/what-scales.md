@@ -25,7 +25,7 @@ From the largest saving to the smallest:
 
 ## Read the cost before you change anything
 
-Use the bandwidth counters (`TotalBytesSent`, `TotalBytesReceived`, `TotalStatePacketPayloadBitsSent`, `TotalStatePacketPayloadBitsReceived`) and the per-object and state-only statistic rows. Every counter covers a whole peer's traffic, not one object's. A per-object figure is that total divided by the object count; the per-object statistic row does the division for you.
+Use the bandwidth counters (`TotalBytesSent`, `TotalBytesReceived`, `TotalStatePacketPayloadBitsSerialized`, `TotalStatePacketPayloadBitsReceived`) and the per-object and state-only statistic rows. Every counter covers a whole peer's traffic, not one object's. A per-object figure is that total divided by the object count; the per-object statistic row does the division for you.
 
 ## Don't plan around what Nucleus does not have
 

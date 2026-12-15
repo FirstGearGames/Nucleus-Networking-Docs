@@ -159,9 +159,9 @@ public ReplayReport ReplayReport { get; }
 | `EndTick` | The last tick the replay re-runs: the live tick less one. |
 | `IsReplaySkipped` | True when the replay would have run longer than `SystemManager.MaximumReplayTicks`, so the server's values stand at `StartTick` without one. |
 | `Mismatches` | The cause: each `PredictionMismatch` (`Member`, `MemberName`, `Reason`) whose value at `RewoundTick` differed from this client's. Empty on a system restored only because another one diverged. |
-| `Corrections` | The effect: each `MemberCorrection` (`Member`, `MemberName`) whose present the replay moved. Filled before `ReplayCompleted`. |
+| `Corrections` | The effect: each `PredictionCorrection` (`Member`, `MemberName`) whose present the replay moved. Filled before `ReplayCompleted`. |
 
-`MismatchReason` is `ValueDiffered` (the server's value differed), `HistoryMissing` (the history no longer reached the tick), `Resync` (the first values received, or a resend after loss, that differed) or `ReconcileSent` (a reconcile the server sent). A held system's report names the start tick and lists no mismatches.
+`MismatchReason` is `ValueDiffered` (the server's value differed), `HistoryMissing` (the history no longer reached the tick), `FullDiffered` (the first values received, or a resend after loss, that differed) or `ReconcileSent` (a reconcile the server sent). A held system's report names the start tick and lists no mismatches.
 
 Inside a handler, `NetworkMember<T0>.TryGetMismatchValues(out predictedValue, out serverValue)` gives both values at the start tick and `TryGetPreRewindValue(out value)` gives the value that was on screen, both until the next tick advance. A correction reaches components through `OnMembersChanged`, so a replay that took back a jump can cancel its effects:
 

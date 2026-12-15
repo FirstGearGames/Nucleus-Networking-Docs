@@ -53,27 +53,27 @@ The generator checks each method's signature and registers it for you. A delta p
 
 The attributes call these methods, which you can also call yourself, for example from a plugin or code that runs early:
 
-- `GenericFullWriter<T0>.SetWriteHandler(WriteHandler, bool isSerializerCustom)`
-- `GenericFullReader<T0>.SetReadHandler(ReadHandler, bool isSerializerCustom)`
-- `GenericDeltaWriter<T0>.SetWriteHandler(WriteHandler, bool isSerializerCustom)`
-- `GenericDeltaReader<T0>.SetReadHandler(ReadHandler, bool isSerializerCustom)`
+- `NetworkTypeFullWriter<T0>.SetWriteHandler(WriteHandler, bool isSerializerCustom)`
+- `NetworkTypeFullReader<T0>.SetReadHandler(ReadHandler, bool isSerializerCustom)`
+- `NetworkTypeDeltaWriter<T0>.SetWriteHandler(WriteHandler, bool isSerializerCustom)`
+- `NetworkTypeDeltaReader<T0>.SetReadHandler(ReadHandler, bool isSerializerCustom)`
 
 Each also has an overload taking `WriteWithAccuracyHandler` or `ReadWithAccuracyHandler`, which add a `float accuracy` parameter, for types whose encoding takes a precision hint.
 
 ```csharp
-// Nucleus.Serializers.GenericFullWriter<T0>
+// Nucleus.Serializers.NetworkTypeFullWriter<T0>
 public delegate void WriteHandler(Writer writer, T0 value, CompressionLevel compressionLevel);
 public delegate void WriteWithAccuracyHandler(Writer writer, T0 value, CompressionLevel compressionLevel, float accuracy);
 
-// Nucleus.Serializers.GenericFullReader<T0>
+// Nucleus.Serializers.NetworkTypeFullReader<T0>
 public delegate T0 ReadHandler(Reader reader, CompressionLevel compressionLevel);
 public delegate T0 ReadWithAccuracyHandler(Reader reader, CompressionLevel compressionLevel, float accuracy);
 
-// Nucleus.Serializers.GenericDeltaWriter<T0>
+// Nucleus.Serializers.NetworkTypeDeltaWriter<T0>
 public delegate bool WriteHandler(Writer writer, T0? previousValue, T0? nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel);
 public delegate bool WriteWithAccuracyHandler(Writer writer, T0? previousValue, T0? nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel, float accuracy);
 
-// Nucleus.Serializers.GenericDeltaReader<T0>
+// Nucleus.Serializers.NetworkTypeDeltaReader<T0>
 public delegate T0 ReadHandler(Reader reader, T0 previousValue, CompressionLevel compressionLevel);
 public delegate T0 ReadWithAccuracyHandler(Reader reader, T0 previousValue, CompressionLevel compressionLevel, float accuracy);
 ```
@@ -81,10 +81,10 @@ public delegate T0 ReadWithAccuracyHandler(Reader reader, T0 previousValue, Comp
 Pass `isSerializerCustom: true`. Once registered, the handler is never replaced, neither by a generated serializer nor by a later registration of your own, so register each handler once.
 
 ```csharp
-GenericFullWriter<MyType>.SetWriteHandler(WriteMyType, isSerializerCustom: true);
-GenericFullReader<MyType>.SetReadHandler(ReadMyType, isSerializerCustom: true);
-GenericDeltaWriter<MyType>.SetWriteHandler(TryWriteDeltaMyType, isSerializerCustom: true);
-GenericDeltaReader<MyType>.SetReadHandler(ReadDeltaMyType, isSerializerCustom: true);
+NetworkTypeFullWriter<MyType>.SetWriteHandler(WriteMyType, isSerializerCustom: true);
+NetworkTypeFullReader<MyType>.SetReadHandler(ReadMyType, isSerializerCustom: true);
+NetworkTypeDeltaWriter<MyType>.SetWriteHandler(TryWriteDeltaMyType, isSerializerCustom: true);
+NetworkTypeDeltaReader<MyType>.SetReadHandler(ReadDeltaMyType, isSerializerCustom: true);
 ```
 
 ## Make the delta reader mirror the delta writer
@@ -97,8 +97,8 @@ A member typed `MyType?` uses your serializer for `MyType`. `Writer.WriteNullabl
 
 ## Reuse the built-in helpers
 
-- **`ByteArrayDifferenceSerializer`**: `TryWrite(Writer, byte[] previousValue, byte[] nextValue)` and `Read(Reader, byte[] previousValue, byte[] result)` write and read the difference between two same-length byte arrays. The length is not sent, so both peers must already know it. Like the other delta writes, `TryWrite` writes nothing and returns `false` when no byte differs, so write your own changed flag from its result and call `Read` only when that flag is set. Use it inside a delta writer for any type that is a fixed-length byte buffer.
-- **`DecimalPacked`**: a compact `decimal`. Build it with `DecimalPacked(decimal value, float accuracy)` and convert back with `AsDecimal(float accuracy)`.
+- **`ByteArrayDeltaSerializer`**: `TryWrite(Writer, byte[] previousValue, byte[] nextValue)` and `Read(Reader, byte[] previousValue, byte[] result)` write and read the difference between two same-length byte arrays. The length is not sent, so both peers must already know it. Use it inside a delta writer for any type that is a fixed-length byte buffer.
+- **`PackedDecimal`**: a compact `decimal`. Build it with `PackedDecimal(decimal value, float accuracy)` and convert back with `AsDecimal(float accuracy)`.
 
 ## Some types have no delta serializer by design
 
