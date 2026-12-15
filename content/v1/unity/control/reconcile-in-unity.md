@@ -135,7 +135,7 @@ protected override void OnReplayCompleted(ReplayReport replayReport)
 }
 ```
 
-They are called on a client for every object the replay covers: each one it controls, restored to `replayReport.StartTick` and then replayed, and each one it does not control, held at the server's start-tick values and then returned to its latest values. Physics transforms are synced after each hook.
+They are called on a client for every object the replay covers: each one it controls, restored to `replayReport.RewoundTick` and then replayed, and each one it does not control, held at the server's start-tick values and then returned to its latest values. Physics transforms are synced after each hook.
 
 ## Read what was corrected
 
@@ -145,7 +145,7 @@ They are called on a client for every object the replay covers: each one it cont
 protected override void OnReplayCompleted(ReplayReport replayReport)
 {
     foreach (MemberCorrection memberCorrection in replayReport.Corrections)
-        Debug.Log($"[{memberCorrection.MemberName}] corrected from tick {replayReport.StartTick}.");
+        Debug.Log($"[{memberCorrection.MemberName}] corrected from tick {replayReport.RewoundTick}.");
 }
 ```
 

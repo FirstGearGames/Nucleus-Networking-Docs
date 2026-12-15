@@ -155,10 +155,10 @@ public ReplayReport ReplayReport { get; }
 
 | Member | Meaning |
 | --- | --- |
-| `StartTick` | The tick the world was restored to. The replay re-runs the ticks after it. |
+| `RewoundTick` | The tick the world was restored to. The replay re-runs the ticks after it. |
 | `EndTick` | The last tick the replay re-runs: the live tick less one. |
 | `IsReplaySkipped` | True when the replay would have run longer than `SystemManager.MaximumReplayTicks`, so the server's values stand at `StartTick` without one. |
-| `Mismatches` | The cause: each `PredictionMismatch` (`Member`, `MemberName`, `Reason`) whose value at `StartTick` differed from this client's. Empty on a system restored only because another one diverged. |
+| `Mismatches` | The cause: each `PredictionMismatch` (`Member`, `MemberName`, `Reason`) whose value at `RewoundTick` differed from this client's. Empty on a system restored only because another one diverged. |
 | `Corrections` | The effect: each `MemberCorrection` (`Member`, `MemberName`) whose present the replay moved. Filled before `ReplayCompleted`. |
 
 `MismatchReason` is `ValueDiffered` (the server's value differed), `HistoryMissing` (the history no longer reached the tick), `Resync` (the first values received, or a resend after loss, that differed) or `ReconcileSent` (a reconcile the server sent). A held system's report names the start tick and lists no mismatches.

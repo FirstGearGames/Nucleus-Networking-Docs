@@ -33,13 +33,13 @@ Each peer works out its own budget from its role and its measured link.
 `SpawnCompensationScope` is a flags enum naming which peers catch up:
 
 - `None`: nobody compensates.
-- `Authority`: the server catches up through the time a client's predicted spawn request spent reaching it. The server's own spawns are never late, so this does nothing for them.
+- `Server`: the server catches up through the time a client's predicted spawn request spent reaching it. The server's own spawns are never late, so this does nothing for them.
 - `RemoteClients`: every client other than the one that predicted the spawn catches up through its own downstream latency.
 - `All`: both. A remote client is owed what the server already spent plus its own delay, held to one cap.
 
 The client that predicted the spawn never compensates, whatever the scope.
 
-- An object the server simulates and replicates the pose of wants `Authority` alone. A client that fast-forwarded it would be pulled back by the next server update, which shows as a stutter.
+- An object the server simulates and replicates the pose of wants `Server` alone. A client that fast-forwarded it would be pulled back by the next server update, which shows as a stutter.
 - An object every peer simulates from its spawn parameters, such as an ordinary projectile, wants `All`.
 
 ## Advance motion by the catch-up time
@@ -61,12 +61,12 @@ void OnSpawnCompensationStepped(in SpawnCompensationDelta delta)
 
 | Field | Meaning |
 |---|---|
-| `FixedDelta` | The tick's ordinary fixed delta. |
-| `CompensationDelta` | The extra time this step spends. |
-| `TotalDelta` | Both added together. Advance motion by this so the handler needs no branch. |
+| `FixedDeltaSeconds` | The tick's ordinary fixed delta. |
+| `StepSeconds` | The extra time this step spends. |
+| `TotalDeltaSeconds` | Both added together. Advance motion by this so the handler needs no branch. |
 | `BudgetSeconds` | The whole schedule. |
 | `RemainingSeconds` | What is still owed after this step. |
-| `StepIndex`, `StepCount` | Progress through the schedule, counting from one. |
+| `StepNumber`, `StepCount` | Progress through the schedule, counting from one. |
 
 ## Cap how much time a peer makes up
 

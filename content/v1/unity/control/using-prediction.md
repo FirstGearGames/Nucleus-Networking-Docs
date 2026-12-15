@@ -274,7 +274,7 @@ public override void OnMembersChanged(ulong memberFlags, MemberChangeDirection m
 
 `JumperComponentFlags` is generated for you from the component's members.
 
-For a report of the whole correction, override `OnReplayCompleted` on the behaviour. `replayReport.StartTick` is the tick the replay started from, `replayReport.Mismatches` lists the members that were wrong there with a `MismatchReason`, and `replayReport.Corrections` lists the members whose present value the replay moved. See [Replaying a correction in Unity](./reconcile-in-unity.md).
+For a report of the whole correction, override `OnReplayCompleted` on the behaviour. `replayReport.RewoundTick` is the tick the replay started from, `replayReport.Mismatches` lists the members that were wrong there with a `MismatchReason`, and `replayReport.Corrections` lists the members whose present value the replay moved. See [Replaying a correction in Unity](./reconcile-in-unity.md).
 
 ## Step 8: Make the scene ready for prediction
 

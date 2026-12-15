@@ -60,7 +60,7 @@ Do not call either on a started system. Stop it with `SystemManager.EnsureStopSy
 
 A rented system has `NetworkSystem.UnsetPlatformId`, so `INetworkSystemSpawnHandler` never sees it: there is no `TryRemovePendingSceneObject` or `OnDynamicSystemSpawned` call. Other peers have no identifier to look it up by.
 
-Register a watch instead. `NetworkSystemPool.Watch<TSystem, TComponent0...>(coreManager, acquired, released)` subscribes to every system of that type and component composition on the peer that registers it, whether the system started there or arrived from the network. It returns a `NetworkSystemWatch`; pass it to `NetworkSystemPool.Unwatch(watch)` when you are done.
+Register a watch instead. `NetworkSystemPool.Watch<TSystem, TComponent0...>(coreManager, acquired, released)` subscribes to every system of that type and component composition on the peer that registers it, whether the system started there or arrived from the network. It returns a `NetworkSystemWatch`; pass it to `NetworkSystemPool.TryUnwatch(watch)` when you are done.
 
 ```csharp
 private NetworkSystemWatch _matchWatch;
@@ -80,7 +80,7 @@ public void Start()
 
 public void Stop()
 {
-    NetworkSystemPool.Unwatch(_matchWatch);
+    NetworkSystemPool.TryUnwatch(_matchWatch);
     _matchWatch = null;
 }
 ```

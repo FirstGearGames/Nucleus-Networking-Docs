@@ -37,7 +37,7 @@ public class ServerBootstrap : MonoBehaviour
 
 `StartServerAsync` calls `EnsureAddedAsync` itself; the explicit call is there so `Transports` is filled before the loop.
 
-`ApplyCommandLineArguments()` with no arguments reads the process's command line (`CommandLineArguments.Process`). The port flag is `-port <value>`, and any flag your transport recognizes works as `-flag value` or `-flag=value`.
+`ApplyCommandLineArguments()` with no arguments reads the process's command line (`CommandLineArguments.Current`). The port flag is `-port <value>`, and any flag your transport recognizes works as `-flag value` or `-flag=value`.
 
 ## Read logs from the player log file
 

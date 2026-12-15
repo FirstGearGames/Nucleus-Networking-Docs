@@ -26,7 +26,7 @@ A flag that was not supplied leaves its setting as the build configured it. The 
 
 | Flag | Honored by | Sets |
 |---|---|---|
-| `port` (`Transport.PortArgument`) | Every transport | `Configuration.Port`, read as a `ushort` |
+| `port` (`Transport.PortArgument`) | Every transport | `Configuration.ServerPort`, read as a `ushort` |
 | `address` (`Synapse.AddressArgument`) | `Synapse` | `RemoteHost`, the address the client dials. The server always binds every local address. A value that is not an IP address leaves `RemoteHost` unchanged and logs an error. |
 
 ```csharp
@@ -51,7 +51,7 @@ protected override void OnApplyCommandLineArguments(CommandLineArguments command
 
 ## Argument formats the parser accepts
 
-`CommandLineArguments` parses a `string[]` into flag and value pairs. `CommandLineArguments.Process` parses `Environment.GetCommandLineArgs()` once and keeps the result for the life of the process.
+`CommandLineArguments` parses a `string[]` into flag and value pairs. `CommandLineArguments.Current` parses `Environment.GetCommandLineArgs()` once and keeps the result for the life of the process.
 
 - `-flag value`, `--flag value`, `-flag=value` and `--flag=value` all work.
 - Flags are case-insensitive: `-PORT` and `-port` are the same.
@@ -69,7 +69,7 @@ CommandLineArguments args = new(["Server.exe", "-port", "7777", "--address=10.0.
 
 ```csharp
 if (commandLineArguments.TryGetUInt16("port", out ushort port))
-    Configuration.Port = port;
+    Configuration.ServerPort = port;
 ```
 
 - `TryGetValue` returns false for a flag never supplied or supplied with no value.

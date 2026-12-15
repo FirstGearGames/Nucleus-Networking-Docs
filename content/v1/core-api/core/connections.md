@@ -66,10 +66,10 @@ public enum LocalConnectionState : byte
 
 ```csharp
 public static bool IsConnectedOrDisconnected(this LocalConnectionState localConnectionState);
-public static bool IsAnyDisconnected(this LocalConnectionState localConnectionState);
+public static bool IsDisconnectingOrDisconnected(this LocalConnectionState localConnectionState);
 ```
 
-`IsConnectedOrDisconnected` is true only for `Connected` or `Disconnected`. `IsAnyDisconnected` is true for `Disconnecting` and `Disconnected`.
+`IsConnectedOrDisconnected` is true only for `Connected` or `Disconnected`. `IsDisconnectingOrDisconnected` is true for `Disconnecting` and `Disconnected`.
 
 `TransportManager` raises an event for each kind of change:
 
@@ -84,7 +84,7 @@ public readonly struct ConnectionStateChange
     public readonly NetworkRole NetworkRole;
     public readonly Connection Connection;
     public readonly bool IsRemoteStateChange;
-    public readonly bool IsLocallyRequested;
+    public readonly bool IsLocalDisconnectRequested;
     public readonly string? DisconnectReason;
 }
 ```

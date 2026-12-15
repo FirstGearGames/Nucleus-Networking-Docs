@@ -29,7 +29,7 @@ TransportManager transportManager = coreManager.TransportManager;
 
 // Nothing steps the loop until this thread does, so this bring-up cannot race it.
 Synapse synapse = (Synapse)await transportManager.AddTransportAsync<Synapse>();
-synapse.Configuration.Port = 7777;
+synapse.Configuration.ServerPort = 7777;
 
 await synapse.ConnectAsync(NetworkRole.Server);
 

@@ -46,7 +46,7 @@ NetworkSystemWatch? watch = NetworkSystemPool.Watch<NetworkSystem, ScoreComponen
 });
 ```
 
-Call `NetworkSystemPool.Unwatch(watch)` when you no longer need it.
+Call `NetworkSystemPool.TryUnwatch(watch)` when you no longer need it.
 
 ## React when the value changes
 

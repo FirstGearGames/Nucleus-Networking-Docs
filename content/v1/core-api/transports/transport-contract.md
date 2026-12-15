@@ -31,8 +31,8 @@ The engine never calls `PollForIncomingPackets()`, so poll inside `ReceivePacket
 | Virtual | Default | Override when |
 |---|---|---|
 | `DatagramOverheadBytes` | `0` | The transport adds its own header to every datagram. Return its size so packets still fit. |
-| `OnApplyCommandLineArguments(CommandLineArguments commandLineArguments)` | Applies `PortArgument` to `Configuration.Port`. | The transport has its own endpoint settings. Call base, then read your flags. |
-| `IsLocalTransport()` | Logs a warning and returns `false`. | Always. Return `false` for a transport that crosses a network, and `true` only for one that runs locally and offline. Several security checks are disabled while it returns true. |
+| `OnApplyCommandLineArguments(CommandLineArguments commandLineArguments)` | Applies `PortArgument` to `Configuration.ServerPort`. | The transport has its own endpoint settings. Call base, then read your flags. |
+| `IsOfflineTransport()` | Logs a warning and returns `false`. | Always. Return `false` for a transport that crosses a network, and `true` only for one that runs locally and offline. Several security checks are disabled while it returns true. |
 | `SetPort(ushort port)` | Logs a warning. | The transport has a port to set. |
 | `GetMaximumConnectionsCeiling()` | Returns `ServerConfiguration.UnsetMaximumConnections` (`0`): no maximum of its own. | The transport cannot hold more than a fixed number of connections. Return that number, so `SetMaximumConnections` can only lower the cap below it. |
 

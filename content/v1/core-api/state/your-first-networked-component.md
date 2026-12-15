@@ -49,7 +49,7 @@ NetworkSystemWatch watch = NetworkSystemPool.Watch<NetworkSystem, SimpleStateCom
 
 The match is on the components a system carries, not its exact type: any `NetworkSystem` or subclass carrying a `SimpleStateComponent` matches, whatever else it carries. A watch for a plain `NetworkSystem` with no component arguments matches every system.
 
-Call `NetworkSystemPool.Unwatch(watch)` when you are done. `Watch` also takes an optional released handler, called when a matched system stops. For a system that arrived over the network, that means it is about to return to its pool, so drop any reference to it before the handler returns.
+Call `NetworkSystemPool.TryUnwatch(watch)` when you are done. `Watch` also takes an optional released handler, called when a matched system stops. For a system that arrived over the network, that means it is about to return to its pool, so drop any reference to it before the handler returns.
 
 ## Read and write the value
 

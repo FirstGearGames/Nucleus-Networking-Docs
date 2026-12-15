@@ -26,7 +26,7 @@ No Unity component ships for Yak. In Unity, add it to the `CoreManager` from a s
 
 ## Peers on Yak count as local
 
-`Yak.IsLocalTransport()` returns `true`. A connection counts as a local peer when it is emulated (`Connection.IsEmulated`), or when its transport is local and that transport's own client half is connected, which is always so on Yak. A local peer skips the interest and scene-completion checks a remote peer goes through, and in Pro it is never held back by object pacing.
+`Yak.IsOfflineTransport()` returns `true`. A connection counts as a local peer when it is emulated (`Connection.IsEmulated`), or when its transport is local and that transport's own client half is connected, which is always so on Yak. A local peer skips the interest and scene-completion checks a remote peer goes through, and in Pro it is never held back by object pacing.
 
 ## Swap Yak for Synapse without restarting
 
@@ -36,7 +36,7 @@ A `CoreManager` that started offline on Yak can replace it with Synapse:
 await coreManager.TransportManager.RemoveTransportsAsync<Yak>();
 
 Synapse synapse = (Synapse)await coreManager.TransportManager.AddTransportAsync<Synapse>();
-synapse.Configuration.Port = port;
+synapse.Configuration.ServerPort = port;
 synapse.RemoteHost = IPAddress.Loopback;
 
 await synapse.ConnectAsync(NetworkRole.Server);

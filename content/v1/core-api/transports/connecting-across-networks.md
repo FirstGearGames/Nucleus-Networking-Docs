@@ -13,7 +13,7 @@ Each hop changes one thing, so when it breaks you know which layer to check.
 ## Set the address on the client and the port on both
 
 - Unity: set **Remote Host** on the `SynapseTransport` component to the server's address, and **Port** to the same value on both sides.
-- C#: set `Synapse.RemoteHost` (a host name or IP address) before connecting the client, and `Configuration.Port` to the same value on both peers.
+- C#: set `Synapse.RemoteHost` (a host name or IP address) before connecting the client, and `Configuration.ServerPort` to the same value on both peers.
 
 The server never reads Remote Host. By default it listens on every address the machine has (loopback, LAN and public) on its port. What matters is which address the client dials and whether traffic to it reaches the machine.
 

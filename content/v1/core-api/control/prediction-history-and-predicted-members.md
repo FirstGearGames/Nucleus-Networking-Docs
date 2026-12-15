@@ -70,7 +70,7 @@ public bool TryGetPreRewindValue(out T0 value)
 - `TryGetValueByTick` returns the value written on exactly that tick, and false when the member was not written on it or its history no longer holds it. Use it to read a `Predict` member's value for a past tick.
 - `TryGetValueAtOrBeforeTick` returns the last write at or before that tick, and is false only when every tick it holds is newer. The restore uses this lookup, so a predicted member need not be written every tick.
 - `TryGetPreviousValueAndTickGap` returns the value before the live one with the tick span between them, for deriving a rate of change such as a velocity from position deltas. It returns false when the live value is not strictly newer than the previous one.
-- `TryGetMismatchValues` returns this client's value and the server's at `ReplayReport.StartTick` when the latest reconcile found this member wrong, from the restore until the next tick advance.
+- `TryGetMismatchValues` returns this client's value and the server's at `ReplayReport.RewoundTick` when the latest reconcile found this member wrong, from the restore until the next tick advance.
 - `TryGetPreRewindValue` returns the value the member held before the latest reconcile restored it, the value that was on screen, until the next tick advance.
 
 ## Sending a Validate value upstream raises PredictedMemberChangeViolation

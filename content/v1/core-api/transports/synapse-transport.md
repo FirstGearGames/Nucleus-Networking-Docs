@@ -73,7 +73,7 @@ The event is raised on the network loop thread. A handler must not block, stop t
 - `HostPairing.Endpoint` (default): the halves talk over the socket like any remote pair, so a host exercises the same path a remote client does.
 - `HostPairing.Local`: the halves are paired in process and never exchange a datagram. It applies only when the client dials a loopback address with its own server already running.
 
-`IsOwnClientConnection(Connection)` reports whether a connection is the host's own client half. `IsLocalTransport()` returns `false`, even under `HostPairing.Local`.
+`IsOwnClientConnection(Connection)` reports whether a connection is the host's own client half. `IsOfflineTransport()` returns `false`, even under `HostPairing.Local`.
 
 `Synapse.DatagramOverheadBytes` is the socket layer's largest per-datagram header, which comes out of the transmission unit.
 
