@@ -8,22 +8,22 @@ It only advances the new object's own simulation for a short window. It does not
 
 ## Enable compensation once the object has started
 
-Call `NetworkSystem.EnableSpawnCompensation` once the object has started:
+Call `NetworkSystem.StartSpawnCompensation` once the object has started:
 
 ```csharp
-EnableSpawnCompensation(SpawnCompensationScope.All);
+StartSpawnCompensation(SpawnCompensationScope.All);
 ```
 
 `aggression` sets how strongly the time is front-loaded. It defaults to `SpawnCompensationCurve.DefaultAggression` (2); a value below `SpawnCompensationCurve.MinimumAggression` (1) clamps to 1, which spends the time at a constant rate. It changes how quickly the time is spent, never how much.
 
 ```csharp
-EnableSpawnCompensation(SpawnCompensationScope.All, aggression: 3f);
+StartSpawnCompensation(SpawnCompensationScope.All, aggression: 3f);
 ```
 
-Calling it again restarts the schedule rather than adding to it. `CancelSpawnCompensation` abandons the rest of a catch-up, leaving the object where the schedule had reached:
+Calling it again restarts the schedule rather than adding to it. `StopSpawnCompensation` abandons the rest of a catch-up, leaving the object where the schedule had reached:
 
 ```csharp
-CancelSpawnCompensation();
+StopSpawnCompensation();
 ```
 
 Each peer works out its own budget from its role and its measured link.
@@ -44,7 +44,7 @@ The client that predicted the spawn never compensates, whatever the scope.
 
 ## Advance motion by the catch-up time
 
-`IsSpawnCompensating` is true while a schedule still owes time. `SpawnCompensationSeconds` is the extra time this tick spends on the catch-up, or zero when nothing is compensating; read it beside the tick delta if the game simulates on its own step.
+`IsSpawnCompensating` is true while a schedule still owes time. `SpawnCompensationStepSeconds` is the extra time this tick spends on the catch-up, or zero when nothing is compensating; read it beside the tick delta if the game simulates on its own step.
 
 Or subscribe to `SpawnCompensationStepped`, raised once per tick while the schedule runs, before that tick's early fixed-update callbacks:
 
