@@ -11,7 +11,7 @@ Rent from `WriterPool`:
 - `WriterPool.Rent()`: an uninitialized writer, for when there is no `CoreManager` yet.
 - `WriterPool.Rent(CoreManager coreManager)`: the usual case.
 - `WriterPool.RentByBitCapacity(uint bitCapacity, CoreManager coreManager)` and `RentByByteCapacity(uint byteCapacity, CoreManager coreManager)`: pre-sized, to avoid an early resize. Return these with `ReturnByCapacity`, not `Return`.
-- `WriterPool.RentList()`, `RentList(int writerCount)` and `WriterPool.RentDictionary<T0>()`: pooled collections of writers, for building several payloads at once, such as one per observer.
+- `WriterPool.RentList()`, `RentWriters(int writerCount)` and `WriterPool.RentDictionary<T0>()`: pooled collections of writers, for building several payloads at once, such as one per observer.
 
 Return to `WriterPool`:
 
@@ -60,18 +60,18 @@ Other full-value writes:
 void WriteString(string value, CompressionLevel compressionLevel = CompressionLevel.Loose);
 void WriteGuid(Guid value, CompressionLevel compressionLevel = CompressionLevel.Loose);
 void WriteDateTime(DateTime dateTime, CompressionLevel compressionLevel = CompressionLevel.Loose);
-void WriteMatrix4X4(Matrix4x4 value, CompressionLevel compressionLevel = CompressionLevel.Loose, float accuracy = DefaultFloatingAccuracyAsSingle);
+void WriteMatrix4x4(Matrix4x4 value, CompressionLevel compressionLevel = CompressionLevel.Loose, float accuracy = DefaultFloatingAccuracyAsSingle);
 void WriteQuaternion(Quaternion value, CompressionLevel compressionLevel = CompressionLevel.Loose, float accuracy = DefaultQuaternionAccuracyAsSingle);
 ```
 
 Collections write their count with the values:
 
 ```csharp
-void WriteUInt8ArrayWithCountAsBytes(byte[] bytes, CompressionLevel compressionLevel = CompressionLevel.Uncompressed);
+void WriteUInt8ArrayWithCount(byte[] bytes, CompressionLevel compressionLevel = CompressionLevel.Uncompressed);
 void WriteArraySegmentWithCountAsBytes(ArraySegment<byte> value, CompressionLevel compressionLevel = CompressionLevel.Uncompressed);
 void WriteListWithCount<T0>(List<T0> value, CompressionLevel compressionLevel = CompressionLevel.Loose);
 void WriteArrayWithCount<T0>(T0[] value, CompressionLevel compressionLevel = CompressionLevel.Loose);
-void WriteDictionary<T0, T1>(Dictionary<T0, T1> value, CompressionLevel compressionLevel = CompressionLevel.Loose);
+void WriteDictionaryWithCount<T0, T1>(Dictionary<T0, T1> value, CompressionLevel compressionLevel = CompressionLevel.Loose);
 ```
 
 `WriteNullable<T0>` writes a nullable value, null included, and `Write<T0>` uses whichever writer is registered for `T0`:
@@ -113,28 +113,28 @@ void WriteBits(ulong value, uint bitCount);
 void WriteBits(ulong value, uint bitCount, uint position);
 void WriteBits(Writer otherWriter);
 uint SkipBits(uint bitCount);
-uint SetBitBufferIndex(uint value);
+uint SetBitBufferPosition(uint position);
 ```
 
 - `WriteBits(value, bitCount)` writes at the current position and advances it.
 - `WriteBits(value, bitCount, position)` writes at an absolute position without moving the current one, for filling in a length or flag once it is known.
 - `WriteBits(Writer otherWriter)` appends another writer's bits.
 - `SkipBits(bitCount)` reserves space and returns the position it started from.
-- `SetBitBufferIndex(value)` jumps to a position and returns the previous one.
+- `SetBitBufferPosition(position)` jumps to a position and returns the previous one.
 
 Capacity grows only when you ask:
 
 ```csharp
-void CreateCapacityAsBits(uint bitCount);
-void CreateCapacityAsBytes(uint byteCount);
-void CreateCapacityForArray(int writeCount);
+void EnsureCapacityAsBits(uint bitCount);
+void EnsureCapacityAsBytes(uint byteCount);
+void EnsureCapacityForArray(int writeCount);
 ```
 
 ## Get the bytes out
 
 ```csharp
 uint BitCount { get; }
-uint BitIndex { get; }
+uint BitIndexInByte { get; }
 uint BitCapacity { get; }
 uint PackedByteCount { get; }
 byte GetExcessBitCount();
@@ -143,7 +143,7 @@ PackedBytes ToPackedBytes();
 ```
 
 - `BitCount`: bits written so far.
-- `BitIndex`: that count's position within its final byte.
+- `BitIndexInByte`: that count's position within its final byte.
 - `BitCapacity`: the buffer's current size in bits.
 - `PackedByteCount`: how many bytes the written bits fill.
 - `GetExcessBitCount()`: unused bits in the final byte.

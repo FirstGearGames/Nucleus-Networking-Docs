@@ -33,7 +33,7 @@ The main bundle defaults to `0` when the attribute is absent. Every other assemb
 
 ## Serializer attributes mark hand-written serializers
 
-`[DefaultWriter]`, `[DefaultReader]`, `[DefaultDeltaWriter]` and `[DefaultDeltaReader]` derive from `SerializerAttribute`. See [Writing a Custom Serializer](./custom-serializers.md).
+`[FullWriter]`, `[FullReader]`, `[DeltaWriter]` and `[DeltaReader]` derive from `SerializerAttribute`. See [Writing a Custom Serializer](./custom-serializers.md).
 
 ## Some attributes do not exist
 

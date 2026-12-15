@@ -28,18 +28,18 @@ Resolve a type to its identity and back:
 
 - `TryGetSystemId(Type type, out ushort bundleId, out byte localId)`
 - `TryGetComponentId(Type type, out ushort bundleId, out ushort localId)`
-- `TryCreateSystem(ushort bundleId, byte localId, out NetworkSystem networkSystem)`
-- `TryCreateComponent(ushort bundleId, ushort localId, out NetworkComponent networkComponent)`
+- `TryRentSystem(ushort bundleId, byte localId, out NetworkSystem networkSystem)`
+- `TryRentComponent(ushort bundleId, ushort localId, out NetworkComponent networkComponent)`
 - `TryGetSystemType(ushort bundleId, byte localId, out Type systemType)`
 - `TryGetComponentType(ushort bundleId, ushort localId, out Type componentType)`, which, like `TryGetSystemType`, resolves the type without constructing anything.
 
 An identity can name a different type in a different build, so use the by-name forms for anything that must name a type across builds:
 
 - `TryGetSystemIdByName(string systemTypeName, out ushort bundleId, out byte localId)`
-- `TryCreateSystemByName(string systemTypeName, out NetworkSystem networkSystem)`
+- `TryRentSystemByName(string systemTypeName, out NetworkSystem networkSystem)`
 - `TryGetSystemName(Type systemType, out string systemTypeName)`
 - `TryGetComponentName(Type componentType, out string componentTypeName)`
-- `TryCreateComponentByName(string componentTypeName, out NetworkComponent networkComponent)`
+- `TryRentComponentByName(string componentTypeName, out NetworkComponent networkComponent)`
 
 `TryReturnSystem(NetworkSystem networkSystem)` returns a system to the pool its factory rented it from, found by its runtime type. Use it when you hold a system by its base type, for example one rented ahead of a spawn that never used it.
 
@@ -49,7 +49,7 @@ if (NetworkTypeRegistry.TryGetSystemId(typeof(MySystem), out ushort bundleId, ou
     // bundleId/localId are the identity of MySystem.
 }
 
-if (NetworkTypeRegistry.TryCreateSystem(bundleId, localId, out NetworkSystem system))
+if (NetworkTypeRegistry.TryRentSystem(bundleId, localId, out NetworkSystem system))
 {
     // system was rented from MySystem's pool.
 }
@@ -61,6 +61,6 @@ A composition is the set of component types named together at one spawn call sit
 
 - `RegisterDeclaredComposition(params Type[] componentTypes)`
 - `IsDeclaredComposition(List<uint> sortedComponentIds)`
-- `GetComponentCompositionId(ushort bundleId, ushort localId)` returns the value that names a component in a composition check.
+- `GetPackedComponentId(ushort bundleId, ushort localId)` returns the value that names a component in a composition check.
 
 A receiver resolving a code-only spawn can refuse a composition the build never declares, since no legitimate call site could have produced it.

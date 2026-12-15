@@ -16,31 +16,31 @@ Mark static extension methods with these attributes from `Nucleus.Serializers`:
 
 | Attribute | Method shape |
 |---|---|
-| `[DefaultWriter]` | Extends `Writer`; takes the value and a `CompressionLevel`. |
-| `[DefaultReader]` | Extends `Reader`; takes a `CompressionLevel` and returns the value. |
-| `[DefaultDeltaWriter]` | Extends `Writer`; takes a previous value, a next value, a `DeltaCheckMode` and a `CompressionLevel`, and returns `bool`. |
-| `[DefaultDeltaReader]` | Extends `Reader`; takes a previous value and a `CompressionLevel`, and returns the next value. |
+| `[FullWriter]` | Extends `Writer`; takes the value and a `CompressionLevel`. |
+| `[FullReader]` | Extends `Reader`; takes a `CompressionLevel` and returns the value. |
+| `[DeltaWriter]` | Extends `Writer`; takes a previous value, a next value, a `DeltaCheckMode` and a `CompressionLevel`, and returns `bool`. |
+| `[DeltaReader]` | Extends `Reader`; takes a previous value and a `CompressionLevel`, and returns the next value. |
 
 ```csharp
-[DefaultWriter]
+[FullWriter]
 public static void WriteMyType(this Writer writer, MyType value, CompressionLevel compressionLevel)
 {
     // write value's fields through writer
 }
 
-[DefaultReader]
+[FullReader]
 public static MyType ReadMyType(this Reader reader, CompressionLevel compressionLevel)
 {
     // read fields back through reader and construct MyType
 }
 
-[DefaultDeltaWriter]
+[DeltaWriter]
 public static bool TryWriteDeltaMyType(this Writer writer, MyType previousValue, MyType nextValue, DeltaCheckMode deltaCheckMode, CompressionLevel compressionLevel = CompressionLevel.Tight)
 {
     // return true only if something was written, at compressionLevel
 }
 
-[DefaultDeltaReader]
+[DeltaReader]
 public static MyType ReadDeltaMyType(this Reader reader, MyType previousValue, CompressionLevel compressionLevel = CompressionLevel.Tight)
 {
     // mirror exactly what the delta writer chose to write, at compressionLevel
@@ -53,10 +53,10 @@ The generator checks each method's signature and registers it for you. A delta p
 
 The attributes call these methods, which you can also call yourself, for example from a plugin or code that runs early:
 
-- `GenericFullWriter<T0>.UseWriteHandler(WriteHandler, bool isSerializerCustom)`
-- `GenericFullReader<T0>.UseReadHandler(ReadHandler, bool isSerializerCustom)`
-- `GenericDeltaWriter<T0>.UseWriteHandler(WriteHandler, bool isSerializerCustom)`
-- `GenericDeltaReader<T0>.UseReadHandler(ReadHandler, bool isSerializerCustom)`
+- `GenericFullWriter<T0>.SetWriteHandler(WriteHandler, bool isSerializerCustom)`
+- `GenericFullReader<T0>.SetReadHandler(ReadHandler, bool isSerializerCustom)`
+- `GenericDeltaWriter<T0>.SetWriteHandler(WriteHandler, bool isSerializerCustom)`
+- `GenericDeltaReader<T0>.SetReadHandler(ReadHandler, bool isSerializerCustom)`
 
 Each also has an overload taking `WriteWithAccuracyHandler` or `ReadWithAccuracyHandler`, which add a `float accuracy` parameter, for types whose encoding takes a precision hint.
 
@@ -81,10 +81,10 @@ public delegate T0 ReadWithAccuracyHandler(Reader reader, T0 previousValue, Comp
 Pass `isSerializerCustom: true`. Once registered, the handler is never replaced, neither by a generated serializer nor by a later registration of your own, so register each handler once.
 
 ```csharp
-GenericFullWriter<MyType>.UseWriteHandler(WriteMyType, isSerializerCustom: true);
-GenericFullReader<MyType>.UseReadHandler(ReadMyType, isSerializerCustom: true);
-GenericDeltaWriter<MyType>.UseWriteHandler(TryWriteDeltaMyType, isSerializerCustom: true);
-GenericDeltaReader<MyType>.UseReadHandler(ReadDeltaMyType, isSerializerCustom: true);
+GenericFullWriter<MyType>.SetWriteHandler(WriteMyType, isSerializerCustom: true);
+GenericFullReader<MyType>.SetReadHandler(ReadMyType, isSerializerCustom: true);
+GenericDeltaWriter<MyType>.SetWriteHandler(TryWriteDeltaMyType, isSerializerCustom: true);
+GenericDeltaReader<MyType>.SetReadHandler(ReadDeltaMyType, isSerializerCustom: true);
 ```
 
 ## Make the delta reader mirror the delta writer
@@ -93,7 +93,7 @@ A delta writer may write nothing when `DeltaCheckMode.Checked` finds no change. 
 
 ## Nullable types need no extra serializer
 
-A member typed `MyType?` uses your serializer for `MyType`. `Writer.WriteNullable<T0>` and `TryWriteNullable<T0>` wrap the underlying type's registered handler for any `struct`. `NullableEncapsulatedChecker<T0>.GetIsNullable()` and `GetUnderlyingType()` tell you whether `T0` is `Nullable<>` and, if so, its underlying type.
+A member typed `MyType?` uses your serializer for `MyType`. `Writer.WriteNullable<T0>` and `TryWriteDeltaNullable<T0>` wrap the underlying type's registered handler for any `struct`. `NullableEncapsulatedChecker<T0>.GetIsNullable()` and `GetUnderlyingType()` tell you whether `T0` is `Nullable<>` and, if so, its underlying type.
 
 ## Reuse the built-in helpers
 
@@ -102,7 +102,7 @@ A member typed `MyType?` uses your serializer for `MyType`. `Writer.WriteNullabl
 
 ## Some types have no delta serializer by design
 
-`Matrix4x4` (`Writer.TryWriteMatrix4X4`, `Reader.ReadDeltaMatrix4X4`), `Channel` (`Writer.TryWriteDeltaChannel`, `Reader.ReadDeltaChannel`), `NetworkSystemGroup` (`Writer.TryWriteDeltaNetworkSystemGroup`, `Reader.ReadDeltaNetworkSystemGroup`) and arrays through `Writer.TryWriteDeltaArrayAndCount<T0>` all throw. If your own type has no meaningful difference to send, throwing from its delta writer is correct.
+`Matrix4x4` (`Writer.TryWriteDeltaMatrix4x4`, `Reader.ReadDeltaMatrix4x4`), `Channel` (`Writer.TryWriteDeltaChannel`, `Reader.ReadDeltaChannel`), `NetworkSystemGroup` (`Writer.TryWriteDeltaNetworkSystemGroup`, `Reader.ReadDeltaNetworkSystemGroup`) and arrays through `Writer.TryWriteDeltaArrayWithCount<T0>` all throw. If your own type has no meaningful difference to send, throwing from its delta writer is correct.
 
 ## Test it as a round trip
 
