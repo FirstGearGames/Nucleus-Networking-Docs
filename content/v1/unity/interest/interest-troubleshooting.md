@@ -4,7 +4,7 @@ title: "An object is missing, or will not go away"
 
 > **Driving the core API directly?** See [An object is missing, or will not go away](../../core-api/interest/interest-troubleshooting.md).
 
-To see what interest resolved, add a `NetworkInterestOverlay` to the player object, switch it on, and select the object on the server or host while playing. A line goes to every other networked object, colored by whether the player is streamed it, stopped for it, or does not have it at all. See [Developer tools in the editor](../diagnostics/developer-tools-in-unity.md#seeing-what-an-objects-controller-is-sent).
+To see what interest resolved, add a `NetworkInterestVisualizer` to the player object, switch it on, and select the object on the server or host while playing. A line goes to every other networked object, colored by whether the player is streamed it, stopped for it, or does not have it at all. See [Developer tools in the editor](../diagnostics/developer-tools-in-unity.md#seeing-what-an-objects-controller-is-sent).
 
 Distance rules, the spatial grid and object pacing are Pro. The Scene rule and the base interest system ship in free. If a setting below seems not to apply, check whether the build is free.
 

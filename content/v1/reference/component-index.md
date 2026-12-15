@@ -101,4 +101,4 @@ title: "Component Index"
 | Component | Description |
 | --- | --- |
 | `NetworkCorrectionVisualizer` | Flashes a line from where a predicted position was shown to where a reconcile corrected it, on the client that predicts the object. |
-| `NetworkInterestOverlay` | While selected on a server or host, draws a line to every networked object, colored by what the object's controller holds of it. |
+| `NetworkInterestVisualizer` | While selected on a server or host, draws a line to every networked object, colored by what the object's controller holds of it. |

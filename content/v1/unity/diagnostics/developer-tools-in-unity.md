@@ -5,7 +5,7 @@ title: "Developer tools in the editor"
 | Tool | Where it lives | What it answers |
 |---|---|---|
 | `NetworkCorrectionVisualizer` | Component, added under a networked object | Where and how far did prediction correct this object? |
-| `NetworkInterestOverlay` | Component, added under a networked object | What is this object's controller being sent? |
+| `NetworkInterestVisualizer` | Component, added under a networked object | What is this object's controller being sent? |
 | Session tab | **Tools > Nucleus**, then the **Session** tab | What is this session sending and receiving, and how healthy are its connections right now? |
 | Bandwidth tab (Pro) | **Tools > Nucleus**, then the **Bandwidth** tab | Which components, members, objects, messages and calls sent or received the bytes of a tick? |
 | Validate Network Prefabs | **Tools > Nucleus**, then the **Build** tab | Will my networked prefabs spawn correctly? |
@@ -39,7 +39,7 @@ Only a `Vector3` position member is drawn, such as a `NetworkTransform`'s. A pos
 
 ## Seeing what an object's controller is sent
 
-1. Add `NetworkInterestOverlay` to a networked object, on its `NetworkSystemObject` or a child of it.
+1. Add `NetworkInterestVisualizer` to a networked object, on its `NetworkSystemObject` or a child of it.
 2. Switch on **Overlay Enabled**. It is off by default.
 3. Enter play mode as the server or host and select the object.
 

@@ -50,4 +50,4 @@ Turn the field off only when you hold the body some other way. Add a `ReplayHeld
 
 Call `NotifySceneChanged()` after you move the body's GameObject to another scene, or the body keeps simulating in the scene it left. Spawn moves call it for you.
 
-`PreSimulate(float stepDelta)` and `PostSimulate(uint tick)` run the body's work before and after each world step. The `PhysicsSimulationDriver` calls them; you will not normally call them yourself.
+`PreStep(float stepDelta)` and `PostStep(uint tick)` run the body's work before and after each world step. The `PhysicsSimulationDriver` calls them; you will not normally call them yourself.

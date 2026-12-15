@@ -86,4 +86,4 @@ A `NetworkSceneReference` field is drawn as a scene-asset picker, with the scene
 - Every `NucleusBehaviour` shows its linked system, started state, id, state and control while playing.
 - A `UnitySceneLoader` warns when no scene manifest is assigned, and a `UnityAssetBundleLoader` warns when no bundle manifest is assigned.
 - A `NetworkCorrectionVisualizer` shows its flash count and the size of the last correction while playing.
-- A `NetworkInterestOverlay` shows its options only while it is switched on, with a key to its colors.
+- A `NetworkInterestVisualizer` shows its options only while it is switched on, with a key to its colors.
