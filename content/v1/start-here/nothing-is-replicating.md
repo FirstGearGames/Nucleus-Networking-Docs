@@ -6,7 +6,7 @@ If the second editor connects but does not show your objects, check these in ord
 
 ## 1. The session must be running in both editors
 
-During Play, open **Tools > Nucleus** and select the **Traffic** tab. If it shows **Start** buttons instead of **Stop** buttons, the session never started. Set **Start On Play** to **Auto** in the Setup tab, or start the session from your own code with `StartHostAsync`, `StartServerAsync` or `StartClientAsync` on `UnityTransportManager`.
+During Play, open **Tools > Nucleus** and select the **Session** tab. If it shows **Start** buttons instead of **Stop** buttons, the session never started. Set **Start On Play** to **Auto** in the Setup tab, or start the session from your own code with `StartHostAsync`, `StartServerAsync` or `StartClientAsync` on `UnityTransportManager`.
 
 ## 2. The code generator must be running
 

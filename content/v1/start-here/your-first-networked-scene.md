@@ -21,6 +21,6 @@ Leave **Tick Rate** at 30. It is how many times per second Nucleus sends updates
 
 ## Press Play to check it
 
-Press Play and select the **Traffic** tab of the Nucleus window. It shows **Stop Server** and **Stop Client** buttons, which means both halves of the host are running.
+Press Play and select the **Session** tab of the Nucleus window. It shows **Stop Server** and **Stop Client** buttons, which means both halves of the host are running.
 
 The session uses port 7777 on this computer. To play across computers, see [Synapse Transport component](../unity/transports/synapse-transport-component.md).

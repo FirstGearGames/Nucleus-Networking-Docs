@@ -6,11 +6,11 @@ title: "Developer tools in the editor"
 |---|---|---|
 | `NetworkCorrectionVisualizer` | Component, added under a networked object | Where and how far did prediction correct this object? |
 | `NetworkInterestOverlay` | Component, added under a networked object | What is this object's controller being sent? |
-| Traffic tab | **Tools > Nucleus**, then the **Traffic** tab | What is this session sending and receiving, and how healthy are its connections right now? |
+| Session tab | **Tools > Nucleus**, then the **Session** tab | What is this session sending and receiving, and how healthy are its connections right now? |
 | Bandwidth tab (Pro) | **Tools > Nucleus**, then the **Bandwidth** tab | Which components, members, objects, messages and calls sent or received the bytes of a tick? |
 | Validate Network Prefabs | **Tools > Nucleus**, then the **Build** tab | Will my networked prefabs spawn correctly? |
 
-None of them change the session, apart from the Traffic tab's control buttons and simulated conditions. Remove or switch off the two components before you ship.
+None of them change the session, apart from the Session tab's control buttons and simulated conditions. Remove or switch off the two components before you ship.
 
 ## See where prediction corrected an object
 
@@ -57,9 +57,9 @@ It draws nothing on a client, and nothing for an object no client controls.
 
 To make the same check from code on the server, call `NetworkSystem.GetInterestMembership(connection)`, which returns the `InterestMembership` the system resolves toward that connection. To react when it changes, subscribe to the system's `InterestChanged` event instead of polling. [Interest troubleshooting](../interest/interest-troubleshooting.md) covers what to do next.
 
-## The Traffic tab
+## The Session tab
 
-Open **Tools > Nucleus** and select the **Traffic** tab. Outside play mode it offers an **Enter Play Mode** button and the simulated network conditions. While a session runs, the window's banner shows this peer's role (Host, Server, Client or Stopped), and the tab shows these sections, refreshed twice a second:
+Open **Tools > Nucleus** and select the **Session** tab. Outside play mode it offers an **Enter Play Mode** button and the simulated network conditions. While a session runs, the window's banner shows this peer's role (Host, Server, Client or Stopped), and the tab shows these sections, refreshed twice a second:
 
 - **Controls**: **Start Server** or **Stop Server**, **Start Client** or **Stop Client**, and **Start Host** while neither side runs.
 - **Session**: average frame time, the tick rate in ticks per second and milliseconds per tick, reconciles, and tick drift (how far the measured tick rate strays from the configured one). Frame time turns amber when a frame lasts longer than a tick, and tick drift turns amber past five percent of the tick rate. A server under its rate is falling behind; a client away from it is having its clock adjusted to keep its input arriving on time.
