@@ -112,7 +112,7 @@ public enum UnavailableSceneAction : byte
 Return one from `ResolveUnavailableSceneAction` when a saved scene cannot be opened in this build:
 
 - `Skip` (default): drop that scene instance and every object saved in it, then load the rest. The safer answer when scenes are independent.
-- `Fail`: abandon the load, and `TryLoadAsync` returns `false`. The old world does not come back: a load despawns every object and closes every scene before reading saved scenes. No saved object is built until every saved scene has been answered for, so the result is an empty world, not a half-built one. Saved scenes that reopened before the failure stay open and empty.
+- `Fail`: abandon the load, and `TryLoadAsync` returns `false`. The old world does not come back: a load despawns every object and closes every scene before reading saved scenes. Objects are built only after every saved scene has been answered for, so none is built. Saved scenes that reopened before the failure stay open and empty.
 
 ## Start from JsonWorldStore
 

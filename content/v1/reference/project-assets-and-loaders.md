@@ -54,7 +54,7 @@ A reused instance does not run `Awake` again. Put per-life setup in the marker's
 
 ### NetworkSceneManifest
 
-A `ScriptableObject` (**Create > Nucleus > Network Scene Manifest**) mapping the scene ids the server names to the scene assets a peer loads, and the content bundle each scene ships in. A project has one, loaded from `Resources/NetworkSceneManifest` by `NetworkSceneManifest.Load()`, so nothing needs assigning in an inspector.
+A `ScriptableObject` (**Create > Nucleus > Network Scene Manifest**) mapping the scene ids the server names to the scene assets a peer loads, and the content bundle each scene needs. A project has one, loaded from `Resources/NetworkSceneManifest` by `NetworkSceneManifest.Load()`, so nothing needs assigning in an inspector.
 
 `_sceneEntries`, exposed as `Entries`, holds one `SceneEntry` per scene:
 
@@ -63,7 +63,7 @@ A `ScriptableObject` (**Create > Nucleus > Network Scene Manifest**) mapping the
 | `SceneId` | The identifier the server names this scene by. |
 | `SceneGuid` | The scene asset's GUID, which the identifier is keyed to. |
 | `ScenePath` | The scene asset's path, handed to Unity's loader. |
-| `RequiredBundleId` | The content bundle the scene ships in; the base build's identifier means it ships in the player. |
+| `RequiredBundleId` | The content bundle this peer must hold before the scene loads; the base build's identifier means it needs none. The manifest build always records the base build and rewrites it on every rebuild. |
 | `DeliveryMode` | How the peer gets the scene (`SceneDeliveryMode`), set by the build step. |
 
 ### NetworkSceneReference

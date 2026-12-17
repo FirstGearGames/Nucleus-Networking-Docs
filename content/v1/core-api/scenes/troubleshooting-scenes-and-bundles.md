@@ -46,7 +46,7 @@ Check `Connection.IsBundleLoaded` for that client, and whether automatic request
 
 The save is not corrupt. One of two lookups failed, and each failure is logged and skipped rather than aborting the load. Check the log for the scene id or system type it names:
 
-- **A saved scene id the manifest no longer resolves.** `IWorldStore.ResolveUnavailableSceneAction` decides: drop that scene's objects and continue, or abandon the whole load (logged as "the world is empty rather than half built").
+- **A saved scene id the manifest no longer resolves.** `IWorldStore.ResolveUnavailableSceneAction` decides: drop that scene's objects and continue, or abandon the whole load (logged as "no saved object is built"). Scene instances the load opened before the failure stay open.
 - **A saved object that no longer resolves.** A scene object whose `WorldSystemHeader.PlatformId` is not found in the restored scene is dropped and logged as not found. A constructed object whose `WorldSystemHeader.SystemTypeName` is no longer registered (`NetworkTypeRegistry.TryRentSystemByTypeName` fails) is dropped the same way.
 
 ## A duplicated prefab or scene object keeps the original's id

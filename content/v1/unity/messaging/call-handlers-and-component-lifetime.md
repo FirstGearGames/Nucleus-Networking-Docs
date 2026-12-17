@@ -69,9 +69,9 @@ private void OnDestroy()
 }
 ```
 
-`TryGetFirstSystem` returns the object's primary system, the one to scope object-wide work against.
+`TryGetFirstSystem` returns the first system linked on this peer. Link order is arrival order on a receiver and can differ between peers, so code that needs the same member on every peer should match `NetworkSystem.GroupSystemKey`.
 
-Unsubscribe from the marker events in `OnDestroy`, as above. This matters most for a component on a different GameObject that can outlive the marker.
+Unsubscribe from the `NetworkSystemObject` events in `OnDestroy`, as above. This matters most for a component on a different GameObject that can outlive the `NetworkSystemObject`.
 
 ## Reach the manager from a plain MonoBehaviour
 

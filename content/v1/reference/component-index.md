@@ -34,7 +34,7 @@ title: "Component Index"
 | --- | --- |
 | `NetworkSceneLoader` | Base behaviour for loading networked scenes; registers itself as the peer's scene loader. |
 | `UnitySceneLoader` | Loads networked scenes additively through Unity's own scene loading. |
-| `NetworkSceneManifest` (asset) | Maps scene identifiers to the scenes this peer loads and the content bundle each ships in. |
+| `NetworkSceneManifest` (asset) | Maps scene identifiers to the scenes this peer loads and the content bundle each needs. |
 
 ## Physics
 

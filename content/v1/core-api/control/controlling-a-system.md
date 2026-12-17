@@ -27,7 +27,7 @@ Combine flags to test either case at once, as `AnyController` does.
 ## Read who the controller is
 
 - `ControllerConnection` is the controlling client's `Connection`, or `null` when the server controls the system. On a client it can briefly be `null` while `ControllerConnectionId` names someone, because a controller change can arrive before the client is told about that peer. It fills in once the peer is reported.
-- `ControllerConnectionId` is the controlling client's connection Id, or `NetworkSystem.UnsetId` when the server controls it. This is the identity that replicates to clients.
+- `ControllerConnectionId` is the controlling client's connection Id, or `Connection.UnsetId` when the server controls it. This is the identity that replicates to clients.
 
 ## Compare controllers by Id, never by reference
 

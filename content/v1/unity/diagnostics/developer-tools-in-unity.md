@@ -27,7 +27,7 @@ For every correction larger than **Threshold**, it flashes a cross where the mem
 | **Marker Size** | `0.15` | The half-size of the cross drawn at each end, in metres. |
 | **Log Enabled** | off | Also log each flashed correction, naming the member, its size and the tick. |
 
-In play mode the inspector shows **Flashes**, the number of corrections drawn or logged so far, and **Last Correction (m)**, the size of the most recent position correction. Scripts and tests can read them as `FlashCount` and `LastCorrectionDistance`.
+In play mode the inspector shows **Flashes**, the number of corrections flashed so far (every correction past the threshold that the cooldown let through, drawn or not), and **Last Correction (m)**, the size of the most recent position correction. Scripts and tests can read them as `FlashCount` and `LastCorrectionDistance`.
 
 Only a `Vector3` position member is drawn, such as a `NetworkTransform`'s. A position replicated in a parent's local space is drawn where it would sit unparented. Corrections to other member types still count toward **Flashes** and are logged with **Log Enabled**, but nothing is drawn.
 
@@ -97,6 +97,6 @@ The validator runs only when you click **Validate**, never on save or on enterin
 
 **Structure problems** are hierarchies a spawn would mishandle:
 
-- A `NetworkSystemObject` on a child of the prefab. Only the root's marker is spawned, so remove the child's marker.
-- A `NucleusBehaviour` or `NetworkTransform` with no `NetworkSystemObject` at or above it. It never replicates. Add a marker to the prefab's root.
+- A `NetworkSystemObject` on a child of the prefab. Only the root's `NetworkSystemObject` is spawned, so remove the child's.
+- A `NucleusBehaviour` or `NetworkTransform` with no `NetworkSystemObject` at or above it. It never replicates. Add a `NetworkSystemObject` to the prefab's root.
 - A `NetworkHitboxRoot` that would record nothing. The validator reports the errors its inspector shows; warnings and notes stay in the inspector.
