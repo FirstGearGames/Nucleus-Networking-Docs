@@ -6,7 +6,7 @@ title: "Starting and stopping a session in Unity"
 
 ## Start on Play with no code
 
-Set **Automatic Start Mode** on `UnityTransportManager`, shown as **Start On Play** in the **Setup** tab of the Nucleus window (**Tools > Nucleus**). It is a `NetworkStartMode`:
+Set **Automatic Start Mode** on `UnityTransportManager`, or in the **Setup** tab of the Nucleus window (**Tools > Nucleus**). It is a `NetworkStartMode`:
 
 - `None` (the default): nothing starts until a script starts it.
 - `Server`: starts every transport as a server.

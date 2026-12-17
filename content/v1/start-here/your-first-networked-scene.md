@@ -15,7 +15,7 @@ Every scene that uses Nucleus needs one `UnityCoreManager`. The Nucleus window a
 
 ## Choose how the session starts
 
-In the **Session** section of the Setup tab, set **Start On Play** to **Auto**. The first editor to press Play becomes the host, which runs a server and a client together so you can play too. A second editor finds the host already running and joins it as a client.
+In the **Session** section of the Setup tab, set **Automatic Start Mode** to **Auto**. The first editor to press Play becomes the host, which runs a server and a client together so you can play too. A second editor finds the host already running and joins it as a client.
 
 Leave **Tick Rate** at 30. It is how many times per second Nucleus sends updates, and 30 suits most games.
 
