@@ -50,7 +50,7 @@ It clears the registry and sets `Instance` to `null`, so the new run cannot inhe
 ## Remove one transport without tearing the session down
 
 ```csharp
-await coreManager.TransportManager.TryRemoveTransport(transport);
+await coreManager.TransportManager.TryRemoveTransportAsync(transport);
 ```
 
-`TryRemoveTransport` removes the transport from the manager, awaits `Transport.DeinitializeAsync()` on it, and rescans the local server and client connections, while the rest of the session keeps running. It returns `false` if the transport was not in the list.
+`TryRemoveTransportAsync` removes the transport from the manager, awaits `Transport.DeinitializeAsync()` on it, and rescans the local server and client connections, while the rest of the session keeps running. It returns `false` if the transport was not in the list.

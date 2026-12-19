@@ -4,7 +4,7 @@ title: "Handling violations in Unity"
 
 > **Driving the core API directly?** See [Violations](../../core-api/diagnostics/violations.md)
 
-There is no violation component and nothing to set in an inspector. Register handlers in C# on the `ViolationManager`, reached through `NucleusUnity.CoreManager.ViolationManager`, with `RegisterViolationHandler<T0>`, `RegisterViolationDetectedHandler<T0>` or `RegisterViolationObserver`.
+There is no violation component and nothing to set in an inspector. Register handlers in C# on the `ViolationManager`, reached through `NucleusUnity.CoreManager.ViolationManager`, with `SetViolationHandler<T0>`, `RegisterViolationDetectedHandler<T0>` or `RegisterViolationObserver`.
 
 ## Registering at the right time
 
@@ -12,16 +12,16 @@ Register from `Start`, or from `OnManagersInstantiated` on a `UnityManager`, not
 
 ```csharp
 private CoreManager _coreManager;
-private ViolationManager.ViolationDetectedHandler<UnauthorizedMemberChangeViolation> _handler;
+private ViolationManager.ViolationDetectedHandler<UnauthorizedMemberWriteViolation> _handler;
 
 private void Start()
 {
     _coreManager = NucleusUnity.CoreManager;
     _handler = OnUnauthorizedMemberChange;
-    _coreManager.ViolationManager.UnauthorizedMemberChangeViolationDetected += _handler;
+    _coreManager.ViolationManager.UnauthorizedMemberWriteViolationDetected += _handler;
 }
 
-private void OnUnauthorizedMemberChange(in ViolationContext<UnauthorizedMemberChangeViolation> violationContext)
+private void OnUnauthorizedMemberChange(in ViolationContext<UnauthorizedMemberWriteViolation> violationContext)
 {
     // inspect violationContext.Connection, violationContext.Violation, violationContext.Action
 }
@@ -35,7 +35,7 @@ Unregister every handler, observer and subscriber in `OnDestroy`:
 private void OnDestroy()
 {
     if (_coreManager is not null)
-        _coreManager.ViolationManager.UnauthorizedMemberChangeViolationDetected -= _handler;
+        _coreManager.ViolationManager.UnauthorizedMemberWriteViolationDetected -= _handler;
 }
 ```
 
@@ -61,7 +61,7 @@ A `Kick` logs a similar line before disconnecting, and a `Kick` on a non-server 
 
 ## Find the GameObject behind a violation
 
-Many violation payloads carry a `SystemId` (for example `UnauthorizedMemberChangeViolation.SystemId`) rather than a GameObject. Resolve the system, then its `NetworkSystemObject`:
+Many violation payloads carry a `SystemId` (for example `UnauthorizedMemberWriteViolation.SystemId`) rather than a GameObject. Resolve the system, then its `NetworkSystemObject`:
 
 ```csharp
 if (_coreManager.SystemManager.TryGetSystemReference(violationContext.Violation.SystemId, out NetworkSystem networkSystem)

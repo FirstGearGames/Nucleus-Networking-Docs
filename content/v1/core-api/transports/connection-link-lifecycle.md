@@ -86,7 +86,7 @@ These `Transport` calls return a result instead of throwing:
 
 ```csharp
 public abstract Task<ConnectionStateChangeResult> ConnectAsync(NetworkRole networkRole);
-public abstract Task<ConnectionStateChangeResult> DisconnectLocalConnectionAsync(NetworkRole networkRole);
+public abstract Task<ConnectionStateChangeResult> DisconnectAsync(NetworkRole networkRole);
 public abstract Task<ConnectionStateChangeResult> DisconnectRemoteClientAsync(Connection connection);
 ```
 

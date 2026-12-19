@@ -37,7 +37,7 @@ It does not check that the returning peer is the same player. Prove that first, 
 
 ## Three events report a record's lifetime
 
-- `ControllerRetained`: a record opened for a departing connection. Raised only when at least one object was retained.
+- `ControllerRetentionOpened`: a record opened for a departing connection. Raised only when at least one object was retained.
 - `ControllerRetentionStopped`: a record stopped being redeemable. Carries the token and a `ControllerRetentionStopReason`.
 - `ControllerRetentionAdopted`: a record standing after this peer adopted a dead host's world. It only means anything under host migration, which [`NewfarmHostMigration`](../transports/newfarm-host-migration.md) provides and the Steam transport add-on ships for Unity.
 
@@ -54,7 +54,7 @@ Every reason but `Reclaimed` leaves the objects uncontrolled and unrelated to on
 
 ## Limit records by time and by count
 
-- `SystemManager.ControllerRetentionSeconds` (default `DefaultControllerRetentionSeconds`, 120) is how long a record stays redeemable. `SystemManager.UnlimitedControllerRetentionSeconds` (0) disables expiry, leaving the record count as the only limit.
+- `SystemManager.ControllerRetentionSeconds` (default `DefaultControllerRetentionSeconds`, 120) is how long a record stays redeemable. `SystemManager.UnsetControllerRetentionSeconds` (0) disables expiry, leaving the record count as the only limit.
 - `SystemManager.MaximumControllerRetentionRecords` (default `DefaultMaximumControllerRetentionRecords`, 64) is how many records may stand at once. Past that, the oldest is evicted, so the most recent departure stays redeemable.
 
 ## Retention does not migrate a host

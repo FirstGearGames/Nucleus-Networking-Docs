@@ -53,12 +53,12 @@ Being the server and controlling a system are separate questions. Use `IsServerS
 ## Stop a role
 
 ```csharp
-await transport.DisconnectLocalConnectionAsync(NetworkRole.Client);
+await transport.DisconnectAsync(NetworkRole.Client);
 
 await transport.DeinitializeAsync();
 ```
 
-`DisconnectLocalConnectionAsync(NetworkRole)` disconnects the local connection for that role and closes its open sockets; the transport stays ready to `ConnectAsync` again. `DeinitializeAsync` disconnects every local connection and releases what `InitializeAsync` set up, so the transport cannot connect again until it is initialized again, which only adding it to a `TransportManager` does. It does not remove the transport from the `TransportManager`: remove it with `TryRemoveTransport`, which deinitializes it for you, and add it again to reuse it. To stop a role you will start again, use `DisconnectLocalConnectionAsync`.
+`DisconnectAsync(NetworkRole)` disconnects the local connection for that role and closes its open sockets; the transport stays ready to `ConnectAsync` again. `DeinitializeAsync` disconnects every local connection and releases what `InitializeAsync` set up, so the transport cannot connect again until it is initialized again, which only adding it to a `TransportManager` does. It does not remove the transport from the `TransportManager`: remove it with `TryRemoveTransportAsync`, which deinitializes it for you, and add it again to reuse it. To stop a role you will start again, use `DisconnectAsync`.
 
 ## Check the ConnectionStateChangeResult
 
@@ -73,4 +73,4 @@ public enum ConnectionStateChangeResult : byte
 }
 ```
 
-`ConnectAsync` and `DisconnectLocalConnectionAsync` return it. `DeinitializeAsync` does not. Code that did not make the call can react to a role starting or stopping through `TransportManager.ConnectionLocalStateChanged`; see [Connections](./connections.md#read-and-react-to-connection-state).
+`ConnectAsync` and `DisconnectAsync` return it. `DeinitializeAsync` does not. Code that did not make the call can react to a role starting or stopping through `TransportManager.ConnectionLocalStateChanged`; see [Connections](./connections.md#read-and-react-to-connection-state).

@@ -85,7 +85,7 @@ A despawn request is judged the same way:
 public delegate PredictedDespawnDecision PredictedDespawnValidatorHandler(in PredictedDespawnRequestContext predictedDespawnRequestContext);
 ```
 
-`PredictedDespawnRequestContext` carries `Connection` and `System`, the server's own live object. Return `PredictedDespawnDecision.Permit()` or `Reject()`.
+`PredictedDespawnRequestContext` carries `Connection` and `NetworkSystem`, the server's own live object. Return `PredictedDespawnDecision.Permit()` or `Reject()`.
 
 ### Inspect opening values before deciding
 
@@ -97,16 +97,14 @@ A client spends identifiers the server leased to it ahead of time. These are on 
 
 | Member | Meaning |
 |---|---|
-| `PredictedSpawnLeaseSize` | How many objects a client can predict in a burst before waiting on the server. Default 8. |
-| `PredictedSpawnSystemIdsPerSpawn` | How many `NetworkSystem` identifiers each leased spawn carries, so the most systems one predicted object can have. Default 8. An object needing more is refused as `PredictedSpawnRefusal.LeaseExhausted`. |
-| `PredictedSpawnSystemLeaseSize` | Read-only: `PredictedSpawnLeaseSize * PredictedSpawnSystemIdsPerSpawn`. |
-| `PredictedSpawnsPerSecond` | The sustained rate a client earns replacement spawns, or zero for no limit beyond the top-up cadence. Default 30. |
+| `PredictedSystemsPerSecond` | The most `NetworkSystem` identifiers the server leases each client in a second, which bounds how many systems a client can predict the spawning of. Default 100. Zero leases nothing. |
 | `LeasedGroupIdCount` | On a client, how many more objects it can predict now. Zero on the server. |
 | `LeasedSystemIdCount` | On a client, how many more `NetworkSystem` identifiers it holds. Zero on the server. |
 
-- The lease size counts objects: a grouped prefab of five systems draws one, like a single system. Raise it for a weapon that fires in bursts. Raise `PredictedSpawnSystemIdsPerSpawn` for a prefab built from more systems.
-- Spent spawns are replaced at most every 0.3 seconds, or once per round trip on a slower link. That alone allows about 26 spawns a second at the default lease of 8. `PredictedSpawnsPerSecond` holds a larger lease to a sustained rate; at the default of 30 it starts limiting once the lease is above about 9, so raising the lease raises the burst, not the rate. Lower it for objects that are expensive to build.
-- An empty lease refuses locally with `PredictedSpawnRefusal.LeaseExhausted`, without contacting the server.
+- A client holds one lease: what `PredictedSystemsPerSecond` earns in 0.3 seconds, 30 identifiers at the default. A top-up replaces only what was spent, and goes out 0.3 seconds after the first spend it replaces, so everything spent in those 0.3 seconds rides one top-up.
+- A top-up also waits for the client to acknowledge the last one, so on a round trip longer than 0.3 seconds a client is refilled once per round trip instead.
+- Each object draws one group identifier, however many systems it is built from, and group identifiers are leased to the same figure. A client spawning single-system objects is held to that many objects a second; each system of a larger prefab spends one more identifier. Lower the figure for objects that are expensive to build.
+- With `PredictedSystemsPerSecond` at zero, every predicted spawn is refused locally with `PredictedSpawnRefusal.LeaseUnavailable`. A client that outruns its lease is refused with `PredictedSpawnRefusal.LeaseExhausted`. Neither contacts the server.
 
 ## Handle the outcome on the client
 

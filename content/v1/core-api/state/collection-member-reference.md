@@ -4,14 +4,14 @@ title: "Collection member reference"
 
 ## Every collection member has these
 
-All five derive from `NetworkCollectionMemberBase<TChange>` and share:
+All five derive from `NetworkCollectionMemberBase<T0>` and share:
 
 - `Values`: the live contents. `IReadOnlyList<T0>` for a list, `ReadOnlySpan<T0>` for an array, `IReadOnlyDictionary<T0, T1>` for a dictionary, `IReadOnlyCollection<T0>` for a hash set or queue.
 - `PreviousValues`: the contents from the most recent tick, before the current one, on which the collection changed.
 - `Count`: the number of items held.
-- `Changes`: an `IReadOnlyList<TChange>` of this tick's operations.
+- `Changes`: an `IReadOnlyList<T0>` of this tick's operations.
 - A constructor taking `int ringDepth = 2`, the number of snapshots kept. A collection is sent to whoever its class is sent to: see [Choosing who a component is sent to](./component-audience.md).
-- Protected virtual `GetRingDepth()`, which returns the constructed ring depth, and `GetCurrentTick()`, which returns the network loop's tick, or an unset value when none is running. Override either only to change where a subclass gets those values.
+- Protected virtual `GetRingDepth()`, which returns the constructed ring depth, and `GetSerializationTick()`, which returns the network loop's tick, or an unset value when none is running. Override either only to change where a subclass gets those values.
 
 ## NetworkListMember\<T0> is an ordered list
 

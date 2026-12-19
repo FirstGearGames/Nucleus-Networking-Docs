@@ -7,7 +7,7 @@ An `IInterestCondition` decides one aspect of what a `Connection` receives for a
 ```csharp
 public interface IInterestCondition
 {
-    InterestEffect Capabilities { get; }
+    InterestEffect Effects { get; }
 
     InterestResult Evaluate(NetworkSystem networkSystem, Connection connection);
 }
@@ -15,7 +15,7 @@ public interface IInterestCondition
 
 ## Declare every effect the condition can return
 
-`Capabilities` states every effect the condition can ever return an opinion on. An effect left out is never asked, so an opinion on an undeclared effect is silently ignored. Declare only the effects the condition speaks to, since each declared effect costs an evaluation per pair. `InterestEffect.None` is rejected at registration.
+`Effects` states every effect the condition can ever return an opinion on. An effect left out is never asked, so an opinion on an undeclared effect is silently ignored. Declare only the effects the condition speaks to, since each declared effect costs an evaluation per pair. `InterestEffect.None` is rejected at registration.
 
 `InterestEffect` is a `[Flags]` enum:
 
@@ -73,7 +73,7 @@ A condition that always approves spawn, the shape a non-distance rule (scene mem
 ```csharp
 private sealed class AlwaysMetInterestCondition : IInterestCondition
 {
-    public InterestEffect Capabilities => InterestEffect.Spawn;
+    public InterestEffect Effects => InterestEffect.Spawn;
 
     public InterestResult Evaluate(NetworkSystem networkSystem, Connection connection) => InterestResult.Spawn(isMet: true);
 }
@@ -84,13 +84,13 @@ A condition driven by a caller-supplied policy:
 ```csharp
 private sealed class PolicyInterestCondition : IInterestCondition
 {
-    public InterestEffect Capabilities { get; }
+    public InterestEffect Effects { get; }
     private readonly Func<NetworkSystem, Connection, InterestResult> _evaluator;
 
-    public PolicyInterestCondition(Func<NetworkSystem, Connection, InterestResult> evaluator, InterestEffect capabilities = InterestEffect.Spawn | InterestEffect.Start)
+    public PolicyInterestCondition(Func<NetworkSystem, Connection, InterestResult> evaluator, InterestEffect effects = InterestEffect.Spawn | InterestEffect.Start)
     {
         _evaluator = evaluator;
-        Capabilities = capabilities;
+        Effects = effects;
     }
 
     public InterestResult Evaluate(NetworkSystem networkSystem, Connection connection) => _evaluator(networkSystem, connection);

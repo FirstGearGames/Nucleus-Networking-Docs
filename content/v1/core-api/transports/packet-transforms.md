@@ -27,7 +27,7 @@ Read `source`, write the result into `destination`, and set `writtenLength`. `de
 - Return `true` when the rewrite succeeded.
 - Return `false` to discard the packet, for example when an inbound integrity check fails. A discarded inbound packet raises `PacketTransformRejectedViolation`, carrying the `Channel` and its length before the transform ran.
 
-`ReservedBytes` is the most the transform may add to an outbound packet. It comes out of the transport's `MaximumTransmissionUnit`; `TransportManager.GetMaximumTransmissionUnit` reports the reduced figure.
+`ReservedBytes` is the most the transform may add to an outbound packet. It comes out of the transport's `MaximumTransmissionUnit`; `TransportManager.ResolveMaximumTransmissionUnit` reports the reduced figure.
 
 ## Install it on both peers before connecting
 

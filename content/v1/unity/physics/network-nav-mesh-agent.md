@@ -45,11 +45,11 @@ The path is found on the controlling peer only, so other peers never learn the d
 
 ```csharp
 public Vector3 NextPoint { get; }
-public Vector3 PreviousPoint { get; }
+public Vector3 LegOrigin { get; }
 public float FollowerSpeed { get; }
 public bool IsPaused { get; }
 ```
 
-- `NextPoint` and `PreviousPoint` are the current leg's endpoints in world space.
+- `NextPoint` and `LegOrigin` are the current leg's endpoints in world space.
 - `FollowerSpeed` is the speed a follower is walking at right now. It ramps toward the replicated speed and drops through a turn. It reads zero on the controller, which walks its real agent.
 - `IsPaused` is true while `SetPaused(true)` holds the agent. It reads false on a follower.

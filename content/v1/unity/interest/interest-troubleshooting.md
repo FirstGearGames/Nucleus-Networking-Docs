@@ -16,9 +16,9 @@ Fix: add the Scene rule to **World Rules** on the Unity Interest Manager, unless
 
 ## Nothing is ever culled, however large the stop distance is
 
-A distance rule that cannot measure a pair never restricts it. Unity's distance rules read the linked GameObject's transform through `TryReadSourcePosition`. A pair cannot be measured when the client controls nothing yet, or when `TryReadSourcePosition` returns `false` for the object or for every object the client controls.
+A distance rule that cannot measure a pair never restricts it. Unity's distance rules read the linked GameObject's transform through `TryReadPosition`. A pair cannot be measured when the client controls nothing yet, or when `TryReadPosition` returns `false` for the object or for every object the client controls.
 
-Fix: make sure each player controls the object it plays through. In a condition of your own, make sure `TryReadSourcePosition` answers for both the evaluated object and the controlled ones.
+Fix: make sure each player controls the object it plays through. In a condition of your own, make sure `TryReadPosition` answers for both the evaluated object and the controlled ones.
 
 ## An object disappears at range when it should only freeze, or the reverse
 

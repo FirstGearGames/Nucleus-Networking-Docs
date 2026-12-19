@@ -22,7 +22,7 @@ Use bundle zero for the main game, then one, two, three for its content assembli
 `NetworkTypeRegistry` maps each type to its identity and back to a factory. Each assembly's types are registered automatically when it loads, through:
 
 - `RegisterSystem<TSystem>(ushort bundleId, byte localId)`
-- `RegisterComponent<TComponent>(ushort bundleId, ushort localId)`
+- `RegisterComponent<T0>(ushort bundleId, ushort localId)`
 
 Resolve a type to its identity and back:
 

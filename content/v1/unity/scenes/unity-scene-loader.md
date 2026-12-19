@@ -31,7 +31,7 @@ To change one part of `UnitySceneLoader`, subclass it and override one of these 
 - `TryLoadSceneCoreAsync(uint sceneHandle, ushort sceneId)`: the additive load, or `TryLoadAddressableSceneCoreAsync` when the entry is Addressable.
 - `TryLoadAddressableSceneCoreAsync(uint sceneHandle, ushort sceneId, NetworkSceneManifest.SceneEntry sceneEntry, Task<bool> bindingTask)`: the Addressables load, through `Addressables.LoadSceneAsync`. It is compiled only under `NUCLEUS_ADDRESSABLES`.
 - `TryUnloadSceneCoreAsync(uint sceneHandle)`: the unload.
-- `ResolveManifest()`: returns the assigned manifest, or `NetworkSceneManifest.LoadProjectManifest()` when none is assigned.
+- `ResolveManifest()`: returns the assigned manifest, or `NetworkSceneManifest.Load()` when none is assigned.
 
 `ResolveManifest` is `protected`; the others are `protected virtual`.
 

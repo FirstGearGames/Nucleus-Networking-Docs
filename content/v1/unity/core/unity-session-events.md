@@ -10,7 +10,7 @@ title: "Reacting to session events in Unity"
 |---|---|---|
 | `ServerManager.ClientAuthenticated` | `ServerManager.ClientAuthenticatedHandler(Connection connection)` | After a client is marked authenticated. |
 | `ServerManager.ClientDisconnecting` | `ServerManager.ClientDisconnectingHandler(Connection connection)` | While the objects the departing client controlled are still readable through it. |
-| `ServerManager.ClientAuthenticationDenied` | `ServerManager.AuthenticationDeniedHandler(Connection connection)` | For a client refused or timed out, before it disconnects. |
+| `ServerManager.ClientAuthenticationDenied` | `ServerManager.ClientAuthenticationDeniedHandler(Connection connection)` | For a client refused or timed out, before it disconnects. |
 | `ClientManager.LocalClientAuthenticated` | `ClientManager.LocalClientAuthenticatedHandler(Connection localClientConnection)` | When the local client's own authentication completes. |
 
 Reach them through the `UnityServerManager` and `UnityClientManager` components on the Nucleus GameObject.

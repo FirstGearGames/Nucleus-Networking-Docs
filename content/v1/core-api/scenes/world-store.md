@@ -67,19 +67,19 @@ Reading:
 public interface IWorldStateWriter
 {
     void OpenComponent(string componentTypeName);
-    void Write(string memberName, NetworkMemberBase networkMember);
+    void WriteMember(string memberName, NetworkMemberBase networkMember);
     void CloseComponent();
 }
 
 public interface IWorldStateReader
 {
     bool TryOpenComponent(string componentTypeName);
-    bool TryRead(string memberName, NetworkMemberBase networkMember);
+    bool TryReadMember(string memberName, NetworkMemberBase networkMember);
     void CloseComponent();
 }
 ```
 
-Nucleus calls these, not your game code. Each `NetworkComponent` names its type, then writes each member in declaration order. `Write` passes the member itself: ask the member to write itself and store the result under its name, with no per-type cases.
+Nucleus calls these, not your game code. Each `NetworkComponent` names its type, then writes each member in declaration order. `WriteMember` passes the member itself: ask the member to write itself and store the result under its name, with no per-type cases.
 
 On load, a member the save does not contain keeps its constructed default, and a saved name the component no longer has is skipped. There is no version or schema check. A member whose type changed but whose name stayed the same reads back silently wrong, so rename a member when its meaning changes.
 

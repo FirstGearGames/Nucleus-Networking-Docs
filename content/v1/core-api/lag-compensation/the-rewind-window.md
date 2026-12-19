@@ -42,7 +42,7 @@ private void OnLagCompensationViewClamped(in ViolationContext<LagCompensationVie
 }
 ```
 
-A single clamp is normal on a link that spiked. A steady stream from one connection is either a very slow link or a client asking to be judged against the oldest world it can get. To act on it, for example by kicking, register a deciding handler with `RegisterViolationHandler<LagCompensationViewClampedViolation>`; see [Violations](../diagnostics/violations.md).
+A single clamp is normal on a link that spiked. A steady stream from one connection is either a very slow link or a client asking to be judged against the oldest world it can get. To act on it, for example by kicking, register a deciding handler with `SetViolationHandler<LagCompensationViewClampedViolation>`; see [Violations](../diagnostics/violations.md).
 
 ## The spawn compensation cap is set here too
 

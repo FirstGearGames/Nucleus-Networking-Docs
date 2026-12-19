@@ -12,7 +12,7 @@ Every line below is quoted exactly as the engine writes it.
 - ["Violation [X] from Connection [...]"](#a-violation-was-raised-against-a-peer): a violation raised against a peer
 - ["A Recovery entry from Connection [...] references unknown NetworkSystem Id [...]; that entry is skipped."](#recovery-named-something-the-receiver-cannot-use): recovery named a system the local world no longer has
 - ["...acknowledges [an impossible tick]..." (InvalidStateAckViolation)](#recovery-named-something-the-receiver-cannot-use): an acknowledgment above the local tick
-- ["...retention window was exceeded..." (RetentionExceededViolation)](#recovery-named-something-the-receiver-cannot-use): an acknowledged tick fell out of the retention window
+- ["...retention window was exceeded..." (StateRetentionExceededViolation)](#recovery-named-something-the-receiver-cannot-use): an acknowledged tick fell out of the retention window
 - ["A StatePacket subpacket from Connection [...] declares [X] body bits but only [Y] remain; discarding the rest of the tick."](#a-state-update-could-not-be-read): a state update that could not be read
 - ["State subpacket [X] from Connection [...] left the reader at [...] bits but its framed boundary was [...]..."](#a-state-update-could-not-be-read): a state update that could not be read
 - ["Connection [...] sent unrecognised PacketType [X]; the packet is discarded."](#a-peer-runs-a-different-build): version skew, not a kick
@@ -61,7 +61,7 @@ The offending operation is always rejected. The action only decides what happens
 
 The sender believed the receiver still held a system the local world no longer has. The entry is skipped and the rest of the recovery continues.
 
-`InvalidStateAckViolation`, `RetentionExceededViolation` and `RecoveryUnconfirmedViolation` default to `Ignore`. A single raise is ordinary for a peer on a bad link. Raises that keep recurring for the same Connection mean its latency exceeds the retention window, or something is wrong with how it acknowledges.
+`InvalidStateAckViolation`, `StateRetentionExceededViolation` and `RecoveryUnackedViolation` default to `Ignore`. A single raise is ordinary for a peer on a bad link. Raises that keep recurring for the same Connection mean its latency exceeds the retention window, or something is wrong with how it acknowledges.
 
 ## A state update could not be read
 

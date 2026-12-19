@@ -21,18 +21,18 @@ Read the current setting from `RpcAccess`. On a client, `CanLocalClientSendRpcWi
 
 `RpcSendAccess` is separate from `MemberWriteAccess`: a game can let observers call an object without letting them set its members.
 
-## Refused calls raise RpcSendPermissionViolation
+## Refused calls raise UnauthorizedRpcViolation
 
-A call sent without permission raises `RpcSendPermissionViolation`, at most once per drain:
+A call sent without permission raises `UnauthorizedRpcViolation`, at most once per drain:
 
 ```csharp
-public struct RpcSendPermissionViolation : IViolation
+public struct UnauthorizedRpcViolation : IViolation
 {
     public uint SystemId;
 }
 ```
 
-`SystemId` is the system the sender addressed. A well-behaved client can trigger it when permission is withdrawn while its calls are still in flight, so decide what it costs rather than always kicking. Subscribe through `ViolationManager.RpcSendPermissionViolationDetected`.
+`SystemId` is the system the sender addressed. A well-behaved client can trigger it when permission is withdrawn while its calls are still in flight, so decide what it costs rather than always kicking. Subscribe through `ViolationManager.UnauthorizedRpcViolationDetected`.
 
 ## Capping calls per tick
 

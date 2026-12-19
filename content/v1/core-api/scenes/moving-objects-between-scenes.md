@@ -48,7 +48,7 @@ When the controlling client cannot follow the object, one of two things happened
 The action is resolved once per carried object. Each layer below outranks the one before it:
 
 1. `SceneManager.DefaultSceneCarryFailureAction`: the world-wide default, `SceneCarryFailureAction.SurrenderControl`.
-2. `NetworkSystem.SceneCarryFailureOverride`: a per-object override. Null uses the manager's default.
+2. `NetworkSystem.SceneCarryFailureActionOverride`: a per-object override. Null uses the manager's default.
 3. A registered `ISceneCarryFailureResolver`: decides case by case.
 
 ```csharp

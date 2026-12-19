@@ -23,10 +23,10 @@ If the deciding handler throws, the violation falls back to its default action a
 
 ## Decide the action with a handler
 
-Register one deciding handler per type with `ViolationManager.RegisterViolationHandler<T0>(ViolationHandler<T0> violationHandler)`. Registering a second handler for the same type replaces the first. `TryClearViolationHandler<T0>()` removes it.
+Set one deciding handler per type with `ViolationManager.SetViolationHandler<T0>(ViolationDecisionHandler<T0> violationHandler)`. Setting a second handler for the same type replaces the first. `TryClearViolationHandler<T0>()` removes it.
 
 ```csharp
-coreManager.ViolationManager.RegisterViolationHandler<UnauthorizedMemberChangeViolation>((ref ViolationContext<UnauthorizedMemberChangeViolation> context) =>
+coreManager.ViolationManager.SetViolationHandler<UnauthorizedMemberWriteViolation>((ref ViolationContext<UnauthorizedMemberWriteViolation> context) =>
 {
     context.Log = LogEntry.Error("Wrote state it does not control.");
     return ViolationAction.Kick;
@@ -34,7 +34,7 @@ coreManager.ViolationManager.RegisterViolationHandler<UnauthorizedMemberChangeVi
 ```
 
 ```csharp
-public delegate ViolationAction ViolationHandler<T0>(ref ViolationContext<T0> violationContext)
+public delegate ViolationAction ViolationDecisionHandler<T0>(ref ViolationContext<T0> violationContext)
     where T0 : struct, IViolation;
 ```
 
@@ -72,7 +72,7 @@ public sealed class ViolationAuditSink : IViolationObserver
 }
 ```
 
-To watch one type only, use `RegisterViolationDetectedHandler<T0>(ViolationDetectedHandler<T0> violationDetectedHandler)` or the matching per-type event, such as `UnauthorizedMemberChangeViolationDetected`. Both make the same subscription, and it costs nothing for types you did not subscribe to.
+To watch one type only, use `RegisterViolationDetectedHandler<T0>(ViolationDetectedHandler<T0> violationDetectedHandler)` or the matching per-type event, such as `UnauthorizedMemberWriteViolationDetected`. Both make the same subscription, and it costs nothing for types you did not subscribe to.
 
 ## Only a peer running a server enforces a kick
 

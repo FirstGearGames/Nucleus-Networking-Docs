@@ -17,7 +17,7 @@ While the scene plays, the main editor runs a relay inside its own process, on t
 | Relay Port | `47779` | TCP port the relay listens on. Every editor sharing the relay uses the same port. |
 | Room Id | `1` | Room a client start joins without host migration. Joining by session id ignores it. |
 
-From code, `RoomId` reads and sets the room a client start joins, and `HostedRoomId` reads the room this peer hosts, or `LoopbackRelaySockets.UnsetRoomId` while it hosts none.
+From code, `RemoteRoomId` reads and sets the room a client start joins, and `HostedRoomId` reads the room this peer hosts, or `LoopbackRelaySockets.UnsetRoomId` while it hosts none.
 
 `LoopbackRelayHostMigration`, on the same GameObject:
 
@@ -50,11 +50,11 @@ When the handover works, the clone hosts the session with every object it was re
 await unityTransportManager.EnsureAddedAsync();
 
 // In the main editor:
-bool isHosting = await loopbackRelayHostMigration.StartHostingAsync();
+bool isHosting = await loopbackRelayHostMigration.TryStartHostingAsync();
 ulong sessionId = loopbackRelayHostMigration.SessionId;
 
 // In the clone, with the session id the main editor handed over:
-bool isJoined = await loopbackRelayHostMigration.JoinAsync(sessionId);
+bool isJoined = await loopbackRelayHostMigration.TryJoinAsync(sessionId);
 ```
 
 Pass the session id to the clone however suits the test, such as a file both editors read. In a game it travels through your own invite channel, such as a lobby or a friend list.
@@ -69,7 +69,7 @@ A room closes with the peer that opened it, so the room changes at every handove
 
 ## Join a room directly without host migration
 
-Without a `LoopbackRelayHostMigration`, the relay works by room: start the server through the `UnityTransportManager`, and start clients to join the room in **Room Id**. In a Free build the component is there but `StartHostingAsync`, `JoinAsync` and `TrySurrenderHosting` refuse with a logged error, and `SessionId` reads `UnsetSessionId` (`0`).
+Without a `LoopbackRelayHostMigration`, the relay works by room: start the server through the `UnityTransportManager`, and start clients to join the room in **Room Id**. In a Free build the component is there but `TryStartHostingAsync`, `TryJoinAsync` and `TrySurrenderHosting` refuse with a logged error, and `SessionId` reads `UnsetSessionId` (`0`).
 
 ## Ship on the Steam transport
 

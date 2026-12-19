@@ -27,7 +27,7 @@ The handler's `RpcContext` (see [System RPCs](./system-rpcs.md)) carries an `Rpc
 
 - **`Recipient`**: the call was addressed to this peer, which acts on it. A server admitting a client's fan-out is a `Recipient` too, even though its verdict also decides whether the call travels on.
 - **`Sender`**: this peer sent the call and is seeing its own copy, either as the server's local invoke or as an echo a client asked for.
-- **`Router`**: server only. The call is passing through on its way to the client it names, and was never addressed here. `RpcContext.TargetConnection` names that client; it is null for every other disposition.
+- **`Router`**: server only. The call is passing through on its way to the client it names, and was never addressed here. `RpcContext.RoutingTargetConnection` names that client; it is null for every other disposition.
 
 On `Router`, judge the call and return a verdict without applying its effect.
 

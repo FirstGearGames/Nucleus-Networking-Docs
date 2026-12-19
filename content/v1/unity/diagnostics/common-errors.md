@@ -46,7 +46,7 @@ A violation writes one of these lines only when its `ViolationContext<T0>.Log` i
 
 The sender believed this peer still held a system it no longer has. The entry is skipped and the rest of the recovery continues.
 
-`InvalidStateAckViolation`, `RetentionExceededViolation` and `RecoveryUnconfirmedViolation` default to `Ignore`, because a peer on a bad link raises them now and then. Raises that keep recurring for the same Connection mean its latency exceeds the retention window, or it is not acknowledging correctly.
+`InvalidStateAckViolation`, `StateRetentionExceededViolation` and `RecoveryUnackedViolation` default to `Ignore`, because a peer on a bad link raises them now and then. Raises that keep recurring for the same Connection mean its latency exceeds the retention window, or it is not acknowledging correctly.
 
 ## A peer's state could not be read
 

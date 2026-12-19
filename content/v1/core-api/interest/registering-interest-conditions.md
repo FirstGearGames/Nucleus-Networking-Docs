@@ -18,7 +18,7 @@ coreManager.InterestManager.RegisterCondition(interestCondition);
 networkSystem.RegisterInterestCondition(interestCondition);
 ```
 
-Both stack, and every condition can only restrict. `RegisterCondition` rejects a condition whose `Capabilities` is `InterestEffect.None` and logs an error. Register during setup; a condition registered mid-session reaches already-spawned objects only as they respawn.
+Both stack, and every condition can only restrict. `RegisterCondition` rejects a condition whose `Effects` is `InterestEffect.None` and logs an error. Register during setup; a condition registered mid-session reaches already-spawned objects only as they respawn.
 
 A client always holds the objects it controls, so no condition is asked about them for that client. The one exception is scenes: a client is never sent an object from a scene it has not loaded.
 

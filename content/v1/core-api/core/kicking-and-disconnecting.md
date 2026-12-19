@@ -8,7 +8,7 @@ title: "Kicking and disconnecting a client"
 coreManager.ServerManager.KickClient(connection);
 
 // With an explicit policy:
-coreManager.ServerManager.KickClient(connection, KickOptions.BlockOutgoing);
+coreManager.ServerManager.KickClient(connection, KickPolicy.BlockOutgoing);
 
 // Shorthand on the Connection, with the default policy:
 connection.Kick();
@@ -18,9 +18,9 @@ connection.Kick();
 
 A kicked client can connect again straight away. To keep a player out, see [Ban players by their identity, not their address](../diagnostics/securing-a-server.md#ban-players-by-their-identity-not-their-address).
 
-## KickOptions decides what stops before the kick runs
+## KickPolicy decides what stops before the kick runs
 
-`KickOptions` is a `[Flags]` enum for what the server stops doing between marking the kick and running it:
+`KickPolicy` is a `[Flags]` enum for what the server stops doing between marking the kick and running it:
 
 | Value | Effect |
 |---|---|
@@ -69,8 +69,8 @@ public ulong KickTimeoutMilliseconds = 500;
 `ServerManager.KickTimeoutMilliseconds` is the timeout every kick uses unless you pass one. On Synapse, keep your own timeout above 250 ms: Synapse resends a lost reliable message every 250 ms, so a shorter timeout can close the link before a lost notice is resent. To give one kick a different timeout:
 
 ```csharp
-coreManager.ServerManager.KickClient(connection, KickOptions.Default, timeoutMilliseconds: 2000);
-coreManager.ServerManager.KickClient(connection, new KickedNotice { Reason = "Server restarting." }, KickOptions.Default, timeoutMilliseconds: 2000);
+coreManager.ServerManager.KickClient(connection, KickPolicy.Default, timeoutMilliseconds: 2000);
+coreManager.ServerManager.KickClient(connection, new KickedNotice { Reason = "Server restarting." }, KickPolicy.Default, timeoutMilliseconds: 2000);
 connection.Kick(timeoutMilliseconds: 2000);
 connection.Kick(new KickedNotice { Reason = "Server restarting." }, timeoutMilliseconds: 2000);
 ```
@@ -80,7 +80,7 @@ A marked kick cannot be stopped or loosened. A second kick against the same clie
 ## Read the pending state on the Connection
 
 - `IsKickPending`: true from the moment the kick is marked until the connection closes.
-- `PendingKickOptions`: the policy that was applied.
+- `PendingKickPolicy`: the policy that was applied.
 - `IsUsable`: true only while there is no pending kick and the remote or local state is connected. This one check covers a kicked or already disconnected peer.
 
 ## Violation kicks only run on a server

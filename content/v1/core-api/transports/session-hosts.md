@@ -21,13 +21,13 @@ The Unity components `LoopbackRelayHostMigration` and `SteamHostMigration` creat
 |---|---|
 | `AdapterTag` | Name the service. It is filed with every credential this publishes, so a peer handed a credential knows whether it can use it. Every peer in a session must answer the same tag. |
 | `HostedCredential` | Return what another peer needs to reach the session this peer hosts, or an empty string when this peer is not hosting. It is strictly this peer's own: never the credential it used to join somebody else. |
-| `IsHostingLinkUp` | Answer whether this peer's hosting side is up right now, meaning other peers can reach it. Read `false` rather than throw when there is nothing to ask. |
-| `IsJoinedLinkUp` | Answer whether this peer's link to the current host is up. It is separate from `IsHostingLinkUp`: a peer just promoted has its hosting side up and its joined side down. Losing it is how a surviving peer learns its host is gone. |
+| `IsHosting` | Answer whether this peer's hosting side is up right now, meaning other peers can reach it. Read `false` rather than throw when there is nothing to ask. |
+| `IsJoined` | Answer whether this peer's link to the current host is up. It is separate from `IsHosting`: a peer just promoted has its hosting side up and its joined side down. Losing it is how a surviving peer learns its host is gone. |
 | `Poll()` | Drive anything the service needs driving. It is called once per `NewfarmHostMigration.Poll()`. A service the engine's network loop already drives leaves it empty. |
 | `StartHostingAsync(uint timeoutMilliseconds)` | Host the session on this peer. Return `Success` only once `HostedCredential` names where it is. A failure must leave nothing running. |
 | `JoinAsync(string credential, uint timeoutMilliseconds)` | Leave whatever this peer was joined to, then join the session at the credential. |
-| `StopHostingAsync()` | Stop hosting, leaving `HostedCredential` empty and `IsHostingLinkUp` false. |
-| `LeaveAsync()` | Leave the joined session, leaving `IsJoinedLinkUp` false. |
+| `StopHostingAsync()` | Stop hosting, leaving `HostedCredential` empty and `IsHosting` false. |
+| `LeaveAsync()` | Leave the joined session, leaving `IsJoined` false. |
 
 A credential and an adapter tag can each be at most 64 characters, so check a long credential, such as a full IPv6 address and port, before hosting rather than after.
 

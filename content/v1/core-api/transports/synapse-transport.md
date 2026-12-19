@@ -18,7 +18,7 @@ await synapse.ConnectAsync(NetworkRole.Client);
 
 - `RemoteHost` is the address the client dials. It defaults to `IPAddress.Loopback`; set it before `ConnectAsync(NetworkRole.Client)` to reach another machine. The server always binds every local address, so `RemoteHost` does not affect it.
 - A host calls `ConnectAsync` on the same `Synapse` instance twice, once with `NetworkRole.Server` and once with `NetworkRole.Client`.
-- `SetPort(ushort)` sets both `Configuration.Port`, which the server binds, and `RemotePort`, which the client dials.
+- `SetPort(ushort)` sets both `Configuration.ServerPort`, which the server binds, and `RemotePort`, which the client dials.
 
 ## Configure it
 
@@ -26,7 +26,7 @@ await synapse.ConnectAsync(NetworkRole.Client);
 
 | Field | Default | Notes |
 |---|---|---|
-| `Port` | `0` | The server's listen port and the port the client connects to. The Unity component defaults it to `7777`; the engine does not. |
+| `ServerPort` | `0` | The server's listen port and the port the client connects to. The Unity component defaults it to `7777`; the engine does not. |
 | `MaximumTransmissionUnit` | `1200` | Larger packets are split. |
 | `ConnectedTimeoutSeconds` | `15` | How long a connection waits without hearing from the other side before it times out. Never less than one second. |
 | `ConnectingTimeoutSeconds` | `10` | How long a client waits for the server to answer its connect before returning to `Disconnected`. Zero uses `ConnectedTimeoutSeconds`. Client only. |
@@ -62,7 +62,7 @@ The event is raised on the network loop thread. A handler must not block, stop t
 
 - `ConnectAsync(NetworkRole.Server)` starts listening for clients.
 - `ConnectAsync(NetworkRole.Client)` connects the local client to `RemoteHost`.
-- `DisconnectLocalConnectionAsync(NetworkRole)` disconnects the local server or client and closes its sockets.
+- `DisconnectAsync(NetworkRole)` disconnects the local server or client and closes its sockets.
 - `DisconnectRemoteClientAsync(Connection)` disconnects one remote client from the server.
 - `DeinitializeAsync()` disconnects every local connection and releases what initializing set up; the transport cannot connect again until it is added to a `TransportManager` again.
 

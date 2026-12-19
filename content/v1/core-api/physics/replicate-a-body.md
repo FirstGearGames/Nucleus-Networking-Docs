@@ -46,14 +46,14 @@ float ticksToProject = GetTicksToProject(physicsComponent);
 convergence.Step(physicsBody, in snapshot, tickIntervalSeconds, ticksToProject);
 ```
 
-`ticksToProject` is the snapshot's age in ticks. Peers do not share a tick counter, so do not subtract `CaptureTick` from this peer's tick. Measure the age in the server's numbering with `Connection.TryGetRemoteTickEstimate` on the connection to the server:
+`ticksToProject` is the snapshot's age in ticks. Peers do not share a tick counter, so do not subtract `PoseChangedTick` from this peer's tick. Measure the age in the server's numbering with `Connection.TryGetRemoteTickEstimate` on the connection to the server:
 
 ```csharp
 private const float FallbackTicksToProject = 2f;
 
 private float GetTicksToProject(NetworkPhysicsComponent physicsComponent)
 {
-    uint captureTick = (uint)physicsComponent.CaptureTick.Value;
+    uint captureTick = (uint)physicsComponent.PoseChangedTick.Value;
 
     if (captureTick != NetworkLoopManager.UnsetTick
         && coreManager.TransportManager.TryGetServerConnection(out Connection serverConnection)
@@ -70,7 +70,7 @@ This measures the age of a body the server captures, which is the setup on this 
 
 ## Adopt the first received state
 
-A newly observed proxy sits at the pose it was created with, and converging from there would glide it visibly. Call `TryAdoptInitialState` before `Step` on every follower step, and skip `Step` when it returns `true`. It succeeds only once, after the first capture arrives.
+A newly observed proxy sits at the pose it was created with, and converging from there would glide it visibly. Call `TryApplyFirstReceivedState` before `Step` on every follower step, and skip `Step` when it returns `true`. It succeeds only once, after the first capture arrives.
 
 ## Run both halves in the network loop
 
@@ -86,7 +86,7 @@ public class PhysicsDriver : INetworkLoopStepCallback
         if (networkLoopStep is NetworkLoopSteps.EarlyFixedUpdate)
         {
             // Follower: converge before the world steps, so the step integrates the corrected velocity.
-            if (!isAuthority && !physicsComponent.TryAdoptInitialState(physicsBody))
+            if (!isAuthority && !physicsComponent.TryApplyFirstReceivedState(physicsBody))
             {
                 PhysicsSnapshot snapshot = physicsComponent.BuildSnapshot();
                 float ticksToProject = GetTicksToProject(physicsComponent);

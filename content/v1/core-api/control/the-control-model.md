@@ -19,7 +19,7 @@ if (networkSystem.IsController(ControllerType.Client))
 
 ## Only the server assigns a controller
 
-The server assigns control with `SetController`. A client that calls it is rejected: the server logs an error and nothing changes. Every observer is told who the controller is, and `IsController` reads that replicated identity, never anything a client asserts about itself. A controller change raises `ControllerChanged`.
+The server assigns control with `TrySetController`. A client that calls it is rejected: the server logs an error and nothing changes. Every observer is told who the controller is, and `IsController` reads that replicated identity, never anything a client asserts about itself. A controller change raises `ControllerChanged`.
 
 ## Control decides who sends client state, who predicts and who sets members
 

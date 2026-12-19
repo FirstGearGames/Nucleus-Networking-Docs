@@ -10,9 +10,9 @@ An ungated spawn raises no error. It lands in the wrong scene on the client. The
 
 ## Nothing is ever culled, however large the stop distance is
 
-A distance condition reads positions through its own `TryReadSourcePosition` (the Unity conditions read the linked GameObject's transform), not through the reader set with `InterestManager.SetPositionReader`. A pair it cannot measure is never restricted. That happens when the connection controls nothing yet, or when `TryReadSourcePosition` returns `false` for the object or for every object the connection controls.
+A distance condition reads positions through its own `TryReadPosition` (the Unity conditions read the linked GameObject's transform), not through the reader set with `InterestManager.SetPositionReader`. A pair it cannot measure is never restricted. That happens when the connection controls nothing yet, or when `TryReadPosition` returns `false` for the object or for every object the connection controls.
 
-**Fix:** make sure each player controls the object it plays through, and that `TryReadSourcePosition` answers for both the evaluated object and the controlled ones.
+**Fix:** make sure each player controls the object it plays through, and that `TryReadPosition` answers for both the evaluated object and the controlled ones.
 
 ## An object disappears at range when it should only freeze, or the reverse
 

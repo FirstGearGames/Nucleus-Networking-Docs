@@ -13,7 +13,7 @@ Add rules with the list's add button. Each rule only restricts, so an empty list
 - **Controller Only** (`AuthoredControllerOnlyInterestCondition`) shows the object only to the client that controls it, for an inventory or other private state. It has no settings. Add it to each prefab that needs it, not to the Unity Interest Manager's **World Rules**: there it applies to every object, and an object no client controls is shown to no client. This is the only rule a free build offers here.
 - **Distance** (Pro) stops replication past a distance. See [Limit what a client receives by distance](./limit-replication-by-distance.md).
 
-The Scene rule (`AuthoredSceneInterestCondition`) is world-only (`IsObjectScope` is `false`), so it is offered on the Unity Interest Manager instead.
+The Scene rule (`AuthoredSceneInterestCondition`) is world-only (`HasObjectScope` is `false`), so it is offered on the Unity Interest Manager instead.
 
 To add your own rule, derive from `AuthoredInterestCondition`, mark the type `[Serializable]`, and build its `IInterestCondition` in `CreateCondition()`, which is called for every system on the object. It then appears in the list beside the shipped rules.
 

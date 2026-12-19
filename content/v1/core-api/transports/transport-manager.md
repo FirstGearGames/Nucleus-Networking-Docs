@@ -23,7 +23,7 @@ bool added = await coreManager.TransportManager.TryAddTransportAsync(transport);
 
 ## Remove a transport
 
-- `TryRemoveTransport(Transport transport)` removes and shuts down one transport, returning `false` if it was not found.
+- `TryRemoveTransportAsync(Transport transport)` removes and shuts down one transport, returning `false` if it was not found.
 - `RemoveTransportsAsync<T0>()` removes and shuts down every transport of type `T0`, returning them as a `List<Transport>`.
 
 `Transports` (`IReadOnlyList<Transport>`) lists everything currently added.
@@ -46,7 +46,7 @@ Ids and `Connection` instances are reused, so an id kept after its peer left can
 ## Read the channel and transmission unit
 
 - `StatePacketChannel` is the `Channel` used when nothing more specific is asked for. Default `Channel.Unreliable`.
-- `GetMaximumTransmissionUnit(Transport transport)` returns how many bytes of that transport's transmission unit the engine may fill, after any [packet transform](./packet-transforms.md) reservation. Ask here rather than reading the transport's configuration.
+- `ResolveMaximumTransmissionUnit(Transport transport)` returns how many bytes of that transport's transmission unit the engine may fill, after any [packet transform](./packet-transforms.md) reservation. Ask here rather than reading the transport's configuration.
 
 ## Leave HostLoopbackDelivery at Immediate
 

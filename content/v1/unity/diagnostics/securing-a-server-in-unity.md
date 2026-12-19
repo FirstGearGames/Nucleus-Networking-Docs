@@ -65,7 +65,7 @@ public class ServerSecurity : MonoBehaviour
         coreManager.ServerManager.SetAuthenticator(new TokenClientAuthenticator(coreManager.MessageManager));
         coreManager.ServerManager.AuthenticationTimeoutSeconds = 15;
         coreManager.RpcManager.MaximumInboundRpcsPerConnectionPerTick = 32;
-        coreManager.ViolationManager.RegisterViolationHandler<RpcFloodViolation>(OnRpcFlood);
+        coreManager.ViolationManager.SetViolationHandler<RpcFloodViolation>(OnRpcFlood);
     }
 
     private ViolationAction OnRpcFlood(ref ViolationContext<RpcFloodViolation> context) => ViolationAction.Kick;
@@ -90,7 +90,7 @@ By default only the server and the controlling client may set a `NetworkSystem`'
 
 ```csharp
 if (IsStarted(NetworkRole.Server))
-    NetworkSystem.TrySetRpcAccess(RpcSendAccess.AnyClient);
+    NetworkSystem.TrySetRpcAccess(RpcSendAccess.Observers);
 ```
 
 **Widen access only where every nearby player needs it,** such as a door anyone may open. In Free, a write under `MemberWriteAccess.Observers` is a request the server answers a round trip later. See [Letting clients set members](../../core-api/state/state-write-access.md) and [Who may send a call, and how many](../../core-api/messaging/rpc-send-access.md).

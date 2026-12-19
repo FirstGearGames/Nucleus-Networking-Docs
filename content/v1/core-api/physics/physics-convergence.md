@@ -61,4 +61,4 @@ By default `Step` projects the snapshot along a plain ballistic path. Set `Targe
 
 ## Predicted bodies use their own settings
 
-`IsLocallyPredicted`, `PredictionMaximumProjectionSeconds` and `PredictionCorrectionPerTick` apply only to a body this peer drives with its own client state. See [Locally predicted bodies](./locally-predicted-bodies.md).
+`PredictionEnabled`, `PredictionMaximumProjectionSeconds` and `PredictionCorrectionPerTick` apply only to a body this peer drives with its own client state. See [Locally predicted bodies](./locally-predicted-bodies.md).

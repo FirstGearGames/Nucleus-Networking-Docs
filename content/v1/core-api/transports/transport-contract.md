@@ -2,7 +2,7 @@
 title: "The Transport contract"
 ---
 
-`Transport` is the abstract base of every transport, but its constructor is `private protected`, so a transport outside the engine cannot derive from it directly. Derive from `SocketPairTransport<TServerSocket, TClientSocket>` instead. It implements every member `Transport` requires by routing each call to a server socket or a client socket, so you write the two sockets and only what is specific to your transport. Every shipped transport is built this way. See [Yak](./yak-offline-transport.md) for a minimal offline transport and [Synapse](./synapse-transport.md) for a socket-backed one.
+`Transport` is the abstract base of every transport, but its constructor is `private protected`, so a transport outside the engine cannot derive from it directly. Derive from `SocketPairTransport<T0, T1>` instead. It implements every member `Transport` requires by routing each call to a server socket or a client socket, so you write the two sockets and only what is specific to your transport. Every shipped transport is built this way. See [Yak](./yak-offline-transport.md) for a minimal offline transport and [Synapse](./synapse-transport.md) for a socket-backed one.
 
 ## Derive your transport from SocketPairTransport
 

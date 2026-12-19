@@ -8,12 +8,12 @@ Distance conditions are part of Nucleus Pro. A Free build has the interest syste
 
 ## Subclass DistanceInterestConditionBase
 
-`DistanceInterestConditionBase` culls or stops a `NetworkSystem` by its distance from a connection's controlled objects. It derives from `InterestPositionConditionBase`, whose `TryGetNearestControlledDistance` finds the nearest controlled object. It declares `Capabilities => InterestEffect.Spawn | InterestEffect.Start`, since both come from one measurement.
+`DistanceInterestConditionBase` culls or stops a `NetworkSystem` by its distance from a connection's controlled objects. It derives from `PositionInterestConditionBase`, whose `TryGetNearestControlledDistance` finds the nearest controlled object. It declares `Effects => InterestEffect.Spawn | InterestEffect.Start`, since both come from one measurement.
 
-To write your own, subclass it and implement `TryReadSourcePosition`, returning the system's world-space position. Caching, finding the connection's controlled objects and picking the nearest are handled for you.
+To write your own, subclass it and implement `TryReadPosition`, returning the system's world-space position. Caching, finding the connection's controlled objects and picking the nearest are handled for you.
 
 ```csharp
-protected abstract bool TryReadSourcePosition(NetworkSystem networkSystem, out Vector3 position);
+protected abstract bool TryReadPosition(NetworkSystem networkSystem, out Vector3 position);
 ```
 
 ## A ladder is built from a spawn cutoff and a stop cutoff
@@ -43,4 +43,4 @@ public uint MaximumMeasuredControlledSystems = DefaultMaximumMeasuredControlledS
 
 ## Unmeasurable pairs restrict nothing
 
-When a distance cannot be measured, because the connection controls nothing yet or `TryReadSourcePosition` returns `false`, the condition restricts nothing. Return `false` for an object that has been destroyed or has not finished spawning. Culling on an unknown distance would empty the world for a player whose character has not finished spawning.
+When a distance cannot be measured, because the connection controls nothing yet or `TryReadPosition` returns `false`, the condition restricts nothing. Return `false` for an object that has been destroyed or has not finished spawning. Culling on an unknown distance would empty the world for a player whose character has not finished spawning.

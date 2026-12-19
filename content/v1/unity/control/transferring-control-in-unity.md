@@ -10,11 +10,11 @@ When every authenticated client needs one object of its own, add a `NetworkPlaye
 
 ## Assign control yourself with SetController
 
-`SetController` belongs to the networked system, so call it through `NetworkSystem`. It only works on the server; a client's call is rejected and logged. Guard it with `IsStarted(NetworkRole.Server)` so it is skipped quietly on clients:
+`TrySetController` belongs to the networked system, so call it through `NetworkSystem`. It only works on the server; a client's call is rejected and logged. Guard it with `IsStarted(NetworkRole.Server)` so it is skipped quietly on clients:
 
 ```csharp
 if (IsStarted(NetworkRole.Server))
-    NetworkSystem.SetController(connection);
+    NetworkSystem.TrySetController(connection);
 ```
 
 Passing `null` returns control to the server. For how repeated or conflicting calls resolve, see [Assigning and releasing control](../../core-api/control/transferring-control.md).

@@ -14,7 +14,7 @@ Every networked object answers three separate questions: who is the server, who 
 
 ## Only the server assigns a controller
 
-The server assigns control with `SetController`; see [Giving a client control of an object](./transferring-control-in-unity.md). A client that calls it is rejected: the server logs an error and nothing changes. `IsController` reads the controller the server replicated, never anything a client asserts about itself.
+The server assigns control with `TrySetController`; see [Giving a client control of an object](./transferring-control-in-unity.md). A client that calls it is rejected: the server logs an error and nothing changes. `IsController` reads the controller the server replicated, never anything a client asserts about itself.
 
 ## Control decides who sends client state, who predicts and who sets members
 

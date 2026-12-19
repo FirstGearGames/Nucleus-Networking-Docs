@@ -15,8 +15,8 @@ Every check in this guide runs on the server. A client can run the same code to 
 The server refuses all of the following without any code from you. The offending data is thrown away and never applied, whatever you later decide about the client.
 
 - **A client must observe a system to touch it.** A write or remote call aimed at a system the client does not observe is refused, so a client cannot reach an object by guessing its id. See [What the server trusts](./what-the-server-trusts.md#observation-gates-everything).
-- **Only the controller may set a system's members unless you widen it.** A member value from a client that does not control the system is dropped and raises `UnauthorizedMemberChangeViolation`.
-- **Only permitted clients may send a remote call.** A call from a client the system's `RpcSendAccess` does not admit is dropped and raises `RpcSendPermissionViolation`.
+- **Only the controller may set a system's members unless you widen it.** A member value from a client that does not control the system is dropped and raises `UnauthorizedMemberWriteViolation`.
+- **Only permitted clients may send a remote call.** A call from a client the system's `RpcSendAccess` does not admit is dropped and raises `UnauthorizedRpcViolation`.
 - **A client cannot pose as someone else.** The sender a handler is given is the connection the transport resolved for the packet, never an id the client wrote into it.
 - **Data the server cannot read gets the client kicked in a release build.** The data is discarded and `MalformedDataViolation` is raised, which defaults to `Kick` in a release build. A debug build ignores it and logs the exception instead, so a serializer you are still writing does not keep kicking you, but a client that sends unreadable data on purpose is never kicked either. Deploy servers with a release build of Nucleus.
 - **An unauthenticated client may only send messages that opt out of authentication.** A message type requires authentication unless it sets `IsAuthenticationRequired` to `false`. A client that sends any other message before it is approved is kicked.
@@ -35,8 +35,8 @@ Most of the faults above neither kick nor log, because an honest client on a bad
 
 | Default | Violations |
 |---|---|
-| `Kick` | `MalformedDataViolation` (release builds), `ClientLimitViolation`, the four scene and bundle protocol-direction violations, and in Pro `UnsolicitedLeaseAcknowledgementViolation` |
-| `Ignore` | Everything else, including `UnauthorizedMemberChangeViolation`, `RpcSendPermissionViolation`, `RpcFloodViolation` and `StateLossReportFloodViolation` |
+| `Kick` | `MalformedDataViolation` (release builds), `ClientLimitViolation`, the four scene and bundle protocol-direction violations, and in Pro `UnsolicitedLeaseAckViolation` |
+| `Ignore` | Everything else, including `UnauthorizedMemberWriteViolation`, `UnauthorizedRpcViolation`, `RpcFloodViolation` and `StateLossReportFloodViolation` |
 
 Deciding which ignored violations deserve a kick in your game is the main security work. See [Decide what each violation costs the client](#decide-what-each-violation-costs-the-client).
 
@@ -182,7 +182,7 @@ Register deciding handlers in your server code, since a kick is only enforced on
 A handler returns `ViolationAction.Kick` or `ViolationAction.Ignore`, and can set `context.Log` to log a line of its own:
 
 ```csharp
-coreManager.ViolationManager.RegisterViolationHandler<RpcFloodViolation>((ref ViolationContext<RpcFloodViolation> context) =>
+coreManager.ViolationManager.SetViolationHandler<RpcFloodViolation>((ref ViolationContext<RpcFloodViolation> context) =>
 {
     context.Log = LogEntry.Warning($"Sent {context.Violation.ReceivedRpcCount} calls in one tick.");
     return ViolationAction.Kick;
@@ -193,12 +193,12 @@ There is one handler per type, and registering another replaces it. A throwing h
 
 ### Count before you kick for faults an honest client can reach
 
-An honest client can raise `UnauthorizedMemberChangeViolation`, `RpcSendPermissionViolation`, `RetentionExceededViolation`, `StateLossReportFloodViolation` and several others once, through a race or a bad connection. Count raises per connection and kick past a threshold you choose:
+An honest client can raise `UnauthorizedMemberWriteViolation`, `UnauthorizedRpcViolation`, `StateRetentionExceededViolation`, `StateLossReportFloodViolation` and several others once, through a race or a bad connection. Count raises per connection and kick past a threshold you choose:
 
 ```csharp
 private readonly Dictionary<uint, int> _permissionFaultCounts = new();
 
-private ViolationAction OnRpcSendPermission(ref ViolationContext<RpcSendPermissionViolation> context)
+private ViolationAction OnRpcSendPermission(ref ViolationContext<UnauthorizedRpcViolation> context)
 {
     uint connectionId = context.Connection.Id;
     _permissionFaultCounts.TryGetValue(connectionId, out int count);
@@ -216,7 +216,7 @@ To log every violation without changing any outcome, register an `IViolationObse
 
 ## Kick cleanly when you remove a client
 
-`ServerManager.KickClient` and the `Connection.Kick()` shorthand mark a client for removal. Under the default `KickOptions` the server stops sending to the client and stops believing anything it sends, and the link closes at the end of the frame. Pass a notice message to tell the client why; it is sent before the link closes. `ServerManager.KickTimeoutMilliseconds` (500 by default) closes the link outright if the client never acknowledges. See [Kicking and disconnecting a client](../core/kicking-and-disconnecting.md).
+`ServerManager.KickClient` and the `Connection.Kick()` shorthand mark a client for removal. Under the default `KickPolicy` the server stops sending to the client and stops believing anything it sends, and the link closes at the end of the frame. Pass a notice message to tell the client why; it is sent before the link closes. `ServerManager.KickTimeoutMilliseconds` (500 by default) closes the link outright if the client never acknowledges. See [Kicking and disconnecting a client](../core/kicking-and-disconnecting.md).
 
 ## Ban players by their identity, not their address
 

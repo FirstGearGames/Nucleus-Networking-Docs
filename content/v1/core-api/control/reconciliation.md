@@ -50,7 +50,7 @@ Within a system, components and callbacks run as one sequence, lowest simulation
 | Observing client with `ObserverPredictionEnabled` | Another client's system | As the controlling client |
 | Any other client | A system it does not control | `None`, once per loop tick; nothing is simulated |
 
-`NetworkSystem.IsSimulatedPerClientState` is true on the server for a system run on its client's ticks. A replayed step, and the server's step for a tick of a client's client state, is not a real frame, so its `VariableDeltaMilliseconds`, `FixedDeltaMilliseconds` and `NormalizedDeltaMilliseconds` are one tick interval and `MillisecondsSinceLastFixedUpdate` is 0.
+`NetworkSystem.IsSimulatedOnControllerTicks` is true on the server for a system run on its client's ticks. A replayed step, and the server's step for a tick of a client's client state, is not a real frame, so its `VariableDeltaMilliseconds`, `FixedDeltaMilliseconds` and `NormalizedDeltaMilliseconds` are one tick interval and `MillisecondsSinceLastFixedUpdate` is 0.
 
 ## The simulation context
 
@@ -157,7 +157,7 @@ public ReplayReport ReplayReport { get; }
 | --- | --- |
 | `RewoundTick` | The tick the world was restored to. The replay re-runs the ticks after it. |
 | `EndTick` | The last tick the replay re-runs: the live tick less one. |
-| `IsReplaySkipped` | True when the replay would have run longer than `SystemManager.MaximumReplayTicks`, so the server's values stand at `StartTick` without one. |
+| `IsReplaySkipped` | True when the replay would have run longer than `SystemManager.MaximumReplayTicks`, so the server's values stand at `RewoundTick` without one. |
 | `Mismatches` | The cause: each `PredictionMismatch` (`Member`, `MemberName`, `Reason`) whose value at `RewoundTick` differed from this client's. Empty on a system restored only because another one diverged. |
 | `Corrections` | The effect: each `PredictionCorrection` (`Member`, `MemberName`) whose present the replay moved. Filled before `ReplayCompleted`. |
 

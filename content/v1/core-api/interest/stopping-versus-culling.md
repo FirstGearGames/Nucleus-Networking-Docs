@@ -78,8 +78,8 @@ It is raised only for a move. An object that reaches a connection with no condit
 For the whole world, subscribe to `InterestManager.InterestChanged`. It is raised once per tick that moved anything, with every move from that tick:
 
 ```csharp
-public delegate void InterestChangesHandler(IReadOnlyList<InterestChange> interestChanges);
-public event InterestChangesHandler? InterestChanged;
+public delegate void InterestChangedHandler(IReadOnlyList<InterestChange> interestChanges);
+public event InterestChangedHandler? InterestChanged;
 ```
 
 ```csharp

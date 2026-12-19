@@ -55,7 +55,7 @@ When a host should leave without the session ending, call `TrySurrenderHosting()
 | `CloseSession()` | Ends the session for everybody. |
 | `Poll()` | Drives the directory link and the session host, and watches for the host going. |
 | `Dispose()` | Releases the directory link, surrendering the session first when this peer hosts it. |
-| `State` | What this peer is doing about the session, as a `NewfarmMigrationState`. |
+| `State` | What this peer is doing about the session, as a `NewfarmHostMigrationState`. |
 | `SessionId` | The session's id, or `UnsetSessionId` (`0`) while this peer holds none. Whoever holds it can join the session or be elected to host it, so share it with the players and nobody else. |
 | `TimeoutMilliseconds` | How long a promotion or a rejoin that this peer runs on its own may take. Defaults to `DefaultTimeoutMilliseconds` (15000). |
 
@@ -70,7 +70,7 @@ When a host should leave without the session ending, call `TrySurrenderHosting()
 
 ## Read what this peer is doing from State
 
-| `NewfarmMigrationState` | Meaning |
+| `NewfarmHostMigrationState` | Meaning |
 |---|---|
 | `Idle` | Holds no session. |
 | `OpeningSession` | Waiting for the directory to open a session. |

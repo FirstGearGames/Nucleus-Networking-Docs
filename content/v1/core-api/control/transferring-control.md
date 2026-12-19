@@ -25,10 +25,10 @@ Whether a connection holds `ControllerConnectionId` decides:
 - **Prediction**: whether this peer predicts the system locally.
 - **Write permission**: the controller may always set members, whatever `MemberWriteAccess` says.
 
-The server rejects a client write to a system the client does not control and raises an `UnauthorizedMemberChangeViolation`:
+The server rejects a client write to a system the client does not control and raises an `UnauthorizedMemberWriteViolation`:
 
 ```csharp
-public struct UnauthorizedMemberChangeViolation : IViolation
+public struct UnauthorizedMemberWriteViolation : IViolation
 {
     public uint SystemId;
 }

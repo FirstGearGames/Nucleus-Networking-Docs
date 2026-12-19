@@ -167,4 +167,4 @@ The simulation reads the members every tick in its fixed update anyway, so use t
 
 ## Only the controller may send client state
 
-Client state is controller-only, whatever the system's write access allows. Client state from any other connection is refused and raises an `UnauthorizedMemberChangeViolation`.
+Client state is controller-only, whatever the system's write access allows. Client state from any other connection is refused and raises an `UnauthorizedMemberWriteViolation`.

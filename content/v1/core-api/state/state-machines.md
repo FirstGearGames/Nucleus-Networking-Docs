@@ -45,7 +45,7 @@ A state has two kinds of callback:
 
 The default state's `OnEnter` does not run when the machine starts; its `OnEnterRender` does, on the first frame.
 
-`MachineState.TickLimit` ends a state after that many ticks by moving to `StateIndexAfterTickLimit`. Any other rule goes in `TrySelectTransition`.
+`MachineState.TickLimit` ends a state after that many ticks by moving to `StateIndexAfterTickLimit`. Any other rule goes in `TryGetStateRequest`.
 
 ## Ask for a state
 
@@ -83,7 +83,7 @@ Set `RequestAccess` on the server:
 
 A client's request goes to the server and is settled there with the same guards as the server's own. Nothing changes on the client until the server's state arrives. A request from a client the access does not admit is dropped. `ClientForceEnabled` lets a client's `TryForceState` skip the guards; off, a client's forced request arrives as an ordinary one.
 
-A client naming a state the machine does not hold raises `InvalidStateRequestViolation`. See [Violations](../../reference/violations.md).
+A client naming a state the machine does not hold raises `InvalidStateMachineRequestViolation`. See [Violations](../../reference/violations.md).
 
 ## Keep in mind
 

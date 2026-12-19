@@ -33,16 +33,9 @@ Redundancy is the first defence, not a guarantee. A predicted spawn whose copies
 
 ## A tick missing some packets applies what arrived
 
-A tick too large for one packet is sent as several. With `SystemManager.PartialStateApplyEnabled` on (the default), the receiver applies the packets that arrived, and only what was missing is sent again, starting as soon as the loss is noticed. With it off, the whole tick is discarded and recovered. That costs more under steady loss, and a large world can fall further behind with every attempt.
+A tick too large for one packet is sent as several. The receiver always applies the packets that arrived, and only what was missing is sent again, starting as soon as the loss is noticed. Discarding the whole tick instead would cost more under steady loss, and a large world could fall further behind with every attempt.
 
 A tick is still discarded whole when a missing packet carried a change the rest relies on, such as a despawn, a controller change or a reparent.
-
-The setting belongs to the receiver, so the peers do not need to match.
-
-```csharp
-// Discard and recover any tick that loses a packet.
-coreManager.SystemManager.PartialStateApplyEnabled = false;
-```
 
 ## A client's own writes always reach the server
 
@@ -66,10 +59,10 @@ A longer window gives struggling connections more time to recover, at the cost o
 
 ## Set them in Unity
 
-`UnitySystemManager` has inspector fields for `GlobalRedundancy` (Global Redundancy), `AdditionalClientRedundancy` (Additional Client Redundancy), `StateInterpolationTicks` and `PartialStateApplyEnabled` (Partial State Apply). `StateRetentionMilliseconds` has no inspector field; set it in code.
+`UnitySystemManager` has inspector fields for `GlobalRedundancy` (Global Redundancy), `AdditionalClientRedundancy` (Additional Client Redundancy) and `StateInterpolationTicks`. `StateRetentionMilliseconds` has no inspector field; set it in code.
 
 ## Watch for recovery violations
 
-A `RetentionExceededViolation` or `RecoveryUnconfirmedViolation` means the retention or recovery settings are too small for what a connection is experiencing. See [Violation reference](../diagnostics/violation-reference.md).
+A `StateRetentionExceededViolation` or `RecoveryUnackedViolation` means the retention or recovery settings are too small for what a connection is experiencing. See [Violation reference](../diagnostics/violation-reference.md).
 
 To check which systems were recently sent, see [Reading serialization history](../diagnostics/inspecting-packets-and-state-history.md).

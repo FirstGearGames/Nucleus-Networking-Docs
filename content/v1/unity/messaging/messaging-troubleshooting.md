@@ -36,7 +36,7 @@ So when a call goes nowhere, check interest first: does the receiver still hold 
 
 The server checks these in order:
 
-1. **`RpcAccess`.** The sender must observe the system. Then `RpcSendAccess.AnyClient` admits any client, and otherwise only the system's controller is admitted. This applies to a host's own client half too. If the sender is not admitted, the server raises `RpcSendPermissionViolation` with the addressed `SystemId`. `CanLocalClientSendRpcWithoutControl` is a separate check on the sending side that lets a client queue a call at all when it is not the controller; it does not change the server's check.
+1. **`RpcAccess`.** The sender must observe the system. Then `RpcSendAccess.Observers` admits any client, and otherwise only the system's controller is admitted. This applies to a host's own client half too. If the sender is not admitted, the server raises `UnauthorizedRpcViolation` with the addressed `SystemId`. `CanLocalClientSendRpcWithoutControl` is a separate check on the sending side that lets a client queue a call at all when it is not the controller; it does not change the server's check.
 2. **A server handler returning `RpcRelayAction.Cancel`.** The server runs every registered handler, and any single `Cancel` settles it. A handler that throws counts as `Cancel` and is logged, and the remaining handlers still receive the call.
 3. **`MaximumInboundRpcsPerConnectionPerTick`** (default 64). Past this many calls from one connection in one tick, the server raises `RpcFloodViolation` once for that tick, with the received and allowed counts, and drops the rest of that tick's calls from the connection.
 

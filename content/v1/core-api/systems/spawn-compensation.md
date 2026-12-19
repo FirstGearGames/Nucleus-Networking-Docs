@@ -53,7 +53,7 @@ SpawnCompensationStepped += OnSpawnCompensationStepped;
 
 void OnSpawnCompensationStepped(in SpawnCompensationDelta delta)
 {
-    transform.position += velocity * delta.TotalDelta;
+    transform.position += velocity * delta.TotalDeltaSeconds;
 }
 ```
 

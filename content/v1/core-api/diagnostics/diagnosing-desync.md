@@ -22,16 +22,16 @@ At step 3, decide which of these you have before touching a serializer:
 
 ## Read the violation stream first
 
-Most desyncs that are protocol faults raise a violation before you notice anything visually. Register an `IViolationObserver` to hear every type, or subscribe to a per-type event such as `UnauthorizedMemberChangeViolationDetected`. See [Violations](./violations.md).
+Most desyncs that are protocol faults raise a violation before you notice anything visually. Register an `IViolationObserver` to hear every type, or subscribe to a per-type event such as `UnauthorizedMemberWriteViolationDetected`. See [Violations](./violations.md).
 
 The types worth knowing when chasing desync:
 
-- `UnauthorizedMemberChangeViolation`: a peer changed a member of a `NetworkSystem` it does not control.
+- `UnauthorizedMemberWriteViolation`: a peer changed a member of a `NetworkSystem` it does not control.
 - `PredictedMemberChangeViolation`: a controller sent a value for a predicted member, which should only travel as client state.
 - `EmptyCollectionDeltaViolation`: a collection change with no operations, which a compliant sender cannot produce. Usually a crafted packet or mismatched builds.
 - `InvalidStateAckViolation`: a peer acknowledged a tick above anything sent to it.
-- `RetentionExceededViolation`: a peer's acknowledged tick fell beyond the retention window, so it was re-sent the whole world. A single raise is ordinary heavy loss. Chronic raises mean the peer's latency exceeds `SystemManager.StateRetentionMilliseconds`, or it is withholding acknowledgments.
-- `RecoveryUnconfirmedViolation`: recoveries were served to a Connection without it confirming one.
+- `StateRetentionExceededViolation`: a peer's acknowledged tick fell beyond the retention window, so it was re-sent the whole world. A single raise is ordinary heavy loss. Chronic raises mean the peer's latency exceeds `SystemManager.StateRetentionMilliseconds`, or it is withholding acknowledgments.
+- `RecoveryUnackedViolation`: recoveries were served to a Connection without it confirming one.
 - `UnauthorizedSpawnViolation`: a client sent state naming a system id the server does not hold.
 
 A matching raise points straight at the subsystem. If nothing is raised, the fault is in something violations do not police: an interest decision, ordinary loss inside the retention window, interpolation lag, or a prediction mismatch.

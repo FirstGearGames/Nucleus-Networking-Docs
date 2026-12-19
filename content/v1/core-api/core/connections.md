@@ -89,7 +89,7 @@ public readonly struct ConnectionStateChange
 }
 ```
 
-`NetworkRole` says which side raised it, `Connection` is the connection that changed, and `IsRemoteStateChange` says whether `RemoteState` or `LocalState` changed. `IsLocallyRequested` is true when this peer asked for its own link to go down. `DisconnectReason` says why a link went down, in the transport's words, or is `null` when no reason was given.
+`NetworkRole` says which side raised it, `Connection` is the connection that changed, and `IsRemoteStateChange` says whether `RemoteState` or `LocalState` changed. `IsLocalDisconnectRequested` is true when this peer asked for its own link to go down. `DisconnectReason` says why a link went down, in the transport's words, or is `null` when no reason was given.
 
 ## Log a connection with AsString
 

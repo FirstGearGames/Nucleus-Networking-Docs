@@ -11,9 +11,9 @@ title: "NetworkPhysicsComponent"
 | `WorldPosition` | `NetworkMember<Vector3>` | `CompressionLevel.Aggressive`, `TransmissionModeDefaults.Motion` |
 | `WorldRotation` | `NetworkMember<Quaternion>` | `TransmissionModeDefaults.Motion` |
 | `BodyFlags` | `NetworkMember<int>` | default; holds a `PhysicsBodyFlags` value |
-| `CaptureTick` | `NetworkMember<int>` | default |
+| `PoseChangedTick` | `NetworkMember<int>` | default |
 
-`CaptureTick` is the tick of the capture, on the capturing peer's own tick counter: the server's for a server-controlled body, the controlling client's for a client-controlled one. It holds `NetworkLoopManager.UnsetTick` until a ticked capture runs.
+`PoseChangedTick` is the tick of the capture, on the capturing peer's own tick counter: the server's for a server-controlled body, the controlling client's for a client-controlled one. It holds `NetworkLoopManager.UnsetTick` until a ticked capture runs.
 
 ## BodyFlags holds PhysicsBodyFlags
 
@@ -30,10 +30,10 @@ title: "NetworkPhysicsComponent"
 |---|---|
 | `IsBodySleeping` | `BodyFlags` has `PhysicsBodyFlags.Sleeping` set. |
 | `IsBodyKinematic` | `BodyFlags` has `PhysicsBodyFlags.Kinematic` set. |
-| `HasReceivedState` | `BodyFlags` has `PhysicsBodyFlags.Captured` set. |
-| `HasAdoptedState` | True once `TryAdoptInitialState` has placed a proxy body onto the first received state. |
+| `IsBodyCaptured` | `BodyFlags` has `PhysicsBodyFlags.Captured` set. |
+| `HasAppliedFirstReceivedState` | True once `TryApplyFirstReceivedState` has placed a proxy body onto the first received state. |
 
-Use `HasReceivedState` to tell whether real state has arrived. Do not check the rotation: an unset rotation reads as identity, which looks the same as a captured identity rotation.
+Use `IsBodyCaptured` to tell whether real state has arrived. Do not check the rotation: an unset rotation reads as identity, which looks the same as a captured identity rotation.
 
 ## Capture, rebuild and adopt the body
 
@@ -50,10 +50,10 @@ public PhysicsSnapshot BuildSnapshot()
 Proxies call this to rebuild the latest server snapshot. A sleeping body, or one that has just appeared, has zero velocity in the snapshot.
 
 ```csharp
-public bool TryAdoptInitialState(IPhysicsBody physicsBody)
+public bool TryApplyFirstReceivedState(IPhysicsBody physicsBody)
 ```
 
-Places the body directly onto the first received state, once, so a newly spawned proxy starts at its real position instead of gliding there from the prefab pose. Call it each proxy step before convergence, and skip convergence on the step it returns `true`. It returns `false` until `HasReceivedState` is true, and after `HasAdoptedState` is true.
+Places the body directly onto the first received state, once, so a newly spawned proxy starts at its real position instead of gliding there from the prefab pose. Call it each proxy step before convergence, and skip convergence on the step it returns `true`. It returns `false` until `IsBodyCaptured` is true, and after `HasAppliedFirstReceivedState` is true.
 
 ## PhysicsSnapshot carries one body state
 

@@ -28,7 +28,7 @@ A collection is sent only when its contents differ from the previous tick. Refil
 
 ## Read what changed with Changes
 
-`OnMembersChanged` tells you which members changed this tick. A collection's `Changes` (`IReadOnlyList<TChange>`) tells you what happened inside it. It holds this tick's operations, whether applied locally or just received, and is cleared at the end of the tick. Read it inside `OnMembersChanged`.
+`OnMembersChanged` tells you which members changed this tick. A collection's `Changes` (`IReadOnlyList<T0>`) tells you what happened inside it. It holds this tick's operations, whether applied locally or just received, and is cleared at the end of the tick. Read it inside `OnMembersChanged`.
 
 When a whole collection is received at once, `Changes` is empty: read `Values` instead. That happens on a spawn, a recovery, and when a client writes a collection, in which case the server and other observers receive the whole collection.
 

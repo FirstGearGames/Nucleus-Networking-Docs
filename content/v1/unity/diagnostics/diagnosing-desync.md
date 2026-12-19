@@ -22,9 +22,9 @@ Split layer 3 again before you touch a serializer:
 
 ## Read the violation stream first
 
-Most protocol faults raise a violation before you would notice anything on screen. Register an `IViolationObserver` to hear every type, or subscribe a per-type event such as `UnauthorizedMemberChangeViolationDetected` (see [Handling violations in Unity](./handling-violations-in-unity.md)).
+Most protocol faults raise a violation before you would notice anything on screen. Register an `IViolationObserver` to hear every type, or subscribe a per-type event such as `UnauthorizedMemberWriteViolationDetected` (see [Handling violations in Unity](./handling-violations-in-unity.md)).
 
-The types that matter for desync are `UnauthorizedMemberChangeViolation`, `PredictedMemberChangeViolation`, `EmptyCollectionDeltaViolation`, `InvalidStateAckViolation`, `RetentionExceededViolation`, `RecoveryUnconfirmedViolation` and `UnauthorizedSpawnViolation`. The [Violation reference](./violation-reference.md) says what each means and what to check first.
+The types that matter for desync are `UnauthorizedMemberWriteViolation`, `PredictedMemberChangeViolation`, `EmptyCollectionDeltaViolation`, `InvalidStateAckViolation`, `StateRetentionExceededViolation`, `RecoveryUnackedViolation` and `UnauthorizedSpawnViolation`. The [Violation reference](./violation-reference.md) says what each means and what to check first.
 
 A matching raise names the subsystem directly. If nothing is raised, the cause is something violations do not police: an interest decision, ordinary loss inside the retention window, interpolation lag, or a prediction mismatch carried in a well-formed packet.
 

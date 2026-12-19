@@ -10,17 +10,17 @@ There are twenty-two violation types.
 
 | Type | Payload | Check first |
 |---|---|---|
-| `UnauthorizedMemberChangeViolation` | `SystemId` | Whether the sender controls that `NetworkSystem` right now. A control handoff racing a member change looks the same. |
+| `UnauthorizedMemberWriteViolation` | `SystemId` | Whether the sender controls that `NetworkSystem` right now. A control handoff racing a member change looks the same. |
 | `PredictedMemberChangeViolation` | `SystemId` | Whether the member is really predicted. A controller never sends a predicted member's value, so the member's transmission setup probably changed without the controller being rebuilt. |
 | `EmptyCollectionDeltaViolation` | `SystemId`, `MemberId` | A compliant sender cannot produce a collection delta with no operations, so suspect two builds whose serializers differ before suspecting the sender. |
 | `InvalidStateAckViolation` | `AckedTick` | Whether the peers' tick counters diverged (a restart, a save and load, a manual tick reset) before assuming a forged acknowledgment. |
-| `RetentionExceededViolation` | `AckedTick` | The peer's latency against `SystemManager.StateRetentionMilliseconds`. A single raise is ordinary heavy loss. |
+| `StateRetentionExceededViolation` | `AckedTick` | The peer's latency against `SystemManager.StateRetentionMilliseconds`. A single raise is ordinary heavy loss. |
 | `RecoveryBudgetExhaustedViolation` | `ConsecutiveSeconds`, `SecondsInLastMinute` | Both counts. It is raised at most once a second per Connection, for a second in which the server refused that peer a repair because its budget under `SystemManager.RecoveryBudgetFullWorlds` was spent. A short run is a burst of loss; a long `ConsecutiveSeconds` or a high `SecondsInLastMinute` is a peer on constant heavy loss, or one reporting losses it never had. |
 | `StateLossReportFloodViolation` | `AllowedLossRepairCount` | Whether the peer just recovered from a stall, the only time an honest peer reaches this. Repairs past the allowance are refused either way. |
 | `UnexpectedStateLossReportViolation` | `Tick` | Whether a handover just changed which peer serves the sender its state. A report already in flight across that change reaches this honestly. The report is discarded and a warning is logged. |
-| `RecoveryUnconfirmedViolation` | `UnconfirmedServeCount` | Whether packet loss is eating the recovery itself before assuming the peer is stalling on purpose. |
+| `RecoveryUnackedViolation` | `ConsecutiveCount` | Whether packet loss is eating the recovery itself before assuming the peer is stalling on purpose. |
 | `UnauthorizedSpawnViolation` | `SystemId`, `SystemTypeBundleId`, `SystemTypeLocalId` | A client still sending state for an object the server just despawned does not raise this, so a raise means the id was never one the server despawned. |
-| `RpcSendPermissionViolation` | `SystemId` | Whether permission was revoked while calls were in flight. A well-behaved client reaches this on that race alone. |
+| `UnauthorizedRpcViolation` | `SystemId` | Whether permission was revoked while calls were in flight. A well-behaved client reaches this on that race alone. |
 | `RpcFloodViolation` | `ReceivedRpcCount`, `AllowedRpcCount` | `RpcManager.MaximumInboundRpcsPerConnectionPerTick` against what the client needs to send in one tick. |
 
 ## Unreadable client data raises MalformedDataViolation
@@ -56,13 +56,13 @@ The server drives every bundle and scene load and release. Nothing in the engine
 
 ## Three violations exist only in Pro
 
-`PacketTransformRejectedViolation`, `UnauthorizedDespawnViolation` and `UnsolicitedLeaseAcknowledgementViolation`, and their events on `ViolationManager`, do not exist in a Free build.
+`PacketTransformRejectedViolation`, `UnauthorizedDespawnViolation` and `UnsolicitedLeaseAckViolation`, and their events on `ViolationManager`, do not exist in a Free build.
 
 | Type | Payload | Default | Check first |
 |---|---|---|---|
 | `PacketTransformRejectedViolation` | `Channel`, `PayloadByteCount` | `ViolationManager.DefaultAction` (`Ignore`), and always logs a warning | Whether the peer runs the same `IPacketTransform` configuration. Stray packets from something other than this game reach the port too, so this alone is not evidence of an attack. |
 | `UnauthorizedDespawnViolation` | `SystemId` | `Ignore` | Whether the client and server builds agree on that prefab's removal policy. Version skew reaches this honestly. |
-| `UnsolicitedLeaseAcknowledgementViolation` | none | `Kick` | Whether the client build matches the server's. An honest client acknowledges only the predicted spawn top-ups the server sent it. |
+| `UnsolicitedLeaseAckViolation` | none | `Kick` | Whether the client build matches the server's. An honest client acknowledges only the predicted spawn top-ups the server sent it. |
 
 ## Lag compensation raises LagCompensationViewClampedViolation
 
@@ -74,4 +74,4 @@ The server drives every bundle and scene load and release. Nothing in the engine
 
 ## Do not kick for a single loss-related raise
 
-Most types default to `Ignore` because an honest peer can reach them through a race (a control handoff, a revocation, a recovery re-serve) or through loss: `RetentionExceededViolation`, `RecoveryUnconfirmedViolation`, `RecoveryBudgetExhaustedViolation`, `StateLossReportFloodViolation` and `PacketTransformRejectedViolation`. Treat a single raise of these as noise.
+Most types default to `Ignore` because an honest peer can reach them through a race (a control handoff, a revocation, a recovery re-serve) or through loss: `StateRetentionExceededViolation`, `RecoveryUnackedViolation`, `RecoveryBudgetExhaustedViolation`, `StateLossReportFloodViolation` and `PacketTransformRejectedViolation`. Treat a single raise of these as noise.
